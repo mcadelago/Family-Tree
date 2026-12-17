@@ -2,7 +2,7 @@
 
 An interactive, hand-sketched calligrapher's genealogy chart of the **Cadelago** family (charted for **Michael John Cadelago**, son of **Harry Cadelago Jr.**), rendered on a `5200 × 3500` aged yellowed-parchment SVG canvas with Google-Maps-style pan, zoom, minimap, guided chronicle tour, and illuminated source dossiers.
 
-**Live GitHub Pages URL (once published):** https://mcadelago.github.io/cadelago-family-tree/
+**Live GitHub Pages URL (once published):** https://mcadelago.github.io/Family-Tree/
 
 ## Features
 - **Google-Maps-Style Navigation:** Smooth cursor-anchored scroll/pinch zoom, drag pan with inertia, double-click zoom, keyboard navigation (`WASD`/Arrows, `+`/`−`, `0` Fit All, `M` Michael, `/` Search), and a clickable/draggable overview minimap.
