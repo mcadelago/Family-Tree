@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Cadelago Family Parchment — Interactive Genealogy Chart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/parchment.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/parchment-renderer.js"></script>
+  <script defer src="js/viewport.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <!-- Full-Viewport Interactive Parchment Map -->
+  <main id="viewport-stage" class="zoom-mid" aria-label="Interactive Cadelago Family Tree Parchment">
+    <div id="world-transform">
+      <svg id="parchment-svg" xmlns="http://www.w3.org/2000/svg" width="5200" height="3500" viewBox="0 0 5200 3500">
+        <defs>
+          <!-- Warm Aged Yellowed Vellum Gradient -->
+          <radialGradient id="parchment-base-grad" cx="50%" cy="46%" r="68%">
+            <stop offset="0%" stop-color="#f5ecd4" />
+            <stop offset="52%" stop-color="#ead7ab" />
+            <stop offset="84%" stop-color="#dcc084" />
+            <stop offset="100%" stop-color="#c9a462" />
+          </radialGradient>
+
+          <!-- Organic Tea / Foxing Stain Cloud -->
+          <radialGradient id="tea-stain-grad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#b58542" stop-opacity="0.46" />
+            <stop offset="58%" stop-color="#c69854" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#c69854" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Aged Outer Border Vignette -->
+          <radialGradient id="edge-vignette-grad" cx="50%" cy="50%" r="66%">
+            <stop offset="66%" stop-color="#3c2410" stop-opacity="0" />
+            <stop offset="91%" stop-color="#4e3015" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#2e1909" stop-opacity="0.42" />
+          </radialGradient>
+
+          <!-- Hand-Sketched Iron-Gall Ink Wobble Filter (borders, branches, plaques) -->
+          <filter id="ink-wobble" x="-6%" y="-6%" width="112%" height="112%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+
+          <!-- Parchment Fiber Grain Overlay -->
+          <filter id="parchment-grain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="19" result="grain" />
+            <feColorMatrix type="matrix" in="grain" values="
+              0.38 0 0 0 0.45
+              0 0.34 0 0 0.36
+              0 0 0.25 0 0.20
+              0 0 0 0.38 0" />
+          </filter>
+
+          <!-- Soft Warm Drop Shadow for Cartouches & Plaques -->
+          <filter id="soft-drop-shadow" x="-8%" y="-8%" width="120%" height="120%">
+            <feDropShadow dx="3" dy="4" stdDeviation="3.5" flood-color="#35200e" flood-opacity="0.22" />
+          </filter>
+        </defs>
+      </svg>
+    </div>
+  </main>
+
+  <!-- Floating Top HUD Bar -->
+  <header id="hud-topbar">
+    <div class="hud-panel brand-ribbon">
+      <div class="brand-seal" aria-hidden="true">C</div>
+      <div class="brand-text">
+        <h1>Famiglia Cadelago</h1>
+        <p>Parchment Chart · 1171 – 2026</p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <div class="hud-panel search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search ancestor, maiden name, street, Bedonia… (/)"
+          autocomplete="off"
+          aria-label="Search family tree"
+        >
+        <button id="search-clear" class="search-clear-btn" type="button" title="Clear search" aria-label="Clear search">✕</button>
+      </div>
+      <div id="search-results" class="hud-panel" role="listbox" aria-label="Search matches"></div>
+    </div>
+
+    <div class="hud-panel toolbar-actions">
+      <button id="btn-direct-only" class="parchment-btn" type="button" title="Highlight only Michael's direct bloodline">
+        ✦ <span class="btn-label-hide-sm">Direct Line</span>
+      </button>
+      <button id="btn-wobble" class="parchment-btn is-active" type="button" title="Toggle hand-sketched ink wobble texture">
+        ✒ <span class="btn-label-hide-sm">Ink Wobble</span>
+      </button>
+      <button id="btn-center-michael" class="parchment-btn" type="button" title="Center on Michael John Cadelago (M)">
+        ⌖ <span class="btn-label-hide-sm">Michael</span>
+      </button>
+      <button id="btn-fit-all" class="parchment-btn" type="button" title="View entire parchment (0)">
+        ⊞ <span class="btn-label-hide-sm">Fit All</span>
+      </button>
+      <button id="btn-colophon" class="parchment-btn" type="button" title="Sources, keyboard shortcuts &amp; export notes">
+        ❦ <span class="btn-label-hide-sm">Sources</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Active Lineage Path Toast -->
+  <div id="lineage-banner" class="hud-panel" role="status" aria-live="polite">
+    <span id="lineage-banner-text">Lineage highlighted</span>
+    <button id="btn-clear-lineage" class="parchment-btn" type="button">Clear Trace</button>
+  </div>
+
+  <!-- Bottom-Left Collapsible Interactive Minimap -->
+  <aside id="minimap-panel" class="hud-panel" aria-label="Parchment Overview Minimap">
+    <div class="panel-header-mini">
+      <span>OVERVIEW MAP</span>
+      <button id="btn-toggle-minimap" class="mini-toggle-btn" type="button">Hide</button>
+    </div>
+    <div id="minimap-body">
+      <svg id="minimap-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5200 3500"></svg>
+    </div>
+  </aside>
+
+  <!-- Bottom-Center Chronicle Guided Tour Bar -->
+  <section id="chronicle-bar" class="hud-panel" aria-label="Family Chronicle Guided Tour">
+    <div class="chronicle-top">
+      <span id="chronicle-step-badge" class="chronicle-kicker">Chronicle 1 / 12</span>
+      <div class="chronicle-controls">
+        <button id="btn-chronicle-prev" class="parchment-btn" type="button" title="Previous chapter">◀ Prev</button>
+        <button id="btn-chronicle-play" class="parchment-btn" type="button" title="Auto-play guided tour">▶ Play</button>
+        <button id="btn-chronicle-next" class="parchment-btn" type="button" title="Next chapter">Next ▶</button>
+        <button id="btn-chronicle-toggle" class="mini-toggle-btn" type="button">Hide</button>
+      </div>
+    </div>
+    <div class="chronicle-content">
+      <div class="chronicle-headline">
+        <span id="chronicle-year">1171 – 1798</span>
+        <span id="chronicle-title">Deep Roots in Italy</span>
+      </div>
+      <p id="chronicle-caption"></p>
+    </div>
+  </section>
+
+  <!-- Bottom-Right Google-Maps-Style Zoom Controls -->
+  <div id="zoom-controls" class="hud-panel" aria-label="Zoom Controls">
+    <button id="btn-zoom-in" class="zoom-step-btn" type="button" title="Zoom in (+)">+</button>
+    <div id="zoom-readout">55%</div>
+    <button id="btn-zoom-out" class="zoom-step-btn" type="button" title="Zoom out (-)">−</button>
+    <button id="btn-zoom-fit" class="parchment-btn zoom-mini-action" type="button" title="Fit whole parchment (0)">Fit</button>
+  </div>
+
+  <!-- Slide-Out Illuminated Scribe's Dossier Drawer -->
+  <aside id="dossier-drawer" class="hud-panel" aria-hidden="true" aria-label="Ancestor Dossier">
+    <div class="dossier-header">
+      <button id="dossier-close" class="dossier-close-btn" type="button" title="Close dossier (Esc)" aria-label="Close dossier">✕</button>
+      <div class="dossier-kicker">
+        <span id="dossier-confidence" class="confidence-pill">Verified</span>
+        <span id="dossier-role" class="dossier-role"></span>
+      </div>
+      <h2 id="dossier-name">Ancestor Name</h2>
+      <div id="dossier-submeta" class="dossier-submeta"></div>
+      <div class="dossier-actions-row">
+        <button id="btn-trace-lineage" class="parchment-btn" type="button">✦ Trace Lineage to Michael</button>
+        <button id="btn-focus-node" class="parchment-btn" type="button">⌖ Center Plaque</button>
+      </div>
+    </div>
+    <div id="dossier-body" class="dossier-body"></div>
+  </aside>
+
+  <!-- Colophon, Sources & Keyboard Shortcuts Modal -->
+  <div id="colophon-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="colophon-heading">
+    <div class="hud-panel modal-card">
+      <div class="modal-head">
+        <h2 id="colophon-heading">Scribe's Colophon &amp; Archival Registry</h2>
+        <button id="btn-close-colophon" class="dossier-close-btn" style="position:static" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-scroll">
+        <p>
+          This parchment charts the verified ancestry and extended family of <strong>Michael John Cadelago</strong>
+          (son of <strong>Harry Cadelago Jr.</strong>), cross-referenced strictly from primary public archives
+          without invented dates or unverified links:
+        </p>
+        <ul class="fact-list">
+          <li><strong>1920–1963 Polk's Crocker-Langley San Francisco City Directories</strong> (Internet Archive): Verified exact Texas St, Utah St, Larkin St, Rossi Ave, and Somerset St residences and occupations for Alberto B. &amp; Jennie ("Geni") Cadelago, Giuseppe &amp; Clementina Albina Granelli, Helen M. Granelli (1944 Wells Fargo clerk), Harry A. &amp; Helen M. Cadelago, Ernest C. &amp; Cecilia M. Cadelago, and Ferdinando, Salvatore &amp; Nicholas Marota.</li>
+          <li><strong>Newspaper &amp; Memorial Obituaries:</strong> 1939 <em>Oakland Tribune</em> (930 Texas St fire rescue); Tulocay Cemetery (Virginia Garibaldi, 2013); SF Chronicle / Legacy.com (Ernest Cadelago 2015, Helen Margaret Cadelago 2017, Cecilia Marota Cadelago 2026); Dignity Memorial (Nicholas V. Marota 2018); Crippen &amp; Flynn (Angelo Thomas Cadelago 2019).</li>
+          <li><strong>European &amp; Institutional Archives:</strong> Geneanet <em>vchiesa</em> (Bedonia, Parma Granelli–Bonardi tree); FamilySearch (Genova 1747–1765 &amp; Bedonia catalogs); 1798 Ligurian Catasto; 1892 Staglieno Cemetery records; ISR La Spezia (Manrico Cadelago); Napa High Band, Sonoma Sun, Gantt Music, Jarvis Conservatory, Napa Valley Marathon &amp; Woodland Rotary.</li>
+        </ul>
+
+        <h3 style="font-family:var(--font-sc);color:var(--rubric-red);margin:12px 0 6px;">Navigation Controls</h3>
+        <div class="shortcut-grid">
+          <div class="shortcut-item"><span class="kbd">Drag / Touch</span> Pan parchment with inertia</div>
+          <div class="shortcut-item"><span class="kbd">Wheel / Pinch</span> Smooth cursor-anchored zoom</div>
+          <div class="shortcut-item"><span class="kbd">Dbl-Click</span> Zoom in (<span class="kbd">Shift</span> out)</div>
+          <div class="shortcut-item"><span class="kbd">WASD / Arrows</span> Glide across map</div>
+          <div class="shortcut-item"><span class="kbd">+ / −</span> Step zoom in or out</div>
+          <div class="shortcut-item"><span class="kbd">0</span> Fit entire parchment</div>
+          <div class="shortcut-item"><span class="kbd">M</span> Center on Michael</div>
+          <div class="shortcut-item"><span class="kbd">/</span> Search ancestors &amp; places</div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button id="btn-export-notes" class="parchment-btn" type="button">⬇ Export Local Margin Notes (JSON)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
