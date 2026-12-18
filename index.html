@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/parchment.css">
   <script defer src="js/data.js"></script>
+  <script defer src="js/atlas-paths.js"></script>
   <script defer src="js/parchment-renderer.js"></script>
   <script defer src="js/viewport.js"></script>
   <script defer src="js/app.js"></script>
@@ -17,7 +18,7 @@
   <!-- Full-Viewport Interactive Parchment Map -->
   <main id="viewport-stage" class="zoom-mid" aria-label="Interactive Cadelago &amp; Phillips Family Tree Parchment">
     <div id="world-transform">
-      <svg id="parchment-svg" xmlns="http://www.w3.org/2000/svg" width="8000" height="5400" viewBox="0 0 8000 5400">
+      <svg id="parchment-svg" xmlns="http://www.w3.org/2000/svg" width="8800" height="6180" viewBox="0 0 8800 6180">
         <defs>
           <!-- Warm Aged Yellowed Vellum Gradient -->
           <radialGradient id="parchment-base-grad" cx="50%" cy="46%" r="68%">
@@ -47,20 +48,44 @@
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
           </filter>
 
-          <!-- Parchment Fiber Grain Overlay -->
-          <filter id="parchment-grain" x="0%" y="0%" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" seed="19" result="grain" />
+          <!-- Tiled Lightweight Parchment Fiber Grain Pattern (256x256 tile instead of 54M-px full-canvas filter) -->
+          <filter id="parchment-grain-tile" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="19" result="grain" />
             <feColorMatrix type="matrix" in="grain" values="
               0.38 0 0 0 0.45
               0 0.34 0 0 0.36
               0 0 0.25 0 0.20
-              0 0 0 0.38 0" />
+              0 0 0 0.36 0" />
           </filter>
+          <pattern id="parchment-grain-pat" width="320" height="320" patternUnits="userSpaceOnUse">
+            <rect width="320" height="320" fill="#d7bd84" filter="url(#parchment-grain-tile)" />
+          </pattern>
 
           <!-- Soft Warm Drop Shadow for Cartouches & Plaques -->
           <filter id="soft-drop-shadow" x="-8%" y="-8%" width="120%" height="120%">
             <feDropShadow dx="3" dy="4" stdDeviation="3.5" flood-color="#35200e" flood-opacity="0.22" />
           </filter>
+
+          <!-- Antique Albumen-Print Sepia Tone for Cameo Portraits -->
+          <filter id="sepia-portrait" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="
+              0.46 0.44 0.16 0 0.03
+              0.38 0.38 0.13 0 0.01
+              0.24 0.25 0.10 0 -0.02
+              0    0    0    1 0" />
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="1.05" intercept="-0.02" />
+              <feFuncG type="linear" slope="1.02" intercept="-0.02" />
+              <feFuncB type="linear" slope="0.96" intercept="-0.01" />
+            </feComponentTransfer>
+          </filter>
+
+          <!-- Antique Copperplate Sea-Chart Ocean Wash -->
+          <linearGradient id="atlas-sea-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#eae2cb" />
+            <stop offset="50%" stop-color="#e3dec8" />
+            <stop offset="100%" stop-color="#ded6bc" />
+          </linearGradient>
         </defs>
       </svg>
     </div>
@@ -123,14 +148,14 @@
       <button id="btn-toggle-minimap" class="mini-toggle-btn" type="button">Hide</button>
     </div>
     <div id="minimap-body">
-      <svg id="minimap-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8000 5400"></svg>
+      <svg id="minimap-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8800 6180"></svg>
     </div>
   </aside>
 
   <!-- Bottom-Center Chronicle Guided Tour Bar -->
   <section id="chronicle-bar" class="hud-panel" aria-label="Family Chronicle Guided Tour">
     <div class="chronicle-top">
-      <span id="chronicle-step-badge" class="chronicle-kicker">Chronicle 1 / 16</span>
+      <span id="chronicle-step-badge" class="chronicle-kicker">Chronicle 1 / 18</span>
       <div class="chronicle-controls">
         <button id="btn-chronicle-prev" class="parchment-btn" type="button" title="Previous chapter">◀ Prev</button>
         <button id="btn-chronicle-play" class="parchment-btn" type="button" title="Auto-play guided tour">▶ Play</button>
@@ -189,7 +214,8 @@
         <ul class="fact-list">
           <li><strong>Paternal Bay Area &amp; Napa Archives:</strong> 1920–1963 <em>Polk's San Francisco City Directories</em> (Texas St, Utah St, Larkin St, Rossi Ave &amp; Somerset St); 1939 <em>Oakland Tribune</em> fire rescue; Tulocay Cemetery, Italian Cemetery (Colma), Dignity Memorial &amp; <em>SF Chronicle</em> obituaries; Napa High Band, Sonoma Sun, Sacramento Philharmonic &amp; Opera, Napa Valley Marathon &amp; Woodland Rotary.</li>
           <li><strong>Italian Heritage Archives:</strong> Geneanet <em>vchiesa</em> (Bedonia, Parma Granelli–Bonardi tree); 1798 <em>Catasto</em> of Genoa (<em>Franco Cadelago q. Pellegrino</em>, Vico Largo di Prè n. 317); <em>Archivio di Stato di Genova</em>; FamilySearch (Genova 1747 &amp; Bedonia 1613+); 1892 Staglieno Cemetery; ISR La Spezia (Manrico Cadelago). Note: <em>Cà del Lago</em> reflects Northern Italian morphological etymology rather than an attested medieval crest.</li>
-          <li><strong>Maternal Phillips–Ewing–Atkinson–Wilks Archives:</strong> Family confirmation &amp; Napa HS '66 Alumni Registry (Margery V. Phillips &amp; Sadie Wilks); FamilySearch &amp; U.S. Censuses (Oakland 1920, Sonoma 1940, Upper Lake CA, IL, MO, IA, WV, KY, VA); WikiTree open profiles (<code>Atkinson-3645</code>, <code>Atkinson-3587</code>, <code>Ewing-7404</code>, <code>Ewing-5123</code>, <code>Phillips-63188</code>, <code>Kirby-136</code>, <code>Tarrant-48</code>); Find a Grave Upper Lake &amp; Rosehill Cemeteries; DAR/SAR Revolutionary Patriot Rolls (<code>#A065495</code> &amp; <code>#A212262</code>); Knox College &amp; Charles Parish Register (FHL <code>#1033913</code>).</li>
+          <li><strong>Maternal Phillips–Ewing–Atkinson–Wilks Archives:</strong> Family confirmation &amp; Napa HS '66 Alumni Registry (Margery V. Phillips &amp; Sadie Wilks); FamilySearch &amp; U.S. Censuses (Oakland 1920, Sonoma 1940, Upper Lake CA, IL, MO, IA, WV, KY, VA); WikiTree open profiles (<code>Atkinson-3645</code>, <code>Atkinson-3587</code>, <code>Ewing-7404</code>, <code>Ewing-5123</code>, <code>Phillips-63188</code>, <code>Kirby-136</code>, <code>Tarrant-48</code>, <code>Brooke-20</code>, <code>Kirby-544</code>, <code>Van_Doveracke-1</code>); CaGenWeb Upper Lake Cemetery Blocks 3, 8 &amp; C; DAR/SAR Patriot Rolls (<code>#A065495</code> &amp; <code>#A212262</code>); 1906 <em>William &amp; Mary Quarterly</em>; Charles Parish Register (FHL <code>#1033913</code>).</li>
+          <li><strong>Cartography &amp; Archival Plates:</strong> <em>Carta Geografica</em> copperplate vector coastlines, lakes, rivers, and state boundaries projected from public-domain Natural Earth 1:50m datasets; verified public portraits &amp; primary document plates stored locally in <code>assets/photos/</code>.</li>
         </ul>
 
         <h3 style="font-family:var(--font-sc);color:var(--rubric-red);margin:12px 0 6px;">Navigation Controls</h3>
@@ -208,6 +234,15 @@
           <button id="btn-export-notes" class="parchment-btn" type="button">⬇ Export Local Margin Notes (JSON)</button>
         </div>
       </div>
+    </div>
+  </div>
+  <!-- Archival Plate & Portrait Lightbox -->
+  <div id="relic-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Archival Plate Viewer">
+    <div class="hud-panel lightbox-card">
+      <button id="btn-close-lightbox" class="dossier-close-btn" type="button" aria-label="Close plate viewer">✕</button>
+      <img id="lightbox-img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div id="lightbox-credit" class="lightbox-credit"></div>
     </div>
   </div>
 </body>

@@ -4,159 +4,817 @@
   var NS = (global.CadelagoTree = global.CadelagoTree || {});
 
   var WORLD = {
-  "width": 8000,
-  "height": 5400,
+  "width": 8800,
+  "height": 6180,
   "margin": 140
 };
 
   var ERAS = [
   {
-    "id": "era-colonial-va",
+    "id": "era-huguenot",
     "tier": 1,
-    "y": 660,
-    "bandTop": 465,
-    "bandBottom": 850,
+    "y": 560,
+    "bandTop": 430,
+    "bandBottom": 720,
     "lineStartX": 2740,
     "roman": "I",
-    "title": "17th-Century Colonial Virginia & Normandy",
-    "subtitle": "York Co. \u00b7 Surry Co. \u00b7 Essex Co. \u00b7 Normandy",
-    "years": "1626 \u2013 1748"
+    "title": "French Huguenot Pioneers",
+    "subtitle": "Normandy (1626) \u2192 Charles Parish, Virginia",
+    "years": "1626 \u2013 1693"
+  },
+  {
+    "id": "era-colonial-founders",
+    "tier": 2,
+    "y": 900,
+    "bandTop": 720,
+    "bandBottom": 1080,
+    "lineStartX": 2740,
+    "roman": "II",
+    "title": "17th-Century Colonial Virginia & Irish Founders",
+    "subtitle": "York \u00b7 Surry \u00b7 Essex Cos., VA \u00b7 Co. Mayo",
+    "years": "1637 \u2013 1750"
+  },
+  {
+    "id": "era-colonial-va",
+    "tier": 3,
+    "y": 1260,
+    "bandTop": 1080,
+    "bandBottom": 1440,
+    "lineStartX": 2740,
+    "roman": "III",
+    "title": "Colonial Virginia Second Generation",
+    "subtitle": "Charles Parish \u00b7 Goochland \u00b7 Essex Co., VA",
+    "years": "1662 \u2013 1752"
   },
   {
     "id": "era-colonial-ireland",
-    "tier": 2,
-    "y": 1040,
-    "bandTop": 850,
-    "bandBottom": 1230,
+    "tier": 4,
+    "y": 1620,
+    "bandTop": 1440,
+    "bandBottom": 1800,
     "lineStartX": 2740,
-    "roman": "II",
-    "title": "Colonial Virginia & Anglo-Irish Sligo\u2013Mayo",
-    "subtitle": "Charles Parish VA \u00b7 Ballina \u00b7 Kilglass",
+    "roman": "IV",
+    "title": "Virginia Patriots & Anglo-Irish Sligo\u2013Mayo",
+    "subtitle": "Pittsylvania VA \u00b7 Greenville SC \u00b7 Ballina \u00b7 Kilglass",
     "years": "1668 \u2013 1795"
   },
   {
     "id": "era-revolution",
-    "tier": 3,
-    "y": 1420,
-    "bandTop": 1230,
-    "bandBottom": 1610,
+    "tier": 5,
+    "y": 1980,
+    "bandTop": 1800,
+    "bandBottom": 2160,
     "lineStartX": 2740,
-    "roman": "III",
+    "roman": "V",
     "title": "American Revolution Patriots & Irish Gentry",
     "subtitle": "Henry Co. VA \u00b7 Warren Co. KY \u00b7 Co. Mayo",
     "years": "1694 \u2013 1811"
   },
   {
     "id": "era-frontier-ky",
-    "tier": 4,
-    "y": 1800,
-    "bandTop": 1610,
-    "bandBottom": 1990,
+    "tier": 6,
+    "y": 2340,
+    "bandTop": 2160,
+    "bandBottom": 2520,
     "lineStartX": 2740,
-    "roman": "IV",
+    "roman": "VI",
     "title": "Kentucky Frontier & County Sligo",
     "subtitle": "Pittsylvania VA \u00b7 Alvaton KY \u00b7 Rinroe",
     "years": "1748 \u2013 1823"
   },
   {
     "id": "era-atlantic-mo",
-    "tier": 5,
-    "y": 2180,
-    "bandTop": 1990,
-    "bandBottom": 2370,
+    "tier": 7,
+    "y": 2700,
+    "bandTop": 2520,
+    "bandBottom": 2880,
     "lineStartX": 2740,
-    "roman": "V",
+    "roman": "VII",
     "title": "Missouri Frontier & Atlantic Crossings",
     "subtitle": "Putnam Co. MO \u00b7 Peoria IL \u00b7 Ontario \u00b7 England",
     "years": "1782 \u2013 1878"
   },
   {
     "id": "era-scholars-pioneers",
-    "tier": 6,
-    "y": 2560,
-    "bandTop": 2370,
-    "bandBottom": 2760,
+    "tier": 8,
+    "y": 3080,
+    "bandTop": 2880,
+    "bandBottom": 3280,
     "lineStartX": 2740,
-    "roman": "VI",
+    "roman": "VIII",
     "title": "Midwest Scholars & Overland Pioneers",
     "subtitle": "Chicago \u00b7 Knox College \u00b7 West Virginia \u2192 Lake Co. CA",
     "years": "1822 \u2013 1912"
   },
   {
     "id": "era-horizon-ca",
-    "tier": 7,
-    "y": 2980,
-    "bandTop": 2760,
-    "bandBottom": 3220,
+    "tier": 9,
+    "y": 3540,
+    "bandTop": 3280,
+    "bandBottom": 3780,
     "lineStartX": 145,
-    "roman": "VII",
+    "roman": "IX",
     "title": "Old-World Italian Houses & 19th-c. California",
-    "subtitle": "Liguria \u00b7 Parma \u00b7 Toscana \u00b7 Calabria \u00b7 Upper Lake \u00b7 SF",
+    "subtitle": "Liguria \u00b7 Parma \u00b7 Toscana \u00b7 Calabria \u00b7 Upper Lake \u00b7 Chicago \u2192 SF",
     "years": "1171 \u2013 1958"
   },
   {
     "id": "era-great-grandparents",
-    "tier": 8,
-    "y": 3460,
-    "bandTop": 3220,
-    "bandBottom": 3700,
+    "tier": 10,
+    "y": 4060,
+    "bandTop": 3780,
+    "bandBottom": 4320,
     "lineStartX": 145,
-    "roman": "VIII",
-    "title": "Great-Grandparents in California",
-    "subtitle": "Perkins \u00b7 Potrero Hill \u00b7 Lake Co. \u00b7 Oakland \u00b7 Napa",
-    "years": "1877 \u2013 1972"
+    "roman": "X",
+    "title": "Great-Grandparents & Lake County Kin",
+    "subtitle": "Perkins \u00b7 Potrero Hill \u00b7 Upper Lake \u00b7 Oakland \u00b7 Napa",
+    "years": "1867 \u2013 1972"
   },
   {
     "id": "era-grandparents",
-    "tier": 9,
-    "y": 3960,
-    "bandTop": 3700,
-    "bandBottom": 4210,
+    "tier": 11,
+    "y": 4580,
+    "bandTop": 4320,
+    "bandBottom": 4840,
     "lineStartX": 145,
-    "roman": "IX",
+    "roman": "XI",
     "title": "Grandparents & Extended San Francisco Elders",
     "subtitle": "Potrero \u00b7 Portola \u00b7 Rossi Ave \u00b7 Oakland \u00b7 Upper Lake",
-    "years": "1917 \u2013 2026"
+    "years": "1910 \u2013 2026"
   },
   {
     "id": "era-parents",
-    "tier": 10,
-    "y": 4440,
-    "bandTop": 4210,
-    "bandBottom": 4660,
+    "tier": 12,
+    "y": 5100,
+    "bandTop": 4840,
+    "bandBottom": 5350,
     "lineStartX": 145,
-    "roman": "X",
-    "title": "San Francisco to Napa Valley",
-    "subtitle": "Music \u00b7 Education \u00b7 Journalism \u00b7 Public Service",
-    "years": "c. 1945 \u2013 Present"
+    "roman": "XII",
+    "title": "Parents, Aunts, Uncles & First Cousins",
+    "subtitle": "San Francisco \u00b7 Napa Valley \u00b7 Sacramento Valley",
+    "years": "1940s \u2013 Present"
   },
   {
     "id": "era-proband",
-    "tier": 11,
-    "y": 4860,
-    "bandTop": 4660,
-    "bandBottom": 5050,
+    "tier": 13,
+    "y": 5580,
+    "bandTop": 5350,
+    "bandBottom": 5800,
     "lineStartX": 145,
-    "roman": "XI",
-    "title": "Michael's Generation",
-    "subtitle": "Napa \u00b7 San Francisco \u00b7 Sacramento Valley",
-    "years": "Contemporary"
+    "roman": "XIII",
+    "title": "Michael John Cadelago & Siblings",
+    "subtitle": "Napa Valley \u00b7 San Francisco \u00b7 Sacramento Valley",
+    "years": "Present Generation"
   },
   {
-    "id": "era-future",
-    "tier": 12,
-    "y": 5200,
-    "bandTop": 5050,
-    "bandBottom": 5330,
+    "id": "era-next-gen",
+    "tier": 14,
+    "y": 5960,
+    "bandTop": 5800,
+    "bandBottom": 6140,
     "lineStartX": 145,
-    "roman": "XII",
-    "title": "The Next Leaf on the Vine",
-    "subtitle": "Great-Grandchildren of Harry & Helen",
-    "years": "Present"
+    "roman": "XIV",
+    "title": "The Next Generation",
+    "subtitle": "Nieces & Emerging Branches",
+    "years": "21st Century"
   }
 ];
 
   var PEOPLE = [
+  {
+    "id": "henry-fayson-van-doveracke",
+    "name": "Henry Fayson Van Doveracke",
+    "shortTitle": "Henry Van Doveracke",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 10x Great-Grandfather",
+    "generation": -12,
+    "x": 3440,
+    "y": 560,
+    "w": 260,
+    "h": 140,
+    "birthDate": "1626",
+    "birthPlace": "Douveria, Normandy, France",
+    "deathDate": "May 7, 1693",
+    "deathPlace": "Charles Parish, York County, Virginia",
+    "occupations": [
+      "Cooper (Barrelmaker)",
+      "French Huguenot Immigrant"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1626 \u2013 1693 \u00b7 Normandy \u2192 VA",
+    "cardPlace": "Douveria, Normandy \u2192 York Co.",
+    "cardDetail": "French Huguenot cooper \u00b7 Father of Elizabeth",
+    "bio": "Born in Douveria, Normandy, France in 1626, Henry Fayson Van Doveracke was a French Huguenot cooper who emigrated to colonial Virginia by mid-century, settling in Charles Parish, York County. His anglicized surname 'Fason' passed to his daughter Elizabeth (Fason) Clark, making him Michael's earliest documented continental European ancestor on the maternal wing.",
+    "stories": [
+      "A Protestant Huguenot craftsman who crossed the Atlantic from Normandy to Tidewater Virginia nearly four centuries ago."
+    ],
+    "sources": [
+      {
+        "label": "WikiTree Van_Doveracke-1 & Charles Parish Register",
+        "detail": "Documents Normandy origin (1626), cooper trade, marriage to Rebecca Plouvier, and death May 7, 1693 in York Co., VA."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "rebecca-plouvier"
+    ],
+    "children": [
+      "elizabeth-fason"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "rebecca-plouvier",
+    "name": "Rebecca (Plouvier) Van Doveracke",
+    "shortTitle": "Rebecca (Plouvier)",
+    "maidenName": "Plouvier",
+    "nicknames": [],
+    "role": "Maternal 10x Great-Grandmother",
+    "generation": -12,
+    "x": 3780,
+    "y": 560,
+    "w": 255,
+    "h": 140,
+    "birthDate": "c. 1634",
+    "birthPlace": "Charles Parish, York County, Virginia",
+    "deathDate": "May 10, 1671",
+    "deathPlace": "Charles Parish, York County, Virginia",
+    "occupations": [
+      "Colonial Virginia Matriarch"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1634 \u2013 1671 \u00b7 York Co., VA",
+    "cardPlace": "Charles Parish, York Co., VA",
+    "cardDetail": "Daughter of Peter Plouvier (1615\u20131677)",
+    "bio": "Rebecca Plouvier was born around 1634 in York County, Virginia, daughter of early Poquoson settler Peter Plouvier (1615\u20131677). She married French Huguenot cooper Henry Fayson Van Doveracke and was buried in Charles Parish on May 10, 1671.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Plouvier-7 & Charles Parish Registers",
+        "detail": "Records birth c. 1634, parentage (Peter Plouvier of Poquoson), and burial May 10, 1671 in Charles Parish, York Co., VA."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "henry-fayson-van-doveracke"
+    ],
+    "children": [
+      "elizabeth-fason"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "thomas-kerby",
+    "name": "Thomas Kerby (Kirby)",
+    "shortTitle": "Thomas Kerby (Kirby)",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandfather",
+    "generation": -11,
+    "x": 2940,
+    "y": 900,
+    "w": 255,
+    "h": 140,
+    "birthDate": "c. 1618\u20131628",
+    "birthPlace": "England",
+    "deathDate": "June 20, 1668",
+    "deathPlace": "Charles Parish, York County, Virginia",
+    "occupations": [
+      "Colonial Virginia Planter"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "arr. 1639 \u2013 d. 1668 \u00b7 VA",
+    "cardPlace": "Charles Parish, York Co., VA",
+    "cardDetail": "Will asks son Robert be taught reading",
+    "bio": "Thomas Kerby arrived in Virginia by 1639 and was established in Charles Parish, York County as early as 1645. He died June 20, 1668; his York County will mentions his young son Robert (aged six), explicitly directing that the boy be taught reading and writing.",
+    "stories": [
+      "His 1668 will left an explicit plea for his six-year-old son Robert to receive an education in reading and writing."
+    ],
+    "sources": [
+      {
+        "label": "William & Mary College Quarterly, Vol. 14, No. 3 (Jan. 1906), p. 154",
+        "detail": "Documents arrival by 1645, wife Mary (bur. Feb. 8, 1666), death June 20, 1668, and 1668 York County will naming son Robert."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "mary-kerby"
+    ],
+    "children": [
+      "robert-kerby"
+    ],
+    "siblings": [],
+    "relicPhoto": "assets/photos/thomas-kerby-wmq-1906.jpg",
+    "relicCaption": "1906 William & Mary College Quarterly (Vol. 14, No. 3, p. 154) \u2014 Primary chronicle of Thomas Kerby (d. 1668) & Robert Kerby (1662\u20131727)",
+    "relicCredit": "William & Mary Quarterly / WikiTree Kirby-544"
+  },
+  {
+    "id": "mary-kerby",
+    "name": "Mary (\u2014) Kerby",
+    "shortTitle": "Mary (\u2014) Kerby",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandmother",
+    "generation": -11,
+    "x": 3260,
+    "y": 900,
+    "w": 245,
+    "h": 140,
+    "birthDate": "Unknown",
+    "birthPlace": "England or Virginia",
+    "deathDate": "bur. February 8, 1666",
+    "deathPlace": "Charles Parish, York County, Virginia",
+    "occupations": [
+      "Colonial Virginia Matriarch"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "bur. Feb 8, 1666 \u00b7 VA",
+    "cardPlace": "Charles Parish, York Co., VA",
+    "cardDetail": "Wife of Thomas Kerby \u00b7 Mother of Robert",
+    "bio": "Mary was the wife of Thomas Kerby of Charles Parish, York County, Virginia, and mother of Robert Kerby (born May 1, 1662). As documented in the Charles Parish register and the 1906 William and Mary Quarterly, she died and was buried February 8, 1666 (her maiden surname is unrecorded in the surviving parish register).",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Charles Parish Register & William & Mary Quarterly Vol. 14, p. 154",
+        "detail": "Records burial Feb. 8, 1666 as wife of Thomas Kerby and mother of Robert Kerby (b. 1662)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "thomas-kerby"
+    ],
+    "children": [
+      "robert-kerby"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "john-clark",
+    "name": "John Clark (Clarke)",
+    "shortTitle": "John Clark",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandfather",
+    "generation": -11,
+    "x": 3610,
+    "y": 900,
+    "w": 245,
+    "h": 140,
+    "birthDate": "c. 1652",
+    "birthPlace": "York County, Virginia",
+    "deathDate": "Post-1680",
+    "deathPlace": "Charles Parish, York County, Virginia",
+    "occupations": [
+      "Colonial Virginia Planter"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "b. c. 1652 \u00b7 York Co., VA",
+    "cardPlace": "Charles Parish, York Co., VA",
+    "cardDetail": "Father of Catherine (Clarke) Kerby",
+    "bio": "John Clark lived in Charles Parish, York County, Virginia, where he married Elizabeth Fason (daughter of Huguenot cooper Henry Fayson Van Doveracke). Together they were the parents of Catherine (Clarke) Kerby (1672\u20131745).",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Clark-28257 & Charles Parish Registers",
+        "detail": "Documents marriage to Elizabeth Fason and daughter Catherine Clarke (b. Dec. 1, 1672)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "elizabeth-fason"
+    ],
+    "children": [
+      "catherine-clarke"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "elizabeth-fason",
+    "name": "Elizabeth (Fason) Clark",
+    "shortTitle": "Elizabeth (Fason)",
+    "maidenName": "Fason",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandmother",
+    "generation": -11,
+    "x": 3920,
+    "y": 900,
+    "w": 250,
+    "h": 140,
+    "birthDate": "February 18, 1652",
+    "birthPlace": "Charles Parish, York County, Virginia",
+    "deathDate": "January 19, 1698",
+    "deathPlace": "Charles Parish, York County, Virginia",
+    "occupations": [
+      "Colonial Virginia Matriarch"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1652 \u2013 1698 \u00b7 York Co., VA",
+    "cardPlace": "Charles Parish, York Co., VA",
+    "cardDetail": "Daughter of Henry Van Doveracke",
+    "bio": "Born February 18, 1652 in Charles Parish, York County, Virginia to Normandy Huguenot Henry Fayson Van Doveracke and Rebecca Plouvier, Elizabeth married John Clark and died January 19, 1698.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Fason-47 & Charles Parish Registers",
+        "detail": "Records birth Feb. 18, 1652 and death Jan. 19, 1698 in Charles Parish, York Co., VA."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "henry-fayson-van-doveracke",
+      "rebecca-plouvier"
+    ],
+    "spouses": [
+      "john-clark"
+    ],
+    "children": [
+      "catherine-clarke"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "bartholomew-owen",
+    "name": "Bartholomew Owen, Gent.",
+    "shortTitle": "Bartholomew Owen",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandfather",
+    "generation": -11,
+    "x": 4340,
+    "y": 900,
+    "w": 255,
+    "h": 140,
+    "birthDate": "c. 1637",
+    "birthPlace": "England or Virginia",
+    "deathDate": "January 31, 1677",
+    "deathPlace": "Grayes Creek, Southwark Parish, Surry Co., VA",
+    "occupations": [
+      "Gentleman Planter",
+      "Surry County Landholder"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1637 \u2013 1677 \u00b7 Surry VA",
+    "cardPlace": "Grayes Creek, Surry Co., VA",
+    "cardDetail": "1658 court & 200-acre 1661 indenture",
+    "bio": "Styled 'Gentleman' in colonial Surry County, Virginia court records as early as 1658, Bartholomew Owen acquired a 200-acre tract on Grayes Creek in Southwark Parish by indenture on March 1, 1661. He died January 31, 1677 leaving his widow Joanna (Jennings) Owen and young son William Owen.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Surry County VA Court Records (1658) & Indenture (Mar. 1, 1661)",
+        "detail": "Primary land and court entries plus WikiTree Owen-3244 recording death Jan. 31, 1677."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "joanna-jennings"
+    ],
+    "children": [
+      "william-owen"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "joanna-jennings",
+    "name": "Joanna (Jennings) Owen",
+    "shortTitle": "Joanna (Jennings)",
+    "maidenName": "Jennings",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandmother",
+    "generation": -11,
+    "x": 4660,
+    "y": 900,
+    "w": 250,
+    "h": 140,
+    "birthDate": "c. 1650",
+    "birthPlace": "Surry County, Virginia",
+    "deathDate": "1710",
+    "deathPlace": "Henrico County, Virginia",
+    "occupations": [
+      "Colonial Virginia Matriarch"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1650 \u2013 1710 \u00b7 VA",
+    "cardPlace": "Surry \u2192 Henrico Co., VA",
+    "cardDetail": "Daughter of John Jennings (1617\u20131679)",
+    "bio": "Born around 1650 in Surry County, Virginia, Joanna was the daughter of English immigrant John Jennings (1617\u20131679, Isle of Wight Co., VA). After Bartholomew Owen's death in 1677, she lived until 1710 in Henrico County, Virginia.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Jennings-2273 & Surry/Henrico VA Records",
+        "detail": "Documents parentage (John Jennings), marriage to Bartholomew Owen, and death in Henrico Co. (1710)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "bartholomew-owen"
+    ],
+    "children": [
+      "william-owen"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "robert-brooke-sr",
+    "name": "Robert Brooke of Farmers Hall",
+    "shortTitle": "Robert Brooke (Sr.)",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandfather",
+    "generation": -11,
+    "x": 5140,
+    "y": 900,
+    "w": 265,
+    "h": 142,
+    "birthDate": "c. 1653",
+    "birthPlace": "Virginia or England",
+    "deathDate": "1714",
+    "deathPlace": "Farmers Hall, Essex County, Virginia",
+    "occupations": [
+      "Gentleman Justice of the Old Court (1692\u20131706)",
+      "Planter"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1653 \u2013 1714 \u00b7 Essex VA",
+    "cardPlace": "Farmers Hall, Essex Co., VA",
+    "cardDetail": "Gentleman Justice (1692\u20131706) \u00b7 Plaque",
+    "bio": "Robert Brooke of Farmers Hall (aged 40 when witnessing a 1693 deed) served as Gentleman Justice of the Old Court of Essex County, Virginia from 1692 to 1706. His marble memorial plaque in Essex County commemorates him alongside his son Robert Brooke Jr. (Clerk of the Court 1700 and 1716 Knight of the Golden Horseshoe) and Judge Francis T. Brooke of the Virginia Supreme Court of Appeals. His daughter Mary Brooke married Leonard Tarrant Sr.",
+    "stories": [
+      "Commemorated on a historic marble courthouse plaque in Essex County, Virginia as 'Gentleman Justice of ye old Court, 1692\u20131706'."
+    ],
+    "sources": [
+      {
+        "label": "Virginia Magazine of History & Biography, Vol. 9",
+        "detail": "Brooke of Farmers Hall genealogy, 1693 deposition aged 40, and Essex County Courthouse marble memorial plaque (WikiTree Brooke-20)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "catherine-booth"
+    ],
+    "children": [
+      "mary-brooke"
+    ],
+    "siblings": [],
+    "relicPhoto": "assets/photos/robert-brooke-plaque.jpg",
+    "relicCaption": "Marble Memorial Plaque \u2014 'IN MEMORIAM \u00b7 ROBERT BROOKE, Gentleman Justice of ye old Court, 1692\u20131706' (with son Robert Brooke Jr., 1716 Horse-shoe Knight)",
+    "relicCredit": "Essex County, Virginia Memorial / WikiTree Brooke-20"
+  },
+  {
+    "id": "catherine-booth",
+    "name": "Catherine (Booth) Brooke",
+    "shortTitle": "Catherine (Booth)",
+    "maidenName": "Booth",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandmother",
+    "generation": -11,
+    "x": 5470,
+    "y": 900,
+    "w": 250,
+    "h": 140,
+    "birthDate": "c. 1664",
+    "birthPlace": "Old Rappahannock County, Virginia",
+    "deathDate": "1701",
+    "deathPlace": "Essex County, Virginia",
+    "occupations": [
+      "Colonial Virginia Matriarch"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1664 \u2013 1701 \u00b7 VA",
+    "cardPlace": "Old Rappahannock \u2192 Essex",
+    "cardDetail": "Proved by June 19, 1689 Power of Atty.",
+    "bio": "Catherine Booth was born around 1664 in Old Rappahannock County, Virginia, sister of Humphrey Booth (1635 London \u2013 1685 VA). Her marriage to Robert Brooke of Farmers Hall is proved by a June 19, 1689 power of attorney recorded in Old Rappahannock County.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Old Rappahannock Co. Power of Attorney (June 19, 1689)",
+        "detail": "Proves Catherine Booth's marriage to Robert Brooke and kinship to Humphrey Booth (WikiTree Booth-849)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "robert-brooke-sr"
+    ],
+    "children": [
+      "mary-brooke"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "james-orme",
+    "name": "James Orme of County Mayo",
+    "shortTitle": "James Orme",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandfather",
+    "generation": -11,
+    "x": 7140,
+    "y": 900,
+    "w": 255,
+    "h": 140,
+    "birthDate": "c. 1643",
+    "birthPlace": "England or Ireland",
+    "deathDate": "1707",
+    "deathPlace": "County Mayo, Ireland",
+    "occupations": [
+      "Anglo-Irish Landholder"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-irish",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1643 \u2013 1707 \u00b7 Mayo",
+    "cardPlace": "County Mayo, Ireland",
+    "cardDetail": "Settled in Co. Mayo by 1671",
+    "bio": "James Orme settled in County Mayo, Ireland by 1671 and died there in 1707. He and his wife Elizabeth Barrow were parents of Robert Orme (1680\u20131769) of County Mayo. (Note: While Burke's Landed Gentry speculated a connection to William Orme and Anne Brudenell of Staffordshire, modern genealogists treat that link as unproved and it is intentionally excluded here.)",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Orme-812 & County Mayo Settlement Records",
+        "detail": "Documents settlement in County Mayo by 1671, marriage to Elizabeth Barrow, and death in 1707."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "elizabeth-barrow"
+    ],
+    "children": [
+      "robert-orme"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "elizabeth-barrow",
+    "name": "Elizabeth (Barrow) Orme",
+    "shortTitle": "Elizabeth (Barrow)",
+    "maidenName": "Barrow",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandmother",
+    "generation": -11,
+    "x": 7460,
+    "y": 900,
+    "w": 250,
+    "h": 140,
+    "birthDate": "c. 1650",
+    "birthPlace": "County Cork, Ireland",
+    "deathDate": "July 1718",
+    "deathPlace": "County Mayo, Ireland",
+    "occupations": [
+      "Anglo-Irish Matriarch"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-irish",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1650 \u2013 1718 \u00b7 Ireland",
+    "cardPlace": "Cork \u2192 County Mayo",
+    "cardDetail": "Daughter of Thomas Barrow (1610\u20131680)",
+    "bio": "Born around 1650 in County Cork, Ireland, daughter of Thomas Barrow (1610 Middlesex \u2013 1680 Ireland), Elizabeth married James Orme and died in County Mayo in July 1718.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Barrow-3071 & Anglo-Irish Probate Records",
+        "detail": "Records Cork origin, parentage (Thomas Barrow), marriage to James Orme, and death July 1718 in Co. Mayo."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "james-orme"
+    ],
+    "children": [
+      "robert-orme"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "james-johnston",
+    "name": "James Johnston",
+    "shortTitle": "James Johnston",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandfather",
+    "generation": -11,
+    "x": 7860,
+    "y": 900,
+    "w": 245,
+    "h": 140,
+    "birthDate": "c. 1650",
+    "birthPlace": "Ireland",
+    "deathDate": "1707",
+    "deathPlace": "Ireland",
+    "occupations": [
+      "Irish Gentry"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-irish",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1650 \u2013 1707 \u00b7 Ireland",
+    "cardPlace": "Ireland",
+    "cardDetail": "Father of Elizabeth (Johnston) Orme",
+    "bio": "James Johnston (c. 1650\u20131707) and Elizabeth Leslie were the parents of Elizabeth (Johnston) Orme (1685\u20131761) of County Mayo, Ireland.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Johnston-29040",
+        "detail": "Documents marriage to Elizabeth Leslie and daughter Elizabeth (Johnston) Orme (1685\u20131761)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "elizabeth-leslie"
+    ],
+    "children": [
+      "elizabeth-johnston"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "elizabeth-leslie",
+    "name": "Elizabeth (Leslie) Johnston",
+    "shortTitle": "Elizabeth (Leslie)",
+    "maidenName": "Leslie",
+    "nicknames": [],
+    "role": "Maternal 9x Great-Grandmother",
+    "generation": -11,
+    "x": 8180,
+    "y": 900,
+    "w": 250,
+    "h": 140,
+    "birthDate": "c. 1658",
+    "birthPlace": "Ireland",
+    "deathDate": "1750",
+    "deathPlace": "Ireland",
+    "occupations": [
+      "Irish Matriarch"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-irish",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1658 \u2013 1750 \u00b7 Ireland",
+    "cardPlace": "Ireland",
+    "cardDetail": "Mother of Elizabeth (Johnston) Orme",
+    "bio": "Elizabeth Leslie (c. 1658\u20131750) married James Johnston in Ireland and lived into her nineties; their daughter Elizabeth married Robert Orme of County Mayo.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Leslie-4978",
+        "detail": "Documents lifespan c. 1658\u20131750 in Ireland and daughter Elizabeth (Johnston) Orme."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "james-johnston"
+    ],
+    "children": [
+      "elizabeth-johnston"
+    ],
+    "siblings": []
+  },
   {
     "id": "robert-kerby",
     "name": "Robert Kerby (Kirby)",
@@ -167,8 +825,8 @@
     ],
     "role": "Maternal 8x Great-Grandfather",
     "generation": -10,
-    "x": 3140,
-    "y": 660,
+    "x": 3240,
+    "y": 1260,
     "w": 255,
     "h": 138,
     "birthDate": "May 1, 1662",
@@ -200,7 +858,10 @@
     "researchLeads": [
       "Browse York County VA probate wills/inventories on FamilySearch for Thomas Kirby (1668) and Robert Kerby (1727)."
     ],
-    "parents": [],
+    "parents": [
+      "thomas-kerby",
+      "mary-kerby"
+    ],
     "spouses": [
       "catherine-clarke"
     ],
@@ -219,8 +880,8 @@
     ],
     "role": "Maternal 8x Great-Grandmother",
     "generation": -10,
-    "x": 3480,
-    "y": 660,
+    "x": 3600,
+    "y": 1260,
     "w": 255,
     "h": 138,
     "birthDate": "December 1, 1672",
@@ -250,7 +911,10 @@
       }
     ],
     "researchLeads": [],
-    "parents": [],
+    "parents": [
+      "john-clark",
+      "elizabeth-fason"
+    ],
     "spouses": [
       "robert-kerby"
     ],
@@ -269,8 +933,8 @@
     ],
     "role": "Maternal 8x Great-Grandfather",
     "generation": -10,
-    "x": 3900,
-    "y": 660,
+    "x": 4340,
+    "y": 1260,
     "w": 255,
     "h": 138,
     "birthDate": "c. 1672",
@@ -300,7 +964,10 @@
       }
     ],
     "researchLeads": [],
-    "parents": [],
+    "parents": [
+      "bartholomew-owen",
+      "joanna-jennings"
+    ],
     "spouses": [
       "lydia-lansford"
     ],
@@ -319,8 +986,8 @@
     ],
     "role": "Maternal 8x Great-Grandmother",
     "generation": -10,
-    "x": 4240,
-    "y": 660,
+    "x": 4680,
+    "y": 1260,
     "w": 255,
     "h": 138,
     "birthDate": "c. 1680 (est.)",
@@ -365,8 +1032,8 @@
     "nicknames": [],
     "role": "Maternal 8x Great-Grandfather",
     "generation": -10,
-    "x": 4680,
-    "y": 660,
+    "x": 5060,
+    "y": 1260,
     "w": 255,
     "h": 138,
     "birthDate": "c. 1660 / 1682",
@@ -411,8 +1078,8 @@
     "nicknames": [],
     "role": "Maternal 8x Great-Grandmother",
     "generation": -10,
-    "x": 5020,
-    "y": 660,
+    "x": 5420,
+    "y": 1260,
     "w": 255,
     "h": 138,
     "birthDate": "c. 1674 \u2013 1684",
@@ -442,7 +1109,10 @@
       }
     ],
     "researchLeads": [],
-    "parents": [],
+    "parents": [
+      "robert-brooke-sr",
+      "catherine-booth"
+    ],
     "spouses": [
       "leonard-tarrant-sr"
     ],
@@ -461,8 +1131,8 @@
     ],
     "role": "Maternal 7x Great-Grandfather",
     "generation": -9,
-    "x": 3500,
-    "y": 1040,
+    "x": 3760,
+    "y": 1620,
     "w": 260,
     "h": 138,
     "birthDate": "July 19, 1698",
@@ -516,8 +1186,8 @@
     ],
     "role": "Maternal 7x Great-Grandmother",
     "generation": -9,
-    "x": 3880,
-    "y": 1040,
+    "x": 4140,
+    "y": 1620,
     "w": 260,
     "h": 138,
     "birthDate": "January 3, 1713",
@@ -565,8 +1235,8 @@
     "nicknames": [],
     "role": "Maternal 7x Great-Grandfather \u00b7 Revolutionary War Patriot",
     "generation": -9,
-    "x": 4850,
-    "y": 1040,
+    "x": 5240,
+    "y": 1620,
     "w": 285,
     "h": 142,
     "birthDate": "April 4, 1713 / 1714",
@@ -611,7 +1281,10 @@
     "children": [
       "elizabeth-tarrant"
     ],
-    "siblings": []
+    "siblings": [],
+    "relicPhoto": "assets/photos/leonard-tarrant-will.jpg",
+    "relicCaption": "Last Will & Testament of Leonard Tarrant Sr. (Feb. 23, 1791, Ninety Six District, SC) \u2014 'thirdly I give to my Daughter Elizabeth Kirby, five pound'",
+    "relicCredit": "Greenville Co., SC Will Book A, p. 41 / WikiTree Tarrant-48"
   },
   {
     "id": "george-leech",
@@ -621,8 +1294,8 @@
     "nicknames": [],
     "role": "Maternal 7x Great-Grandfather",
     "generation": -9,
-    "x": 5840,
-    "y": 1040,
+    "x": 6460,
+    "y": 1620,
     "w": 255,
     "h": 138,
     "birthDate": "c. 1668",
@@ -671,8 +1344,8 @@
     "nicknames": [],
     "role": "Maternal 7x Great-Grandmother",
     "generation": -9,
-    "x": 6180,
-    "y": 1040,
+    "x": 6800,
+    "y": 1620,
     "w": 255,
     "h": 138,
     "birthDate": "c. 1669",
@@ -715,8 +1388,8 @@
     "nicknames": [],
     "role": "Maternal 7x Great-Grandfather",
     "generation": -9,
-    "x": 6620,
-    "y": 1040,
+    "x": 7320,
+    "y": 1620,
     "w": 255,
     "h": 138,
     "birthDate": "c. 1672 / 1680",
@@ -748,7 +1421,10 @@
     "researchLeads": [
       "Examine National Archives Dublin Orme estate papers (Vol. 2 p. 130) to clarify James Orme's actual pre-1671 English parish origin."
     ],
-    "parents": [],
+    "parents": [
+      "james-orme",
+      "elizabeth-barrow"
+    ],
     "spouses": [
       "elizabeth-johnston"
     ],
@@ -765,8 +1441,8 @@
     "nicknames": [],
     "role": "Maternal 7x Great-Grandmother",
     "generation": -9,
-    "x": 6960,
-    "y": 1040,
+    "x": 7680,
+    "y": 1620,
     "w": 255,
     "h": 138,
     "birthDate": "c. 1685",
@@ -792,7 +1468,10 @@
       }
     ],
     "researchLeads": [],
-    "parents": [],
+    "parents": [
+      "james-johnston",
+      "elizabeth-leslie"
+    ],
     "spouses": [
       "robert-orme"
     ],
@@ -811,8 +1490,8 @@
     ],
     "role": "Maternal 6x Great-Grandfather \u00b7 Revolutionary War Patriot",
     "generation": -8,
-    "x": 3900,
-    "y": 1420,
+    "x": 4260,
+    "y": 1980,
     "w": 285,
     "h": 142,
     "birthDate": "July 14, 1738",
@@ -859,7 +1538,13 @@
     "children": [
       "solomon-kerby"
     ],
-    "siblings": []
+    "siblings": [],
+    "relicPhoto": "assets/photos/david-kirby-sar.jpg",
+    "relicCaption": "Sons of the American Revolution (SAR) Patriot Application \u2014 'David Kirby took Oath of Allegiance in Henry Co., Va. 9-13-1777, aged 39'",
+    "relicCredit": "NSSAR Records / WikiTree Kirby-136",
+    "relicPhoto2": "assets/photos/david-kirby-will-1811.jpg",
+    "relicCaption2": "Warren County, Kentucky Will of David Kerby (April 26, 1811, p. 236) \u2014 naming son Solomon Kerby alongside his brothers and sisters",
+    "relicCredit2": "Warren Co., KY Probate / WikiTree Kirby-136"
   },
   {
     "id": "elizabeth-tarrant",
@@ -869,8 +1554,8 @@
     "nicknames": [],
     "role": "Maternal 6x Great-Grandmother",
     "generation": -8,
-    "x": 4360,
-    "y": 1420,
+    "x": 4720,
+    "y": 1980,
     "w": 265,
     "h": 138,
     "birthDate": "c. 1739 \u2013 1742 (June 7, 1742 / c. 1740)",
@@ -917,8 +1602,8 @@
     "nicknames": [],
     "role": "Maternal 6x Great-Grandfather",
     "generation": -8,
-    "x": 6200,
-    "y": 1420,
+    "x": 6840,
+    "y": 1980,
     "w": 260,
     "h": 138,
     "birthDate": "c. 1694",
@@ -966,8 +1651,8 @@
     "nicknames": [],
     "role": "Maternal 6x Great-Grandmother",
     "generation": -8,
-    "x": 6580,
-    "y": 1420,
+    "x": 7220,
+    "y": 1980,
     "w": 260,
     "h": 138,
     "birthDate": "c. 1715 \u2013 1716",
@@ -1015,8 +1700,8 @@
     ],
     "role": "Maternal 5x Great-Grandfather",
     "generation": -7,
-    "x": 3940,
-    "y": 1800,
+    "x": 4300,
+    "y": 2340,
     "w": 265,
     "h": 138,
     "birthDate": "1762 \u2013 1763",
@@ -1070,8 +1755,8 @@
     "nicknames": [],
     "role": "Maternal 5x Great-Grandmother",
     "generation": -7,
-    "x": 4320,
-    "y": 1800,
+    "x": 4680,
+    "y": 2340,
     "w": 260,
     "h": 138,
     "birthDate": "c. 1774 (est.)",
@@ -1107,6 +1792,48 @@
     "siblings": []
   },
   {
+    "id": "lewis-atkinson",
+    "name": "Lewis Atkinson",
+    "shortTitle": "Lewis Atkinson",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 5x Great-Grandfather",
+    "generation": -7,
+    "x": 6280,
+    "y": 2340,
+    "w": 255,
+    "h": 140,
+    "birthDate": "c. 1755",
+    "birthPlace": "Ireland or Scotland",
+    "deathDate": "Unknown",
+    "deathPlace": "County Sligo, Ireland",
+    "occupations": [
+      "Atkinson Patriarch (Co. Sligo)"
+    ],
+    "addresses": [],
+    "lineageGroup": "direct-maternal-irish",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "b. c. 1755 \u00b7 Ireland",
+    "cardPlace": "Ireland / Scotland \u2192 Co. Sligo",
+    "cardDetail": "Father of Phillip Atkinson Sr.",
+    "bio": "Recorded in the Atkinson family WikiTree lineage (Atkinson-3586) as born circa 1755 in Ireland or Scotland and father of Phillip Atkinson Sr. (1783\u20131849) of County Sligo and Peoria County, Illinois. Marked secondary confidence pending Irish parish verification.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Atkinson-3586",
+        "detail": "Atkinson family GEDCOM pedigree recording Lewis Atkinson (b. c. 1755) as father of Phillip Atkinson Sr. (1783\u20131849)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [],
+    "children": [
+      "phillip-atkinson-sr"
+    ],
+    "siblings": []
+  },
+  {
     "id": "robert-leech",
     "name": "Robert Leech of Rinroe",
     "shortTitle": "Robert Leech",
@@ -1114,8 +1841,8 @@
     "nicknames": [],
     "role": "Maternal 5x Great-Grandfather",
     "generation": -7,
-    "x": 6200,
-    "y": 1800,
+    "x": 6840,
+    "y": 2340,
     "w": 260,
     "h": 138,
     "birthDate": "1748",
@@ -1165,8 +1892,8 @@
     ],
     "role": "Maternal 5x Great-Grandmother",
     "generation": -7,
-    "x": 6580,
-    "y": 1800,
+    "x": 7220,
+    "y": 2340,
     "w": 255,
     "h": 138,
     "birthDate": "c. 1753",
@@ -1211,8 +1938,8 @@
     ],
     "role": "Maternal 4x Great-Grandfather",
     "generation": -6,
-    "x": 3760,
-    "y": 2180,
+    "x": 4120,
+    "y": 2700,
     "w": 265,
     "h": 138,
     "birthDate": "March 18, 1782",
@@ -1263,8 +1990,8 @@
     ],
     "role": "Maternal 4x Great-Grandmother",
     "generation": -6,
-    "x": 4140,
-    "y": 2180,
+    "x": 4500,
+    "y": 2700,
     "w": 265,
     "h": 138,
     "birthDate": "May 19, 1808",
@@ -1314,8 +2041,8 @@
     ],
     "role": "Maternal 4x Great-Grandfather",
     "generation": -6,
-    "x": 5780,
-    "y": 2180,
+    "x": 6280,
+    "y": 2700,
     "w": 265,
     "h": 138,
     "birthDate": "c. 1783",
@@ -1352,7 +2079,9 @@
     "researchLeads": [
       "Trace Lewis Atkinson (b. c. 1755, Ireland/Scotland) in 18th-century Sligo/Mayo leases & Hearth Money Rolls."
     ],
-    "parents": [],
+    "parents": [
+      "lewis-atkinson"
+    ],
     "spouses": [
       "anne-leech"
     ],
@@ -1371,8 +2100,8 @@
     ],
     "role": "Maternal 4x Great-Grandmother",
     "generation": -6,
-    "x": 6160,
-    "y": 2180,
+    "x": 6660,
+    "y": 2700,
     "w": 265,
     "h": 138,
     "birthDate": "c. 1782",
@@ -1420,8 +2149,8 @@
     "nicknames": [],
     "role": "Maternal 4x Great-Grandfather",
     "generation": -6,
-    "x": 6760,
-    "y": 2180,
+    "x": 7300,
+    "y": 2700,
     "w": 265,
     "h": 138,
     "birthDate": "1794",
@@ -1466,8 +2195,8 @@
     "nicknames": [],
     "role": "Maternal 4x Great-Grandmother",
     "generation": -6,
-    "x": 7140,
-    "y": 2180,
+    "x": 7680,
+    "y": 2700,
     "w": 265,
     "h": 138,
     "birthDate": "Christened May 11, 1806",
@@ -1516,8 +2245,8 @@
     ],
     "role": "Maternal 3x Great-Grandfather",
     "generation": -5,
-    "x": 3580,
-    "y": 2560,
+    "x": 3920,
+    "y": 3080,
     "w": 275,
     "h": 140,
     "birthDate": "February 22, 1822",
@@ -1557,6 +2286,9 @@
       "louisa-jane-hudson"
     ],
     "children": [
+      "allen-ralph-ewing",
+      "obediah-hudson-ewing",
+      "beza-leel-ewing",
       "mary-delilah-ewing"
     ],
     "siblings": []
@@ -1571,8 +2303,8 @@
     ],
     "role": "Maternal 3x Great-Grandmother",
     "generation": -5,
-    "x": 3960,
-    "y": 2560,
+    "x": 4310,
+    "y": 3080,
     "w": 270,
     "h": 140,
     "birthDate": "November 1829",
@@ -1612,6 +2344,9 @@
       "jonathan-nathan-ewing"
     ],
     "children": [
+      "allen-ralph-ewing",
+      "obediah-hudson-ewing",
+      "beza-leel-ewing",
       "mary-delilah-ewing"
     ],
     "siblings": []
@@ -1626,10 +2361,10 @@
     ],
     "role": "Maternal 3x Great-Grandfather \u00b7 Author & Physicist",
     "generation": -5,
-    "x": 6160,
-    "y": 2560,
-    "w": 290,
-    "h": 144,
+    "x": 6780,
+    "y": 3080,
+    "w": 340,
+    "h": 148,
     "birthDate": "June 15, 1826",
     "birthPlace": "Rathlee House, Easky, County Sligo, Ireland",
     "deathDate": "October 13, 1898 (Age 72)",
@@ -1676,9 +2411,19 @@
       "lucy-campbell"
     ],
     "children": [
-      "edwin-victor-atkinson"
+      "edwin-victor-atkinson",
+      "lillie-atkinson",
+      "eugene-l-atkinson",
+      "george-theodore-atkinson"
     ],
-    "siblings": []
+    "siblings": [],
+    "photo": "assets/photos/philip-atkinson.jpg",
+    "photoCaption": "Dr. Philip Atkinson, A.M., Ph.D. (1826\u20131898) \u2014 Chicago Studio Portrait, c. 1895",
+    "photoCredit": "Public Domain / WikiTree Atkinson-3587",
+    "signaturePhoto": "assets/photos/philip-atkinson-sig.jpg",
+    "relicPhoto": "assets/photos/atkinson-1895-book.jpg",
+    "relicCaption": "Title Page of 'Electricity for Everybody' (New York: The Century Co., 1895) \u2014 Library of Congress Copyright Stamp, July 9, 1895",
+    "relicCredit": "Library of Congress / Internet Archive"
   },
   {
     "id": "lucy-campbell",
@@ -1688,8 +2433,8 @@
     "nicknames": [],
     "role": "Maternal 3x Great-Grandmother",
     "generation": -5,
-    "x": 6560,
-    "y": 2560,
+    "x": 7220,
+    "y": 3080,
     "w": 270,
     "h": 140,
     "birthDate": "April 23, 1827",
@@ -1725,7 +2470,10 @@
       "dr-philip-atkinson"
     ],
     "children": [
-      "edwin-victor-atkinson"
+      "edwin-victor-atkinson",
+      "lillie-atkinson",
+      "eugene-l-atkinson",
+      "george-theodore-atkinson"
     ],
     "siblings": []
   },
@@ -1740,9 +2488,9 @@
     ],
     "role": "Ancestral Origin \u00b7 Marota Lineage",
     "generation": -4,
-    "x": 880,
-    "y": 2980,
-    "w": 310,
+    "x": 680,
+    "y": 3540,
+    "w": 300,
     "h": 144,
     "birthDate": "19th Century \u2013 Early 20th c.",
     "birthPlace": "Calabria, Southern Italy",
@@ -1801,9 +2549,9 @@
     ],
     "role": "Patrilineal Ancestral Horizon",
     "generation": -4,
-    "x": 1600,
-    "y": 2980,
-    "w": 320,
+    "x": 1340,
+    "y": 3540,
+    "w": 315,
     "h": 146,
     "birthDate": "Documented by 1747",
     "birthPlace": "Genova & Levanto (Lizza), Liguria, Italy",
@@ -1858,7 +2606,10 @@
     "children": [
       "alberto-cadelago"
     ],
-    "siblings": []
+    "siblings": [],
+    "relicPhoto": "assets/photos/cadelago-1843-titlepage.jpg",
+    "relicCaption": "Title Page of 'Lucrezia e Atreo: Tragedie del Dottore Francesco Cadelago' (Firenze, 1843) \u2014 University of California Library Archival Copy",
+    "relicCredit": "University of California Library / Internet Archive"
   },
   {
     "id": "house-deri",
@@ -1872,9 +2623,9 @@
     ],
     "role": "Ancestral Origin \u00b7 Deri Lineage",
     "generation": -4,
-    "x": 2080,
-    "y": 2980,
-    "w": 310,
+    "x": 1780,
+    "y": 3540,
+    "w": 300,
     "h": 144,
     "birthDate": "Attested 13th Century+",
     "birthPlace": "Tuscany (Florence, Pisa, Lucca) \u2192 Liguria",
@@ -1934,9 +2685,9 @@
     ],
     "role": "Ancestral Origin \u00b7 Granelli Lineage",
     "generation": -4,
-    "x": 2720,
-    "y": 2980,
-    "w": 310,
+    "x": 2360,
+    "y": 3540,
+    "w": 300,
     "h": 144,
     "birthDate": "Attested 1171 / Parish 1613+",
     "birthPlace": "Bedonia & Val di Taro, Parma, Emilia-Romagna",
@@ -1999,9 +2750,9 @@
     ],
     "role": "Ancestral Origin \u00b7 Bonardi Lineage",
     "generation": -4,
-    "x": 3200,
-    "y": 2980,
-    "w": 310,
+    "x": 2780,
+    "y": 3540,
+    "w": 300,
     "h": 144,
     "birthDate": "Medieval Roots \u2013 1900",
     "birthPlace": "Bedonia (Parma) & Lombardy, Italy",
@@ -2051,6 +2802,216 @@
     "siblings": []
   },
   {
+    "id": "allen-ralph-ewing",
+    "name": "Allen Ralph Ewing",
+    "shortTitle": "Allen Ralph Ewing",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 2x Great-Granduncle",
+    "generation": -4,
+    "x": 3440,
+    "y": 3540,
+    "w": 235,
+    "h": 138,
+    "birthDate": "February 1850",
+    "birthPlace": "Caldwell Township, Appanoose County, Iowa",
+    "deathDate": "October 4, 1917",
+    "deathPlace": "Kansas",
+    "occupations": [
+      "Midwest Pioneer Farmer"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1850 \u2013 1917 \u00b7 IA \u2192 KS",
+    "cardPlace": "Appanoose, IA \u2192 Kansas",
+    "cardDetail": "Brother of Mary Delilah Ewing",
+    "bio": "Eldest brother of Mary Delilah (Ewing) Phillips, born in February 1850 in Caldwell Township, Appanoose County, Iowa (enumerated aged 0 in the 1850 Federal Census) and died October 4, 1917 in Kansas.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "1850 US Federal Census & WikiTree Ewing-5124",
+        "detail": "Enumerated aged 0 in Caldwell, Appanoose Co., IA in parents' household; died Oct. 4, 1917 in Kansas."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "jonathan-nathan-ewing",
+      "louisa-jane-hudson"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "obediah-hudson-ewing",
+      "beza-leel-ewing",
+      "mary-delilah-ewing"
+    ]
+  },
+  {
+    "id": "obediah-hudson-ewing",
+    "name": "Obediah Hudson Ewing",
+    "shortTitle": "Obediah H. Ewing",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 2x Great-Granduncle",
+    "generation": -4,
+    "x": 3715,
+    "y": 3540,
+    "w": 235,
+    "h": 138,
+    "birthDate": "1852",
+    "birthPlace": "Appanoose County, Iowa",
+    "deathDate": "Unknown",
+    "deathPlace": "United States",
+    "occupations": [
+      "Pioneer Son"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "b. 1852 \u00b7 Appanoose, IA",
+    "cardPlace": "Appanoose County, Iowa",
+    "cardDetail": "Named for grandfather O. H. Hudson",
+    "bio": "Born in 1852 in Appanoose County, Iowa to Jonathan Nathan Ewing and Louisa Jane Hudson, bearing his maternal grandfather Obediah H. Hudson's full given name.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Ewing-7405 (1860 & 1870 US Federal Censuses)",
+        "detail": "Documents birth in Appanoose County, Iowa in 1852."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "jonathan-nathan-ewing",
+      "louisa-jane-hudson"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "allen-ralph-ewing",
+      "beza-leel-ewing",
+      "mary-delilah-ewing"
+    ]
+  },
+  {
+    "id": "beza-leel-ewing",
+    "name": "Beza Leel Ewing",
+    "shortTitle": "Beza Leel Ewing",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 2x Great-Granduncle",
+    "generation": -4,
+    "x": 3995,
+    "y": 3540,
+    "w": 240,
+    "h": 138,
+    "birthDate": "August 31, 1857",
+    "birthPlace": "Iowa / Missouri",
+    "deathDate": "June 6, 1914",
+    "deathPlace": "Oklahoma",
+    "occupations": [
+      "Oklahoma Frontier Farmer"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1857 \u2013 1914 \u00b7 IA \u2192 OK",
+    "cardPlace": "Kickapoo, Lincoln Co., OK",
+    "cardDetail": "Hosted elderly parents in 1900 Census",
+    "bio": "Born August 31, 1857, Beza Leel (Bezaleel) Ewing settled in Kickapoo, Lincoln County, Oklahoma Territory, where he and wife Susan L. Ewing cared for his elderly parents John and Louisa Ewing in the 1900 US Federal Census before John moved west to Upper Lake, California.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "1900 US Federal Census (Kickapoo, Lincoln, OK) & WikiTree Ewing-7406",
+        "detail": "Lists Bezaleel Ewing (42), wife Susan L. (33), five children, and parents Jonathan (74) & Louisa J. Ewing (70)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "jonathan-nathan-ewing",
+      "louisa-jane-hudson"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "allen-ralph-ewing",
+      "obediah-hudson-ewing",
+      "mary-delilah-ewing"
+    ]
+  },
+  {
+    "id": "mary-delilah-ewing",
+    "name": "Mary Delilah (Ewing) Phillips",
+    "shortTitle": "Mary Delilah Ewing",
+    "maidenName": "Ewing",
+    "nicknames": [
+      "Delilah",
+      "Mary D."
+    ],
+    "role": "Maternal 2x Great-Grandmother",
+    "generation": -4,
+    "x": 4380,
+    "y": 3540,
+    "w": 275,
+    "h": 140,
+    "birthDate": "January 14, 1849",
+    "birthPlace": "Iowa or Missouri (1850 Census Appanoose Co., IA)",
+    "deathDate": "June 20, 1929 (Age 80)",
+    "deathPlace": "Lake County, California (Buried Upper Lake Cemetery)",
+    "occupations": [
+      "Lake County Pioneer Matriarch"
+    ],
+    "addresses": [
+      "Caldwell, Appanoose Co., IA (1850)",
+      "Jackson Co., MO (1870)",
+      "Upper Lake & Saratoga Springs, Lake Co., CA"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1849 \u2013 1929 \u00b7 IA \u2192 Upper Lake",
+    "cardPlace": "Upper Lake, Lake County, CA",
+    "cardDetail": "Find a Grave #110888344 \u00b7 Mother of Walter L.",
+    "bio": "Born January 14, 1849 (listed at age 1 in Caldwell, Appanoose County, Iowa in 1850), Mary Delilah Ewing was the eldest child of Jonathan Nathan Ewing and Louisa Jane Hudson. She moved to Lake County, California, marrying Luther Rose Phillips (having Almery Jane, Ann Viela, Xerxes Alexander, Walter Leonidas, Alice Emma, and Loretta S. Phillips). Eight years after Luther's 1894 passing, she married Schuyler Douglas Phillips on November 5, 1902 in Lake County. She died June 20, 1929 and rests at Upper Lake Cemetery. Upper Lake Cemetery records (Block 8, Lot 1, deed received March 19, 1898) document the tall PHILLIPS obelisk where she rests beside Luther Rose Phillips, her father Jonathan Nathan Ewing (d. 1912, aged 91), her daughter Ann Viela Creighton, and her second husband Schuyler Douglas Phillips (married 1902, d. 1915).",
+    "stories": [
+      "Three Generations in Upper Lake: Upper Lake Cemetery holds Jonathan & Louisa Ewing, Mary Delilah Ewing Phillips & Luther Rose Phillips\u2014and generations later, great-grandson Robert James Phillips (d. 2011)!"
+    ],
+    "sources": [
+      {
+        "label": "Find a Grave #110888344, 1850 Appanoose IA Census & WikiTree Ewing-7404",
+        "detail": "Verifies Jan 14, 1849 \u2013 Jun 20, 1929 dates, Ewing parentage, all 6 Phillips children, and 1902 Lake County remarriage."
+      },
+      {
+        "label": "Upper Lake Cemetery Block 8, Lot 1 (CaGenWeb Lake County)",
+        "detail": "Deed March 19, 1898 to Mary Phillips; tall PHILLIPS obelisk listing Luther R., Mary D., John N. Ewing, Ann Creighton, and S. D. Phillips."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "jonathan-nathan-ewing",
+      "louisa-jane-hudson"
+    ],
+    "spouses": [
+      "luther-rose-phillips"
+    ],
+    "children": [
+      "almery-jane-phillips",
+      "ann-viela-phillips",
+      "alice-emma-phillips",
+      "xerxes-alexander-phillips",
+      "loretta-phillips-brush",
+      "walter-leonidas-phillips"
+    ],
+    "siblings": [
+      "allen-ralph-ewing",
+      "obediah-hudson-ewing",
+      "beza-leel-ewing"
+    ]
+  },
+  {
     "id": "luther-rose-phillips",
     "name": "Luther Rose Phillips",
     "shortTitle": "Luther Rose Phillips",
@@ -2060,8 +3021,8 @@
     ],
     "role": "Maternal 2x Great-Grandfather",
     "generation": -4,
-    "x": 4420,
-    "y": 2980,
+    "x": 4780,
+    "y": 3540,
     "w": 275,
     "h": 140,
     "birthDate": "August 2, 1833",
@@ -2088,6 +3049,10 @@
       {
         "label": "Find a Grave #110888515, CAGenWeb Upper Lake Cemetery & WikiTree Phillips-63188",
         "detail": "Confirms Aug 2, 1833 \u2013 Sep 6, 1894 dates, Upper Lake Block 8 burial, and marriage to Mary Delilah Ewing."
+      },
+      {
+        "label": "Upper Lake Cemetery Block 8, Lot 1 (CaGenWeb Lake County)",
+        "detail": "Tall PHILLIPS obelisk inscribed 'Died Sept. 6, 1894, 61 Yrs. 1 Mo. 4 Ds.'"
       }
     ],
     "researchLeads": [
@@ -2098,63 +3063,61 @@
       "mary-delilah-ewing"
     ],
     "children": [
+      "almery-jane-phillips",
+      "ann-viela-phillips",
+      "alice-emma-phillips",
+      "xerxes-alexander-phillips",
+      "loretta-phillips-brush",
       "walter-leonidas-phillips"
     ],
     "siblings": []
   },
   {
-    "id": "mary-delilah-ewing",
-    "name": "Mary Delilah (Ewing) Phillips",
-    "shortTitle": "Mary Delilah Ewing",
-    "maidenName": "Ewing",
+    "id": "mathilde-mueller",
+    "name": "Mathilde (Mueller) Atkinson",
+    "shortTitle": "Mathilde Mueller",
+    "maidenName": "Mueller",
     "nicknames": [
-      "Delilah",
-      "Mary D."
+      "Matilda",
+      "Mathilda Hite"
     ],
     "role": "Maternal 2x Great-Grandmother",
     "generation": -4,
-    "x": 4820,
-    "y": 2980,
-    "w": 275,
+    "x": 6360,
+    "y": 3540,
+    "w": 270,
     "h": 140,
-    "birthDate": "January 14, 1849",
-    "birthPlace": "Iowa or Missouri (1850 Census Appanoose Co., IA)",
-    "deathDate": "June 20, 1929 (Age 80)",
-    "deathPlace": "Lake County, California (Buried Upper Lake Cemetery)",
-    "occupations": [
-      "Lake County Pioneer Matriarch"
-    ],
+    "birthDate": "November 1868",
+    "birthPlace": "Illinois (German/Prussian heritage notes)",
+    "deathDate": "June 15, 1958 (Age 89)",
+    "deathPlace": "Santa Clara County, California",
+    "occupations": [],
     "addresses": [
-      "Caldwell, Appanoose Co., IA (1850)",
-      "Jackson Co., MO (1870)",
-      "Upper Lake & Saratoga Springs, Lake Co., CA"
+      "Illinois \u2192 San Francisco (1900) \u2192 Oakland (1910) \u2192 Santa Clara Co., CA"
     ],
-    "lineageGroup": "direct-maternal-ca",
+    "lineageGroup": "direct-maternal-midwest",
     "isDirectLine": true,
-    "confidence": "verified-primary",
-    "cardDates": "1849 \u2013 1929 \u00b7 IA \u2192 Upper Lake",
-    "cardPlace": "Upper Lake, Lake County, CA",
-    "cardDetail": "Find a Grave #110888344 \u00b7 Mother of Walter L.",
-    "bio": "Born January 14, 1849 (listed at age 1 in Caldwell, Appanoose County, Iowa in 1850), Mary Delilah Ewing was the eldest child of Jonathan Nathan Ewing and Louisa Jane Hudson. She moved to Lake County, California, marrying Luther Rose Phillips (having Almery Jane, Ann Viela, Xerxes Alexander, Walter Leonidas, Alice Emma, and Loretta S. Phillips). Eight years after Luther's 1894 passing, she married Schuyler Douglas Phillips on November 5, 1902 in Lake County. She died June 20, 1929 and rests at Upper Lake Cemetery.",
-    "stories": [
-      "Three Generations in Upper Lake: Upper Lake Cemetery holds Jonathan & Louisa Ewing, Mary Delilah Ewing Phillips & Luther Rose Phillips\u2014and generations later, great-grandson Robert James Phillips (d. 2011)!"
-    ],
+    "confidence": "verified-secondary",
+    "cardDates": "1868 \u2013 1958 \u00b7 IL \u2192 CA",
+    "cardPlace": "SF \u2192 Oakland \u2192 Santa Clara, CA",
+    "cardDetail": "German-Illinois Roots \u00b7 Vesta's mother",
+    "bio": "Mathilde Mueller (b. November 1868 in Illinois, with German/Prussian family origins noted in census citations) married Edwin Victor Atkinson and raised daughter Vesta A. Atkinson in San Francisco and Oakland before passing on June 15, 1958 in Santa Clara County, California.",
+    "stories": [],
     "sources": [
       {
-        "label": "Find a Grave #110888344, 1850 Appanoose IA Census & WikiTree Ewing-7404",
-        "detail": "Verifies Jan 14, 1849 \u2013 Jun 20, 1929 dates, Ewing parentage, all 6 Phillips children, and 1902 Lake County remarriage."
+        "label": "WikiTree Mueller-1923 & 1900/1910 U.S. Censuses",
+        "detail": "Confirms Nov 1868 birth, 1900 SF & 1910 Oakland residence with Vesta, and June 15, 1958 Santa Clara death."
       }
     ],
-    "researchLeads": [],
-    "parents": [
-      "jonathan-nathan-ewing",
-      "louisa-jane-hudson"
+    "researchLeads": [
+      "Inspect California Death Index (1958) for Mathilde's parents' exact German/Illinois names."
     ],
+    "parents": [],
     "spouses": [
-      "luther-rose-phillips"
+      "edwin-victor-atkinson"
     ],
     "children": [
-      "walter-leonidas-phillips"
+      "vesta-atkinson"
     ],
     "siblings": []
   },
@@ -2168,9 +3131,9 @@
     ],
     "role": "Maternal 2x Great-Grandfather",
     "generation": -4,
-    "x": 6000,
-    "y": 2980,
-    "w": 280,
+    "x": 6740,
+    "y": 3540,
+    "w": 275,
     "h": 140,
     "birthDate": "February 1858",
     "birthPlace": "Worth Township, Cook County, Illinois",
@@ -2212,56 +3175,152 @@
     "children": [
       "vesta-atkinson"
     ],
-    "siblings": []
+    "siblings": [
+      "lillie-atkinson",
+      "eugene-l-atkinson",
+      "george-theodore-atkinson"
+    ]
   },
   {
-    "id": "mathilde-mueller",
-    "name": "Mathilde (Mueller) Atkinson",
-    "shortTitle": "Mathilde Mueller",
-    "maidenName": "Mueller",
-    "nicknames": [
-      "Matilda",
-      "Mathilda Hite"
-    ],
-    "role": "Maternal 2x Great-Grandmother",
+    "id": "lillie-atkinson",
+    "name": "Lillie Atkinson",
+    "shortTitle": "Lillie Atkinson",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 2x Great-Grandaunt",
     "generation": -4,
-    "x": 6400,
-    "y": 2980,
-    "w": 270,
-    "h": 140,
-    "birthDate": "November 1868",
-    "birthPlace": "Illinois (German/Prussian heritage notes)",
-    "deathDate": "June 15, 1958 (Age 89)",
-    "deathPlace": "Santa Clara County, California",
-    "occupations": [],
-    "addresses": [
-      "Illinois \u2192 San Francisco (1900) \u2192 Oakland (1910) \u2192 Santa Clara Co., CA"
+    "x": 7120,
+    "y": 3540,
+    "w": 230,
+    "h": 138,
+    "birthDate": "1856",
+    "birthPlace": "Illinois",
+    "deathDate": "Unknown",
+    "deathPlace": "Illinois",
+    "occupations": [
+      "Eldest Daughter of Dr. Philip Atkinson"
     ],
-    "lineageGroup": "direct-maternal-midwest",
-    "isDirectLine": true,
-    "confidence": "verified-secondary",
-    "cardDates": "1868 \u2013 1958 \u00b7 IL \u2192 CA",
-    "cardPlace": "SF \u2192 Oakland \u2192 Santa Clara, CA",
-    "cardDetail": "German-Illinois Roots \u00b7 Vesta's mother",
-    "bio": "Mathilde Mueller (b. November 1868 in Illinois, with German/Prussian family origins noted in census citations) married Edwin Victor Atkinson and raised daughter Vesta A. Atkinson in San Francisco and Oakland before passing on June 15, 1958 in Santa Clara County, California.",
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "b. 1856 \u00b7 Illinois",
+    "cardPlace": "Illinois",
+    "cardDetail": "Elder sister of Edwin V. Atkinson",
+    "bio": "Eldest child of Dr. Philip Atkinson and Lucy Campbell, born in Illinois in 1856.",
     "stories": [],
     "sources": [
       {
-        "label": "WikiTree Mueller-1923 & 1900/1910 U.S. Censuses",
-        "detail": "Confirms Nov 1868 birth, 1900 SF & 1910 Oakland residence with Vesta, and June 15, 1958 Santa Clara death."
+        "label": "WikiTree Atkinson-3606 (1860 & 1870 Illinois Censuses)",
+        "detail": "Documents birth in Illinois in 1856 in household of Dr. Philip & Lucy Atkinson."
       }
     ],
-    "researchLeads": [
-      "Inspect California Death Index (1958) for Mathilde's parents' exact German/Illinois names."
+    "researchLeads": [],
+    "parents": [
+      "dr-philip-atkinson",
+      "lucy-campbell"
     ],
-    "parents": [],
-    "spouses": [
-      "edwin-victor-atkinson"
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "edwin-victor-atkinson",
+      "eugene-l-atkinson",
+      "george-theodore-atkinson"
+    ]
+  },
+  {
+    "id": "eugene-l-atkinson",
+    "name": "Eugene L. Atkinson",
+    "shortTitle": "Eugene L. Atkinson",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 2x Great-Granduncle",
+    "generation": -4,
+    "x": 7395,
+    "y": 3540,
+    "w": 235,
+    "h": 138,
+    "birthDate": "January 6, 1864",
+    "birthPlace": "Chicago, Cook County, Illinois",
+    "deathDate": "December 19, 1931",
+    "deathPlace": "Chicago, Cook County, Illinois",
+    "occupations": [
+      "Chicago Resident"
     ],
-    "children": [
-      "vesta-atkinson"
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1864 \u2013 1931 \u00b7 Chicago, IL",
+    "cardPlace": "Chicago, Cook Co., IL",
+    "cardDetail": "Brother of Edwin V. Atkinson",
+    "bio": "Born January 6, 1864 in Chicago to Dr. Philip Atkinson and Lucy Campbell; resided in Chicago his entire life and passed away there December 19, 1931.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Atkinson-3604 & Illinois Deaths (Cook Co., 1931)",
+        "detail": "Documents exact Chicago birth (Jan. 6, 1864) and death (Dec. 19, 1931)."
+      }
     ],
-    "siblings": []
+    "researchLeads": [],
+    "parents": [
+      "dr-philip-atkinson",
+      "lucy-campbell"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "lillie-atkinson",
+      "edwin-victor-atkinson",
+      "george-theodore-atkinson"
+    ]
+  },
+  {
+    "id": "george-theodore-atkinson",
+    "name": "George Theodore Atkinson",
+    "shortTitle": "George T. Atkinson",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 2x Great-Granduncle",
+    "generation": -4,
+    "x": 7675,
+    "y": 3540,
+    "w": 240,
+    "h": 138,
+    "birthDate": "January 1869",
+    "birthPlace": "Illinois",
+    "deathDate": "Unknown",
+    "deathPlace": "Illinois",
+    "occupations": [
+      "Youngest Son of Dr. Philip Atkinson"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "b. Jan 1869 \u00b7 Illinois",
+    "cardPlace": "Chicago, Illinois",
+    "cardDetail": "Brother of Edwin V. Atkinson",
+    "bio": "Youngest son of Dr. Philip Atkinson and Lucy Campbell, born January 1869 in Illinois (alongside sisters Ida G., b. 1862, and Olive, b. 1865).",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Atkinson-3602 (1870 & 1880 Chicago Censuses)",
+        "detail": "Documents birth in Illinois in Jan. 1869 as son of Dr. Philip & Lucy Atkinson."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "dr-philip-atkinson",
+      "lucy-campbell"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "lillie-atkinson",
+      "edwin-victor-atkinson",
+      "eugene-l-atkinson"
+    ]
   },
   {
     "id": "fernando-marota",
@@ -2274,8 +3333,8 @@
     ],
     "role": "Uncle-in-Law Patriarch (Marota Line)",
     "generation": -3,
-    "x": 800,
-    "y": 3460,
+    "x": 620,
+    "y": 4060,
     "w": 250,
     "h": 138,
     "birthDate": "Late 19th Century",
@@ -2334,8 +3393,8 @@
     "nicknames": [],
     "role": "Matriarch of 2035 Larkin St (Marota Line)",
     "generation": -3,
-    "x": 1140,
-    "y": 3460,
+    "x": 940,
+    "y": 4060,
     "w": 250,
     "h": 138,
     "birthDate": "Late 19th / Early 20th c.",
@@ -2397,8 +3456,8 @@
     ],
     "role": "Paternal Great-Grandfather",
     "generation": -3,
-    "x": 1780,
-    "y": 3460,
+    "x": 1520,
+    "y": 4060,
     "w": 275,
     "h": 142,
     "birthDate": "Late 19th Century (pre-1897 est.)",
@@ -2467,8 +3526,8 @@
     ],
     "role": "Paternal Great-Grandmother",
     "generation": -3,
-    "x": 2170,
-    "y": 3460,
+    "x": 1900,
+    "y": 4060,
     "w": 275,
     "h": 142,
     "birthDate": "Late 19th Century",
@@ -2533,8 +3592,8 @@
     ],
     "role": "Paternal-Maternal Great-Grandfather",
     "generation": -3,
-    "x": 2820,
-    "y": 3460,
+    "x": 2480,
+    "y": 4060,
     "w": 275,
     "h": 142,
     "birthDate": "c. May 5, 1896 (per Geneanet)",
@@ -2604,8 +3663,8 @@
     ],
     "role": "Paternal-Maternal Great-Grandmother",
     "generation": -3,
-    "x": 3210,
-    "y": 3460,
+    "x": 2860,
+    "y": 4060,
     "w": 275,
     "h": 142,
     "birthDate": "May 5, 1896 (per Geneanet)",
@@ -2660,6 +3719,258 @@
     "siblings": []
   },
   {
+    "id": "almery-jane-phillips",
+    "name": "Almery Jane \"Alma\" (Phillips) Thompson",
+    "shortTitle": "Alma (Phillips)",
+    "maidenName": "Phillips",
+    "nicknames": [
+      "Alma"
+    ],
+    "role": "Maternal Great-Grandaunt",
+    "generation": -3,
+    "x": 3580,
+    "y": 4060,
+    "w": 232,
+    "h": 138,
+    "birthDate": "c. 1866",
+    "birthPlace": "California",
+    "deathDate": "Unknown",
+    "deathPlace": "Lake County, California",
+    "occupations": [
+      "Lake County Pioneer Daughter"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-secondary",
+    "cardDates": "fl. Late 19th c. \u00b7 Lake Co.",
+    "cardPlace": "Lake County, California",
+    "cardDetail": "m. Thompson \u00b7 Sister of Walter",
+    "bio": "Daughter of Luther Rose Phillips and Mary Delilah Ewing; married into the Lake County Thompson family.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "FamilySearch Mary Delilah Ewing Family Group",
+        "detail": "Lists Almery Jane 'Alma' Phillips among the children of Luther Rose Phillips & Mary Delilah Ewing."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "luther-rose-phillips",
+      "mary-delilah-ewing"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "ann-viela-phillips",
+      "alice-emma-phillips",
+      "xerxes-alexander-phillips",
+      "loretta-phillips-brush",
+      "walter-leonidas-phillips"
+    ]
+  },
+  {
+    "id": "ann-viela-phillips",
+    "name": "Ann Viela \"Annie\" (Phillips) Creighton",
+    "shortTitle": "Ann (Phillips) Creighton",
+    "maidenName": "Phillips",
+    "nicknames": [
+      "Annie",
+      "Ann Milla"
+    ],
+    "role": "Maternal Great-Grandaunt",
+    "generation": -3,
+    "x": 3855,
+    "y": 4060,
+    "w": 238,
+    "h": 138,
+    "birthDate": "February 1867",
+    "birthPlace": "California",
+    "deathDate": "December 23, 1948",
+    "deathPlace": "Upper Lake, Lake County, California",
+    "occupations": [
+      "Upper Lake Resident"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1867 \u2013 1948 \u00b7 Age 81",
+    "cardPlace": "Upper Lake, Lake Co., CA",
+    "cardDetail": "m. W. M. Creighton \u00b7 Block 8",
+    "bio": "Daughter of Luther Rose Phillips and Mary Delilah Ewing; married W. M. Creighton and lived to age 81, dying December 23, 1948. Buried beside her parents and grandfather John Nathan Ewing beneath the tall PHILLIPS obelisk in Upper Lake Cemetery (Block 8, Lot 1).",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Upper Lake Cemetery Block 8, Lot 1 (CaGenWeb Lake County)",
+        "detail": "Inscribed on south side of Phillips obelisk: 'Died Dec. 23, 1948, Aged 81 Years, dau. of Luther R. & Mary D. (Ewing) Phillips, spouse W. M. Creighton.'"
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "luther-rose-phillips",
+      "mary-delilah-ewing"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "almery-jane-phillips",
+      "alice-emma-phillips",
+      "xerxes-alexander-phillips",
+      "loretta-phillips-brush",
+      "walter-leonidas-phillips"
+    ]
+  },
+  {
+    "id": "alice-emma-phillips",
+    "name": "Alice Emma (Phillips) Tyson",
+    "shortTitle": "Alice (Phillips) Tyson",
+    "maidenName": "Phillips",
+    "nicknames": [],
+    "role": "Maternal Great-Grandaunt",
+    "generation": -3,
+    "x": 4135,
+    "y": 4060,
+    "w": 238,
+    "h": 138,
+    "birthDate": "February 22, 1874",
+    "birthPlace": "Lake County, California",
+    "deathDate": "January 7, 1965",
+    "deathPlace": "Upper Lake, Lake County, California",
+    "occupations": [
+      "Upper Lake Resident"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1874 \u2013 1965 \u00b7 Age 90",
+    "cardPlace": "Upper Lake, Lake Co., CA",
+    "cardDetail": "m. Charles E. Tyson \u00b7 Block C",
+    "bio": "Born February 22, 1874 to Luther Rose Phillips and Mary Delilah Ewing; married Charles E. Tyson (1874\u20131964) and lived to age 90, dying January 7, 1965. Buried in Upper Lake Cemetery Block C, Lot 47 alongside her husband and daughter Melba (Tyson) Morrison.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Upper Lake Cemetery Block C, Lot 47 (CaGenWeb Lake County)",
+        "detail": "Joint Tyson monument recording Alice E. (Feb. 22, 1874 \u2013 Jan. 7, 1965) and Charles E. Tyson (1874\u20131964)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "luther-rose-phillips",
+      "mary-delilah-ewing"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "almery-jane-phillips",
+      "ann-viela-phillips",
+      "xerxes-alexander-phillips",
+      "loretta-phillips-brush",
+      "walter-leonidas-phillips"
+    ]
+  },
+  {
+    "id": "xerxes-alexander-phillips",
+    "name": "Xerxes Alexander Phillips",
+    "shortTitle": "Xerxes A. Phillips",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal Great-Granduncle",
+    "generation": -3,
+    "x": 4415,
+    "y": 4060,
+    "w": 238,
+    "h": 138,
+    "birthDate": "c. 1875",
+    "birthPlace": "Lake County, California",
+    "deathDate": "Post-1910",
+    "deathPlace": "Northern California",
+    "occupations": [
+      "Lake & Del Norte County Pioneer"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "fl. 1875 \u2013 1910+ \u00b7 CA",
+    "cardPlace": "Upper Lake \u2192 Crescent City",
+    "cardDetail": "Owner of Upper Lake Block 8 Lot 14",
+    "bio": "Son of Luther Rose Phillips and Mary Delilah Ewing. Purchased Upper Lake Cemetery Block 8, Lot 14 on May 24, 1898 and later settled in Del Norte County, where his daughter Mary Elizabeth Phillips was born October 5, 1910 in Crescent City.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Upper Lake Cemetery Deed Records & FamilySearch",
+        "detail": "Purchased Block 8, Lot 14 on May 24, 1898; father of Mary Elizabeth Phillips (b. Oct. 5, 1910, Crescent City, CA)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "luther-rose-phillips",
+      "mary-delilah-ewing"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "almery-jane-phillips",
+      "ann-viela-phillips",
+      "alice-emma-phillips",
+      "loretta-phillips-brush",
+      "walter-leonidas-phillips"
+    ]
+  },
+  {
+    "id": "loretta-phillips-brush",
+    "name": "Loretta S. \"Laura\" (Phillips) Brush",
+    "shortTitle": "Loretta (Phillips) Brush",
+    "maidenName": "Phillips",
+    "nicknames": [
+      "Laura"
+    ],
+    "role": "Maternal Great-Grandaunt",
+    "generation": -3,
+    "x": 4700,
+    "y": 4060,
+    "w": 240,
+    "h": 138,
+    "birthDate": "May 29, 1877",
+    "birthPlace": "Saratoga Springs, Lake County, California",
+    "deathDate": "April 16, 1963",
+    "deathPlace": "California",
+    "occupations": [
+      "Lake County Native"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1877 \u2013 1963 \u00b7 Age 85",
+    "cardPlace": "Saratoga Springs, Lake Co.",
+    "cardDetail": "m. Orrin H. Brush \u00b7 Sister of Walter",
+    "bio": "Born May 29, 1877 at Saratoga Springs in Lake County, California to Luther Rose Phillips and Mary Delilah Ewing; married Orrin H. Brush and died April 16, 1963.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "California Death Index (1963) & FamilySearch",
+        "detail": "Records birth May 29, 1877 at Saratoga Springs, Lake Co., CA, marriage to Orrin H. Brush, and death Apr. 16, 1963."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "luther-rose-phillips",
+      "mary-delilah-ewing"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "almery-jane-phillips",
+      "ann-viela-phillips",
+      "alice-emma-phillips",
+      "xerxes-alexander-phillips",
+      "walter-leonidas-phillips"
+    ]
+  },
+  {
     "id": "walter-leonidas-phillips",
     "name": "Walter Leonidas \"Leondus\" Phillips",
     "shortTitle": "Walter Leonidas Phillips",
@@ -2670,14 +3981,14 @@
     ],
     "role": "Maternal Great-Grandfather",
     "generation": -3,
-    "x": 4860,
-    "y": 3460,
+    "x": 5140,
+    "y": 4060,
     "w": 285,
     "h": 142,
-    "birthDate": "c. 1877 \u2013 1878",
+    "birthDate": "October 12, 1871 (headstone; c. 1877 on 1920 birth record)",
     "birthPlace": "Lake County (Saratoga Springs area), California",
-    "deathDate": "Post-May 1920",
-    "deathPlace": "Northern California",
+    "deathDate": "June 20, 1923",
+    "deathPlace": "Lake County / Northern California (bur. Upper Lake Cemetery, Block 3, Lot 21)",
     "occupations": [
       "Northern California Resident (Lake Co. & Oakland)"
     ],
@@ -2688,15 +3999,19 @@
     "lineageGroup": "direct-maternal-ca",
     "isDirectLine": true,
     "confidence": "verified-secondary",
-    "cardDates": "c. 1877 \u2013 post-1920 \u00b7 Lake Co. \u2192 Oakland",
+    "cardDates": "1871 \u2013 1923 \u00b7 Upper Lake",
     "cardPlace": "Lake County & Oakland, CA",
-    "cardDetail": "Son of Luther & Mary Delilah \u00b7 Father of Robert James",
-    "bio": "Walter Leonidas (indexed in California records as Walter Leondus) Phillips was born around 1877\u20131878 in Lake County, California, son of Luther Rose Phillips and Mary Delilah Ewing (alongside siblings Almery Jane, Ann Viela, Xerxes Alexander, Alice Emma, and Loretta S. Phillips). His first marriage to Ida May Kleebauer produced daughter Ruby Alice Phillips (b. 1910, Lake Co., CA). He subsequently married Vesta A. Atkinson (attested age ~42 in 1920), welcoming their son Robert James Phillips in Oakland on May 23, 1920. Note: Distinct from an unrelated/namesake Walter L. Phillips (1864\u20131904) buried in Upper Lake.",
+    "cardDetail": "Son of Luther & Mary \u00b7 Upper Lake Block 3",
+    "bio": "Son of Upper Lake pioneers Luther Rose Phillips and Mary Delilah Ewing. His inscribed monument in Upper Lake Cemetery (Block 3, Lot 21, 'son of Luther R. & Mary D. (Ewing) Phillips') records his lifespan as October 12, 1871 \u2013 June 20, 1923. He married first Katie W. (1864\u20131904) and second Ida May Kleebauer (1884\u20131968, mother of Ruby Alice Phillips, b. 1910), before his union with Vesta A. Atkinson produced Michael's maternal grandfather Robert James Phillips in Oakland on May 23, 1920 (where Walter gave his age as 42, c. 1877\u201378). Walter died when baby Robert was just three years old, after which Vesta remarried Robert Riley Rice.",
     "stories": [],
     "sources": [
       {
         "label": "FamilySearch Tree & WikiTree Ewing-7404",
         "detail": "Identifies Walter Leonidas/Leondus Phillips as son of Luther Rose Phillips & Mary Delilah Ewing, spouse of Vesta Atkinson, and father of Robert James Phillips (b. May 23, 1920)."
+      },
+      {
+        "label": "Upper Lake Cemetery Block 3, Lot 21 (CaGenWeb Lake County)",
+        "detail": "Joint monument owned by Walt Phillips: Walter L. Phillips (Oct. 12, 1871 \u2013 June 20, 1923), Katie W. (1864\u20131904), and Ida May Kleebauer Phillips (1884\u20131968)."
       }
     ],
     "researchLeads": [
@@ -2710,9 +4025,16 @@
       "vesta-atkinson"
     ],
     "children": [
+      "ruby-alice-phillips",
       "robert-james-phillips"
     ],
-    "siblings": []
+    "siblings": [
+      "almery-jane-phillips",
+      "ann-viela-phillips",
+      "alice-emma-phillips",
+      "xerxes-alexander-phillips",
+      "loretta-phillips-brush"
+    ]
   },
   {
     "id": "vesta-atkinson",
@@ -2724,8 +4046,8 @@
     ],
     "role": "Maternal Great-Grandmother",
     "generation": -3,
-    "x": 5360,
-    "y": 3460,
+    "x": 5640,
+    "y": 4060,
     "w": 285,
     "h": 142,
     "birthDate": "February 12, 1887",
@@ -2776,8 +4098,8 @@
     "nicknames": [],
     "role": "Sibling of Cecilia Marota Cadelago",
     "generation": -2,
-    "x": 600,
-    "y": 3960,
+    "x": 460,
+    "y": 4580,
     "w": 228,
     "h": 138,
     "birthDate": "20th Century",
@@ -2834,8 +4156,8 @@
     ],
     "role": "Sibling of Cecilia Marota Cadelago",
     "generation": -2,
-    "x": 850,
-    "y": 3960,
+    "x": 710,
+    "y": 4580,
     "w": 228,
     "h": 138,
     "birthDate": "20th Century",
@@ -2890,8 +4212,8 @@
     ],
     "role": "Sibling of Cecilia Marota Cadelago",
     "generation": -2,
-    "x": 1105,
-    "y": 3960,
+    "x": 965,
+    "y": 4580,
     "w": 234,
     "h": 138,
     "birthDate": "January 19, 1923",
@@ -2957,8 +4279,8 @@
     ],
     "role": "Paternal Great-Aunt (by Marriage)",
     "generation": -2,
-    "x": 1385,
-    "y": 3960,
+    "x": 1245,
+    "y": 4580,
     "w": 245,
     "h": 138,
     "birthDate": "May 16, 1920",
@@ -3029,8 +4351,8 @@
     ],
     "role": "Paternal Great-Uncle",
     "generation": -2,
-    "x": 1710,
-    "y": 3960,
+    "x": 1570,
+    "y": 4580,
     "w": 245,
     "h": 138,
     "birthDate": "Prior to 1925 (c. 1918\u20131924 est.)",
@@ -3100,8 +4422,8 @@
     "nicknames": [],
     "role": "Paternal Great-Aunt",
     "generation": -2,
-    "x": 2050,
-    "y": 3960,
+    "x": 1900,
+    "y": 4580,
     "w": 250,
     "h": 138,
     "birthDate": "January 25, 1917",
@@ -3161,8 +4483,8 @@
     ],
     "role": "Paternal Great-Uncle",
     "generation": -2,
-    "x": 2350,
-    "y": 3960,
+    "x": 2190,
+    "y": 4580,
     "w": 240,
     "h": 138,
     "birthDate": "November 8, 1931",
@@ -3225,8 +4547,8 @@
     ],
     "role": "Archival Directory Record \u00b7 Kinship Unconfirmed",
     "generation": -2,
-    "x": 2640,
-    "y": 3960,
+    "x": 2475,
+    "y": 4580,
     "w": 235,
     "h": 138,
     "birthDate": "Early 20th Century (est.)",
@@ -3276,8 +4598,8 @@
     ],
     "role": "Paternal Grandfather",
     "generation": -2,
-    "x": 3030,
-    "y": 3960,
+    "x": 2860,
+    "y": 4580,
     "w": 275,
     "h": 142,
     "birthDate": "c. 1925 (age 13 in Feb 1939)",
@@ -3350,8 +4672,8 @@
     "nicknames": [],
     "role": "Paternal Grandmother",
     "generation": -2,
-    "x": 3430,
-    "y": 3960,
+    "x": 3260,
+    "y": 4580,
     "w": 275,
     "h": 142,
     "birthDate": "April 22, 1926",
@@ -3409,6 +4731,50 @@
     "siblings": []
   },
   {
+    "id": "ruby-alice-phillips",
+    "name": "Ruby Alice (Phillips) Snook",
+    "shortTitle": "Ruby (Phillips) Snook",
+    "maidenName": "Phillips",
+    "nicknames": [],
+    "role": "Maternal Half-Grandaunt",
+    "generation": -2,
+    "x": 4900,
+    "y": 4580,
+    "w": 245,
+    "h": 138,
+    "birthDate": "1910",
+    "birthPlace": "Lake County, California",
+    "deathDate": "Unknown",
+    "deathPlace": "California",
+    "occupations": [
+      "Lake County Native"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-secondary",
+    "cardDates": "b. 1910 \u00b7 Lake Co., CA",
+    "cardPlace": "Lake County, California",
+    "cardDetail": "Half-sister of Robert \u00b7 m. E. V. Snook",
+    "bio": "Daughter of Walter Leonidas Phillips and Ida May Kleebauer (1884\u20131968), born in Lake County, California in 1910; older half-sister of Michael's grandfather Robert James Phillips. Married Earl Victor Snook.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "FamilySearch Walter L. Phillips Group & Upper Lake Block 3",
+        "detail": "Documents Ruby Alice Phillips (b. 1910, Lake Co., CA), daughter of Walter L. Phillips & Ida May Kleebauer, married Earl Victor Snook."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "walter-leonidas-phillips"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "robert-james-phillips"
+    ]
+  },
+  {
     "id": "robert-james-phillips",
     "name": "Robert James Phillips",
     "shortTitle": "Robert James Phillips",
@@ -3418,8 +4784,8 @@
     ],
     "role": "Maternal Grandfather",
     "generation": -2,
-    "x": 5110,
-    "y": 3960,
+    "x": 5390,
+    "y": 4580,
     "w": 285,
     "h": 142,
     "birthDate": "May 23, 1920",
@@ -3464,7 +4830,9 @@
     "children": [
       "margery-phillips-cadelago"
     ],
-    "siblings": []
+    "siblings": [
+      "ruby-alice-phillips"
+    ]
   },
   {
     "id": "sadie-paddy-wilks",
@@ -3478,9 +4846,9 @@
     ],
     "role": "Maternal Grandmother",
     "generation": -2,
-    "x": 5530,
-    "y": 3960,
-    "w": 285,
+    "x": 5840,
+    "y": 4580,
+    "w": 290,
     "h": 142,
     "birthDate": "20th Century (awaiting primary vital index)",
     "birthPlace": "Northern California (Upper Lake / Lake / Napa / Sonoma region)",
@@ -3498,7 +4866,7 @@
     "cardDates": "fl. Mid-20th c. \u00b7 Lake Co. & Napa",
     "cardPlace": "Upper Lake / Napa, California",
     "cardDetail": "Michael's Maternal Grandmother (#1 Research Priority)",
-    "bio": "Sadie Paddy Wilks (known in the family as Sadie Wilks and indexed in FamilySearch beside Robert James Phillips as Sadie Paddy Wilks) is Michael John Cadelago's maternal grandmother, spouse of Robert James Phillips (1920\u2013c. 2011), and mother of Margery V. (Phillips) Cadelago. #1 Browser-Agent Research Frontier: Both 'Paddy' (a historic Lake County surname documented in Upper Lake/Lake County archives alongside Indigenous Pomo/Wappo or local pioneer lineages) and 'Wilks'/'Wilkes' require interactive FamilySearch Census (1920\u20131940 Lake/Mendocino/Sonoma/Napa, including Indian Population Schedules) and Lake County Library Mauldin Notes inspection behind authenticated/browser portals.",
+    "bio": "Maternal grandmother of Michael John Cadelago and spouse of Robert James Phillips (1920\u2013c. 2011). Confirmed both by family knowledge ('Sadie Wilks') and the FamilySearch community tree linking her as 'Sadie Paddy Wilks' to Robert James Phillips. Her ancestry remains the chart's primary open frontier: exhaustive checks across public FamilySearch previews (where her dates and parents are blank), WikiTree, Upper Lake Cemetery Parts 1\u20133, Upper Lake Rancheria & Lake County obituaries, and the NARA 1950 Federal Census have not yet surfaced her parents' names in open public indexes.",
     "stories": [
       "Family Confirmation Meets Archival Index: User Michael Cadelago confirmed his maternal grandmother's name as Sadie Wilks, matching the FamilySearch linkage 'Sadie Paddy Wilks' tied to Robert James Phillips and Upper Lake."
     ],
@@ -3509,8 +4877,10 @@
       }
     ],
     "researchLeads": [
-      "PRIORITY 1 (Browser): Log into FamilySearch.org to open Robert James Phillips's tree page and inspect Sadie Paddy Wilks's attached parents, 1920\u20131950 censuses, and California Marriage Index.",
-      "Check Lake County Special Collections / Mauldin Notes and CAGenWeb Upper Lake Cemetery via browser for 'Paddy', 'Wilks', and 'Wilkes'."
+      "Margery V. Phillips's Jan 1948 California Birth Certificate (CDPH) lists mother's exact maiden surname, age, and birth state.",
+      "Robert James Phillips & Sadie Wilks's California marriage record (c. 1941\u20131947) will name both of Sadie's parents and their birthplaces.",
+      "Lake County 'Mauldin Notes' (10,000-page local history archive at Lakeport Library) & NARA RG 75 Ukiah Agency / Upper Lake Rancheria rolls (to check whether 'Paddy' reflects Upper Lake Pomo heritage, a maternal surname, or a nickname).",
+      "Any single family clue (Sadie's approximate birth/death year, birthplace, or a sibling's name) will unlock her full branch immediately."
     ],
     "parents": [],
     "spouses": [
@@ -3531,8 +4901,8 @@
     ],
     "role": "First Cousin Once Removed",
     "generation": -1,
-    "x": 1030,
-    "y": 4440,
+    "x": 880,
+    "y": 5100,
     "w": 236,
     "h": 138,
     "birthDate": "20th Century",
@@ -3585,8 +4955,8 @@
     ],
     "role": "First Cousin Once Removed",
     "generation": -1,
-    "x": 1290,
-    "y": 4440,
+    "x": 1140,
+    "y": 5100,
     "w": 238,
     "h": 138,
     "birthDate": "c. 1946 (est. from USF '68)",
@@ -3638,8 +5008,8 @@
     "nicknames": [],
     "role": "First Cousin Once Removed",
     "generation": -1,
-    "x": 1550,
-    "y": 4440,
+    "x": 1400,
+    "y": 5100,
     "w": 236,
     "h": 138,
     "birthDate": "20th Century",
@@ -3685,8 +5055,8 @@
     "nicknames": [],
     "role": "First Cousin Once Removed",
     "generation": -1,
-    "x": 1810,
-    "y": 4440,
+    "x": 1660,
+    "y": 5100,
     "w": 236,
     "h": 138,
     "birthDate": "20th Century",
@@ -3732,8 +5102,8 @@
     "nicknames": [],
     "role": "First Cousin Once Removed",
     "generation": -1,
-    "x": 2100,
-    "y": 4440,
+    "x": 1960,
+    "y": 5100,
     "w": 235,
     "h": 138,
     "birthDate": "20th Century",
@@ -3774,8 +5144,8 @@
     "nicknames": [],
     "role": "Paternal Aunt",
     "generation": -1,
-    "x": 2700,
-    "y": 4440,
+    "x": 2560,
+    "y": 5100,
     "w": 245,
     "h": 138,
     "birthDate": "Mid-20th Century",
@@ -3823,8 +5193,8 @@
     "nicknames": [],
     "role": "Paternal Uncle (by Marriage)",
     "generation": -1,
-    "x": 3030,
-    "y": 4440,
+    "x": 2890,
+    "y": 5100,
     "w": 230,
     "h": 138,
     "birthDate": "Mid-20th Century",
@@ -3867,8 +5237,8 @@
     "nicknames": [],
     "role": "Wife of Harry Cadelago Jr.",
     "generation": -1,
-    "x": 3700,
-    "y": 4440,
+    "x": 3580,
+    "y": 5100,
     "w": 240,
     "h": 138,
     "birthDate": "20th Century",
@@ -3915,8 +5285,8 @@
     ],
     "role": "Father of Michael John Cadelago",
     "generation": -1,
-    "x": 4100,
-    "y": 4440,
+    "x": 4020,
+    "y": 5100,
     "w": 290,
     "h": 146,
     "birthDate": "Mid-20th Century",
@@ -3993,8 +5363,8 @@
     ],
     "role": "Mother of Michael John Cadelago",
     "generation": -1,
-    "x": 4680,
-    "y": 4440,
+    "x": 4640,
+    "y": 5100,
     "w": 290,
     "h": 146,
     "birthDate": "January 1948",
@@ -4052,8 +5422,8 @@
     "nicknames": [],
     "role": "First Cousin of Michael John Cadelago",
     "generation": 0,
-    "x": 2865,
-    "y": 4860,
+    "x": 2725,
+    "y": 5580,
     "w": 230,
     "h": 138,
     "birthDate": "Late 20th Century",
@@ -4095,8 +5465,8 @@
     "nicknames": [],
     "role": "Brother-in-Law",
     "generation": 0,
-    "x": 3490,
-    "y": 4860,
+    "x": 3320,
+    "y": 5580,
     "w": 235,
     "h": 138,
     "birthDate": "Late 20th Century",
@@ -4140,10 +5510,10 @@
     "nicknames": [],
     "role": "Sister of Michael John Cadelago",
     "generation": 0,
-    "x": 3850,
-    "y": 4860,
-    "w": 275,
-    "h": 138,
+    "x": 3730,
+    "y": 5580,
+    "w": 335,
+    "h": 144,
     "birthDate": "Late 20th Century",
     "birthPlace": "Napa, California",
     "deathDate": "Living",
@@ -4195,7 +5565,10 @@
     "siblings": [
       "michael-john-cadelago",
       "joseph-cadelago"
-    ]
+    ],
+    "photo": "assets/photos/angela-zullinger.jpg",
+    "photoCaption": "Angela (Cadelago) Zullinger, CPA \u2014 Director of Finance, Sacramento Philharmonic & Opera",
+    "photoCredit": "Sacramento Philharmonic & Opera / ACSO Public Staff Bio"
   },
   {
     "id": "michael-john-cadelago",
@@ -4207,9 +5580,9 @@
     ],
     "role": "Proband \u00b7 Subject of This Chart",
     "generation": 0,
-    "x": 4390,
-    "y": 4860,
-    "w": 320,
+    "x": 4330,
+    "y": 5580,
+    "w": 330,
     "h": 154,
     "birthDate": "Late 20th Century",
     "birthPlace": "California",
@@ -4270,10 +5643,10 @@
     ],
     "role": "Brother of Michael John Cadelago",
     "generation": 0,
-    "x": 4890,
-    "y": 4860,
-    "w": 265,
-    "h": 138,
+    "x": 4910,
+    "y": 5580,
+    "w": 335,
+    "h": 144,
     "birthDate": "c. 1979 (Vintage HS '97)",
     "birthPlace": "Napa, California (est.)",
     "deathDate": "Living",
@@ -4324,7 +5697,10 @@
     "siblings": [
       "angela-cadelago-zullinger",
       "michael-john-cadelago"
-    ]
+    ],
+    "photo": "assets/photos/joe-cadelago.jpg",
+    "photoCaption": "Joseph \"Joe\" Cadelago \u2014 Civic Leader, Woodland & Davis Rotary / All Leaders Must Serve Advisor",
+    "photoCredit": "All Leaders Must Serve Public Board Directory"
   },
   {
     "id": "amanda-cadelago",
@@ -4334,8 +5710,8 @@
     "nicknames": [],
     "role": "Sister-in-Law",
     "generation": 0,
-    "x": 5250,
-    "y": 4860,
+    "x": 5340,
+    "y": 5580,
     "w": 255,
     "h": 138,
     "birthDate": "Late 20th Century",
@@ -4378,8 +5754,8 @@
     "nicknames": [],
     "role": "Niece of Michael John Cadelago",
     "generation": 1,
-    "x": 3500,
-    "y": 5200,
+    "x": 3360,
+    "y": 5960,
     "w": 230,
     "h": 138,
     "birthDate": "Early 21st Century",
@@ -4421,8 +5797,8 @@
     "nicknames": [],
     "role": "Niece of Michael John Cadelago",
     "generation": 1,
-    "x": 3840,
-    "y": 5200,
+    "x": 3700,
+    "y": 5960,
     "w": 230,
     "h": 138,
     "birthDate": "Early 21st Century",
@@ -4459,6 +5835,55 @@
 ];
 
   var UNIONS = [
+  {
+    "id": "u-vandoveracke-plouvier",
+    "p1": "henry-fayson-van-doveracke",
+    "p2": "rebecca-plouvier",
+    "label": "York Co., VA",
+    "isDirectLine": true
+  },
+  {
+    "id": "u-thomas-mary-kerby",
+    "p1": "thomas-kerby",
+    "p2": "mary-kerby",
+    "label": "Charles Parish, VA",
+    "isDirectLine": true
+  },
+  {
+    "id": "u-clark-fason",
+    "p1": "john-clark",
+    "p2": "elizabeth-fason",
+    "label": "c. 1671 \u00b7 VA",
+    "isDirectLine": true
+  },
+  {
+    "id": "u-owen-jennings",
+    "p1": "bartholomew-owen",
+    "p2": "joanna-jennings",
+    "label": "Surry Co., VA",
+    "isDirectLine": true
+  },
+  {
+    "id": "u-brooke-booth",
+    "p1": "robert-brooke-sr",
+    "p2": "catherine-booth",
+    "label": "by 1689 \u00b7 VA",
+    "isDirectLine": true
+  },
+  {
+    "id": "u-orme-barrow",
+    "p1": "james-orme",
+    "p2": "elizabeth-barrow",
+    "label": "Co. Mayo",
+    "isDirectLine": true
+  },
+  {
+    "id": "u-johnston-leslie",
+    "p1": "james-johnston",
+    "p2": "elizabeth-leslie",
+    "label": "Ireland",
+    "isDirectLine": true
+  },
   {
     "id": "u-robert-catherine",
     "p1": "robert-kerby",
@@ -4820,6 +6245,146 @@
 
   var EDGES = [
   {
+    "from": "u-vandoveracke-plouvier",
+    "fromType": "union",
+    "to": "elizabeth-fason",
+    "isDirectLine": true,
+    "kind": "blood"
+  },
+  {
+    "from": "u-thomas-mary-kerby",
+    "fromType": "union",
+    "to": "robert-kerby",
+    "isDirectLine": true,
+    "kind": "blood"
+  },
+  {
+    "from": "u-clark-fason",
+    "fromType": "union",
+    "to": "catherine-clarke",
+    "isDirectLine": true,
+    "kind": "blood"
+  },
+  {
+    "from": "u-owen-jennings",
+    "fromType": "union",
+    "to": "william-owen",
+    "isDirectLine": true,
+    "kind": "blood"
+  },
+  {
+    "from": "u-brooke-booth",
+    "fromType": "union",
+    "to": "mary-brooke",
+    "isDirectLine": true,
+    "kind": "blood"
+  },
+  {
+    "from": "u-orme-barrow",
+    "fromType": "union",
+    "to": "robert-orme",
+    "isDirectLine": true,
+    "kind": "blood"
+  },
+  {
+    "from": "u-johnston-leslie",
+    "fromType": "union",
+    "to": "elizabeth-johnston",
+    "isDirectLine": true,
+    "kind": "blood"
+  },
+  {
+    "from": "lewis-atkinson",
+    "fromType": "person",
+    "to": "phillip-atkinson-sr",
+    "isDirectLine": true,
+    "kind": "blood"
+  },
+  {
+    "from": "u-jonathan-louisa",
+    "fromType": "union",
+    "to": "allen-ralph-ewing",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-jonathan-louisa",
+    "fromType": "union",
+    "to": "obediah-hudson-ewing",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-jonathan-louisa",
+    "fromType": "union",
+    "to": "beza-leel-ewing",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-philip-lucy",
+    "fromType": "union",
+    "to": "lillie-atkinson",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-philip-lucy",
+    "fromType": "union",
+    "to": "eugene-l-atkinson",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-philip-lucy",
+    "fromType": "union",
+    "to": "george-theodore-atkinson",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-luther-mary",
+    "fromType": "union",
+    "to": "almery-jane-phillips",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-luther-mary",
+    "fromType": "union",
+    "to": "ann-viela-phillips",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-luther-mary",
+    "fromType": "union",
+    "to": "alice-emma-phillips",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-luther-mary",
+    "fromType": "union",
+    "to": "xerxes-alexander-phillips",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "u-luther-mary",
+    "fromType": "union",
+    "to": "loretta-phillips-brush",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
+    "from": "walter-leonidas-phillips",
+    "fromType": "person",
+    "to": "ruby-alice-phillips",
+    "isDirectLine": false,
+    "kind": "blood"
+  },
+  {
     "fromType": "union",
     "from": "u-robert-catherine",
     "to": "john-kerby",
@@ -5169,163 +6734,183 @@
   var CHRONICLE = [
   {
     "step": 1,
+    "year": "Atlas \u00b7 1626\u20132026",
+    "title": "Carta Geografica: Three Engraved Maps",
+    "caption": "Survey the high-precision Natural Earth copperplate atlas linking Ireland, England, Normandy & Italy to Colonial Virginia, the Midwest frontier, and California.",
+    "targetId": null,
+    "x": 1460,
+    "y": 1180,
+    "scale": 0.54
+  },
+  {
+    "step": 2,
+    "year": "1626 \u2013 1714",
+    "title": "1626 Normandy Huguenots & Colonial Founders",
+    "caption": "Henry Fayson Van Doveracke (b. 1626 Normandy), Thomas Kerby (arr. VA 1639), Bartholomew Owen, and Gentleman Justice Robert Brooke of Farmers Hall (marble courthouse plaque).",
+    "targetId": "robert-brooke-sr",
+    "x": 4200,
+    "y": 820,
+    "scale": 0.6
+  },
+  {
+    "step": 3,
     "year": "1171 \u2013 1652",
     "title": "Italian Roots & Norman Huguenots",
     "caption": "From medieval Granellus (1171 Verona) and 13th-century Tuscan Deris to Huguenot cooper Henry Fayson Van Doveracke (b. 1626, Normandy) and Thomas Kirby's 1639 arrival in Virginia.",
     "targetId": "catherine-clarke",
-    "x": 3480,
-    "y": 660,
+    "x": 3600,
+    "y": 1260,
     "scale": 0.62
   },
   {
-    "step": 2,
+    "step": 4,
     "year": "1662 \u2013 1748",
     "title": "Colonial Virginia Parishes",
     "caption": "Robert Kerby & Catherine Clarke in Charles Parish (York Co.), William Owen in Surry, and Leonard Tarrant & Mary Brooke of Farmers Hall (Essex Co., VA).",
     "targetId": "john-kerby",
-    "x": 3880,
-    "y": 860,
+    "x": 3760,
+    "y": 1620,
     "scale": 0.54
   },
   {
-    "step": 3,
+    "step": 5,
     "year": "1668 \u2013 1796",
     "title": "Sligo & Mayo Across Killala Bay",
     "caption": "George Leech (b. c. 1668, Ballina) & Elizabeth Nicholson (Castleconor), and Robert Orme & Elizabeth Johnston anchor the Irish line along County Sligo & Mayo.",
     "targetId": "george-leech",
-    "x": 6350,
-    "y": 1150,
+    "x": 6460,
+    "y": 1620,
     "scale": 0.58
   },
   {
-    "step": 4,
+    "step": 6,
     "year": "1777 \u2013 1783",
     "title": "Patriots of the American Revolution",
     "caption": "Maternal ancestors Leonard Douthitt Tarrant (DAR #A212262, supplying 375 lbs beef for Guilford Courthouse) and David Kirby (DAR #A065495, 1777 Oath of Allegiance).",
     "targetId": "david-kirby",
-    "x": 4200,
-    "y": 1350,
+    "x": 4260,
+    "y": 1980,
     "scale": 0.68
   },
   {
-    "step": 5,
+    "step": 7,
     "year": "1747 \u2013 1798",
     "title": "Genova Catasto & Levanto",
     "caption": "Maria Cadelago (b. c. 1747, Genova) and Franco Cadelago q. Pellegrino in the 1798 Genoa Catasto (Vico Largo di Pr\u00e8 n. 317), followed by Dott. Francesco (1843) and partisan Manrico (1945).",
     "targetId": "house-cadelago",
-    "x": 1680,
-    "y": 2980,
+    "x": 1340,
+    "y": 3540,
     "scale": 0.66
   },
   {
-    "step": 6,
+    "step": 8,
     "year": "1834 \u2013 1898",
     "title": "Brig Henrietta to Knox College & Electricity",
     "caption": "Phillip Atkinson Sr. sails to NY (1834) with 8-year-old son Philip\u2014who earns a Knox College Ph.D. (1884) and writes foundational textbooks on static and dynamic electricity in Chicago.",
     "targetId": "dr-philip-atkinson",
-    "x": 6160,
-    "y": 2560,
+    "x": 6780,
+    "y": 3080,
     "scale": 0.72
   },
   {
-    "step": 7,
+    "step": 9,
     "year": "1848 \u2013 1912",
     "title": "Overland to Upper Lake, California",
     "caption": "Jonathan Nathan Ewing & Louisa Jane Hudson migrate from Appanoose Co. (IA), Missouri & Oklahoma to Upper Lake, where daughter Mary Delilah Ewing marries Luther Rose Phillips.",
     "targetId": "mary-delilah-ewing",
-    "x": 4620,
-    "y": 2980,
+    "x": 4380,
+    "y": 3540,
     "scale": 0.7
   },
   {
-    "step": 8,
+    "step": 10,
     "year": "1887 \u2013 1920",
     "title": "San Francisco Chronicle to Oakland",
     "caption": "Edwin Victor Atkinson works for the SF Chronicle as daughter Vesta A. Atkinson is born (1887); in 1920 Vesta & Walter Leonidas Phillips welcome Robert James Phillips in Oakland.",
     "targetId": "vesta-atkinson",
-    "x": 5120,
-    "y": 3620,
+    "x": 5640,
+    "y": 4060,
     "scale": 0.7
   },
   {
-    "step": 9,
+    "step": 11,
     "year": "1896 \u2013 1917",
     "title": "Bedonia & First Arrival in Perkins, CA",
     "caption": "Clementina Albina Bonardi & Giuseppe Granelli trace roots to Bedonia, Parma; Alberto B. Cadelago & Jennie Deri welcome eldest child Virginia in Perkins near Sacramento (Jan 25, 1917).",
     "targetId": "alberto-cadelago",
-    "x": 2400,
-    "y": 3460,
+    "x": 1520,
+    "y": 4060,
     "scale": 0.68
   },
   {
-    "step": 10,
+    "step": 12,
     "year": "1926 \u2013 1939",
     "title": "Potrero Hill Neighbors & Texas St Fire",
     "caption": "Helen Margaret Granelli (b. Apr 22, 1926) grows up on Utah St three blocks from Texas St\u2014where 13-year-old Harry Cadelago & father Alberto save neighbors in a Feb 1939 night fire.",
     "targetId": "harry-a-cadelago",
-    "x": 3180,
-    "y": 3740,
+    "x": 2860,
+    "y": 4580,
     "scale": 0.66
   },
   {
-    "step": 11,
+    "step": 13,
     "year": "1942 \u2013 1955",
     "title": "WWII Photo Recon & SF City Trades",
     "caption": "Ernie serves as Navy recon photographer and weds Cecilia Marota (72 years, AAA Photos); Harry A. & Helen raise Harry Jr. & Elaine at 268 Somerset St; Nick & Sal Marota serve in SFPD.",
     "targetId": "ernest-cadelago",
-    "x": 1650,
-    "y": 3960,
+    "x": 1570,
+    "y": 4580,
     "scale": 0.7
   },
   {
-    "step": 12,
+    "step": 14,
     "year": "1940s \u2013 1966",
     "title": "Sadie Wilks, Robert Phillips & Napa HS '66",
     "caption": "Robert James Phillips & Sadie Paddy Wilks link Upper Lake and Sonoma County to Napa, where Great-Grandmother Vesta lives to 1965 and daughter Margery V. Phillips graduates Napa High in 1966.",
     "targetId": "margery-phillips-cadelago",
-    "x": 4980,
-    "y": 4180,
+    "x": 4640,
+    "y": 5100,
     "scale": 0.72
   },
   {
-    "step": 13,
+    "step": 15,
     "year": "1970s \u2013 2008",
     "title": "The Baton & Two Lines Converge in Napa",
     "caption": "Harry Cadelago Jr. leads Napa High School orchestras on international tours, composes band works, and runs Napa Valley Marathons\u2014uniting with Margery V. Phillips as parents of Angela, Michael & Joe.",
     "targetId": "harry-cadelago-jr",
-    "x": 4380,
-    "y": 4440,
+    "x": 4020,
+    "y": 5100,
     "scale": 0.78
   },
   {
-    "step": 14,
+    "step": 16,
     "year": "1997 \u2013 2025",
     "title": "Opera, Civic Halls & Cyclocross",
     "caption": "Angela directs Finance at Sacramento Philharmonic & Opera after 20 years in the SF Opera Chorus; Joe wins 2025 West Sacramento Volunteer of the Year; Michael John carries both heritages forward.",
     "targetId": "michael-john-cadelago",
-    "x": 4390,
-    "y": 4860,
+    "x": 4330,
+    "y": 5580,
     "scale": 0.8
   },
   {
-    "step": 15,
+    "step": 17,
     "year": "2011 \u2013 2026",
     "title": "Honoring Centenarians & Elders",
     "caption": "Remembering Robert James Phillips (c. 2011, Upper Lake), Virginia (2013, age 96), Ernie (2015), Helen (June 21, 2017, Colma), and Auntie Cece (June 21, 2026, age 106).",
     "targetId": "helen-granelli",
-    "x": 3250,
-    "y": 3960,
+    "x": 3260,
+    "y": 4580,
     "scale": 0.72
   },
   {
-    "step": 16,
+    "step": 18,
     "year": "Present Day",
     "title": "Michael John Cadelago \u2014 Your Complete Parchment",
-    "caption": "Navigate 78 plaques across 12 historical tiers\u2014tracing both your Italian Cadelago\u2013Granelli spine and your Colonial Virginia, Normandy, Sligo, Knox College & Upper Lake Phillips\u2013Wilks heritage.",
+    "caption": "Navigate 105 plaques across 14 historical tiers (1171 \u2013 2026)\u2014complete with verified portraits, primary wills & plaques, and the Natural Earth copperplate Carta Geografica.",
     "targetId": "michael-john-cadelago",
-    "x": 4390,
-    "y": 4860,
-    "scale": 1.02
+    "x": 4330,
+    "y": 5580,
+    "scale": 0.96
   }
 ];
 

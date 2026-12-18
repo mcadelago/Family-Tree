@@ -9,10 +9,10 @@ Welcome! This repository hosts **The Cadelago & Phillips Family Parchment**, an 
 ## Quick Orientation
 
 1. **Architecture & Zero-Build Rule:**
-   - Pure vanilla HTML/CSS/SVG/JS (`index.html`, `css/parchment.css`, `js/data.js`, `js/parchment-renderer.js`, `js/viewport.js`, `js/app.js`).
+   - Pure vanilla HTML/CSS/SVG/JS (`index.html`, `css/parchment.css`, `js/data.js`, `js/atlas-paths.js`, `js/parchment-renderer.js`, `js/viewport.js`, `js/app.js`, and local images in `assets/photos/`).
    - Uses classic `<script defer>` tags attached to `window.CadelagoTree` (never ES modules or `fetch()` for local JSON) so `index.html` works identically over `file://`, local HTTP (`python3 -m http.server 8765`), and GitHub Pages.
-2. **Canvas Geometry (`8000 × 5400`):**
-   - **78 nodes**, **29 unions**, **49 edges**, **12 historical tiers**, and **16 Chronicle chapters**.
+2. **Canvas Geometry (`8800 × 6180`):**
+   - **105 nodes**, **36 unions**, **69 edges**, **14 historical tiers**, **18 Chronicle chapters**, **3 portrait cameos**, **7 archival document/monument plates**, and a **Natural Earth 1:50m copperplate *Carta Geografica***.
    - **Paternal Wing (Left/Center):** Cadelago, Deri, Granelli, Bonardi, and Marota lineages across Liguria (`1747` / `1798` Genoa Catasto), Bedonia (`1896`), Perkins (`1917`), San Francisco (`1920–2026`), and Napa Valley.
    - **Maternal Wing (Right/Top → Center):** Phillips, Ewing, Atkinson, Wilks, Kirby, Tarrant, Hudson, Leech, Orme, Campbell, Owen, Brooke, Clarke, and Van Doveracke lineages from `1626` Norman Huguenots, Colonial Virginia, and County Sligo/Mayo through Revolutionary War Patriots (`DAR #A065495`, `#A212262`), `Dr. Philip Atkinson, Ph.D.`, Upper Lake homesteaders, Oakland (`1920`), and Napa (`1966`).
 3. **Mandatory Guardrails:**

@@ -252,12 +252,27 @@ def check_data_and_geometry():
     # 2D bounding box overlap check (all nodes + decorative cartouches)
     W, H = world["width"], world["height"]
     decor = {
-        "title-banner": (2035, 145, 5965, 355),
+        "title-banner": (W / 2 - 1965, 145, W / 2 + 1965, 355),
         "migration-atlas": (240, 620, 2680, 1740),
         "heraldic-registry": (240, 1810, 2680, 2500),
-        "compass-rose": (300, 4770, 660, 5130),
-        "scribe-legend": (7060, 4720, 7760, 5210),
+        "compass-rose": (300, H - 620, 660, H - 260),
+        "scribe-legend": (W - 940, H - 690, W - 240, H - 190),
     }
+
+    # Verify all referenced local portraits & archival plates exist on disk
+    photo_count = 0
+    relic_count = 0
+    for p in people:
+        for field in ("photo", "signaturePhoto", "relicPhoto", "relicPhoto2"):
+            val = p.get(field)
+            if val:
+                if field == "photo":
+                    photo_count += 1
+                elif field.startswith("relic"):
+                    relic_count += 1
+                fpath = os.path.join(ROOT, val)
+                if not os.path.isfile(fpath) or os.path.getsize(fpath) < 500:
+                    errors.append(f"Missing or empty asset for {p['id']}.{field}: {val}")
 
     boxes = {}
     for p in people:
@@ -318,6 +333,8 @@ def check_data_and_geometry():
         "chronicle": len(chronicle),
         "direct": sum(1 for p in people if p.get("isDirectLine")),
         "patriots": sum(1 for p in people if p.get("isPatriot")),
+        "portraits": photo_count,
+        "archival_plates": relic_count,
     }, errors
 
 
@@ -349,7 +366,7 @@ def main():
     html, html_errs = check_html_assets()
     all_errors.extend(html_errs)
 
-    for rel in ("css/parchment.css", "js/data.js", "js/parchment-renderer.js", "js/viewport.js", "js/app.js"):
+    for rel in ("css/parchment.css", "js/data.js", "js/atlas-paths.js", "js/parchment-renderer.js", "js/viewport.js", "js/app.js"):
         err = check_delimiters(os.path.join(ROOT, rel))
         if err:
             all_errors.append(err)

@@ -95,6 +95,19 @@ def audit_svg_bboxes(page):
               rectBox: [Math.round(rx), Math.round(ry), Math.round(rRight), Math.round(rBottom)]
             });
           }
+          const pImg = g.querySelector('image.plaque-portrait-img');
+          if (pImg) {
+            const pb = pImg.getBBox();
+            if (b.x < pb.x + pb.width + 4 && b.right > pb.x - 4 && b.y < pb.y + pb.height + 4 && b.bottom > pb.y - 4) {
+              plaqueIssues.push({
+                node: id,
+                type: 'plaque-portrait-overlap',
+                text: t.textContent,
+                textBox: [Math.round(b.x), Math.round(b.y), Math.round(b.right), Math.round(b.bottom)],
+                portraitBox: [Math.round(pb.x), Math.round(pb.y), Math.round(pb.x + pb.width), Math.round(pb.y + pb.height)]
+              });
+            }
+          }
         }
         for (let i = 0; i < boxes.length; i++) {
           for (let j = i + 1; j < boxes.length; j++) {
@@ -188,9 +201,19 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
 
     # 1. Verify initial framing & counts
     svg_audit = audit_svg_bboxes(page)
-    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 78), Unions: {svg_audit['unionCount']} (expected 29)")
-    assert svg_audit["nodeCount"] == 78, f"Expected 78 nodes, got {svg_audit['nodeCount']}"
-    assert svg_audit["unionCount"] == 29, f"Expected 29 unions, got {svg_audit['unionCount']}"
+    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 105), Unions: {svg_audit['unionCount']} (expected 36)")
+    assert svg_audit["nodeCount"] == 105, f"Expected 105 nodes, got {svg_audit['nodeCount']}"
+    assert svg_audit["unionCount"] == 36, f"Expected 36 unions, got {svg_audit['unionCount']}"
+
+    # Verify all SVG cameo portrait <image> elements loaded cleanly
+    svg_imgs = page.evaluate("""() => {
+      const imgs = Array.from(document.querySelectorAll('#parchment-svg image.plaque-portrait-img'));
+      return imgs.map(im => ({ href: im.getAttribute('href'), w: im.getBBox().width, h: im.getBBox().height }));
+    }""")
+    print("SVG Portrait Cameos:", json.dumps(svg_imgs))
+    assert len(svg_imgs) >= 3, f"Expected >= 3 portrait cameos on SVG, got {len(svg_imgs)}"
+    for im in svg_imgs:
+        assert im["w"] > 40 and im["h"] > 40, f"Portrait cameo collapsed: {im}"
 
     # Verify Michael & both parents visible in initial desktop frame
     init_vis = page.evaluate("""() => {
@@ -233,16 +256,19 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     assert fit_state["worldRect"]["left"] >= -5 and fit_state["worldRect"]["right"] <= 1445, f"Parchment horizontally clipped on Fit All: {fit_state}"
     shot(page, out_dir, "02_desktop_fit_all.png")
 
-    # 3. Pan/Minimap & Zoom to Migration Atlas + Heraldic Registry
+    # 3. Pan/Minimap & Zoom directly onto the Natural Earth Copperplate Carta Geografica!
     mm_box = page.locator("#minimap-svg").bounding_box()
     assert mm_box and mm_box["width"] > 100
-    # Zoom in near atlas region (~1460, 1550 in 8000x5400)
-    page.mouse.click(mm_box["x"] + mm_box["width"] * (1460 / 8000), mm_box["y"] + mm_box["height"] * (1550 / 5400))
+    # Step 1 of Chronicle jumps straight to Carta Geografica (1460, 1180)
+    page.click("#btn-chronicle-prev")
+    page.wait_for_timeout(150)
+    # Click minimap centered on Carta Geografica (1460, 1180 in 8800x6180)
+    page.mouse.click(mm_box["x"] + mm_box["width"] * (1460 / 8800), mm_box["y"] + mm_box["height"] * (1180 / 6180))
     page.wait_for_timeout(200)
-    for _ in range(3):
+    for _ in range(4):
         page.click("#btn-zoom-in")
         page.wait_for_timeout(280)
-    shot(page, out_dir, "03_desktop_atlas_and_registry.png")
+    shot(page, out_dir, "03_desktop_atlas_closeup.png")
 
     # Test drag pan & toggles
     before_tf = page.locator("#world-transform").evaluate("el => el.style.transform")
@@ -264,17 +290,38 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     page.click("#btn-direct-only")
     assert page.locator("#parchment-svg.direct-only").count() == 0
 
-    # 4. Chronicle Tour -> Step 4 (Revolutionary War Patriots)
-    for _ in range(3):
-        page.click("#btn-chronicle-next")
-        page.wait_for_timeout(950)
+    # 4. Chronicle Tour -> Step 2 (1626 Normandy & Colonial Founders) and verify Robert Brooke marble plaque dossier
+    page.click("#btn-chronicle-next")
+    page.wait_for_timeout(950)
     badge = page.locator("#chronicle-step-badge").inner_text()
-    print("Chronicle after 3 Next clicks:", badge)
-    assert "4 / 16" in badge, f"Expected Chronicle 4 / 16, got {badge}"
-    shot(page, out_dir, "04_desktop_maternal_patriots.png")
-    page.click("#btn-chronicle-prev")
-    page.wait_for_timeout(900)
-    assert "3 / 16" in page.locator("#chronicle-step-badge").inner_text()
+    print("Chronicle after Next click:", badge)
+    assert "/ 18" in badge, f"Expected 18 chronicle chapters, got {badge}"
+    shot(page, out_dir, "04_desktop_colonial_founders.png")
+    # Open Dr. Philip Atkinson portrait + signature + 1895 book dossier via search!
+    page.click("#search-input")
+    page.fill("#search-input", "Philip Atkinson")
+    page.wait_for_timeout(250)
+    page.locator("#search-results .search-item").first.click()
+    page.wait_for_timeout(950)
+    atk_imgs = page.evaluate("""() => Array.from(document.querySelectorAll('#dossier-drawer img')).map(i => ({src: i.getAttribute('src'), nw: i.naturalWidth, nh: i.naturalHeight}))""")
+    print("Dr. Philip Atkinson dossier images:", json.dumps(atk_imgs))
+    assert len(atk_imgs) >= 3, f"Expected portrait + signature + 1895 book in Atkinson dossier, got {atk_imgs}"
+    for im in atk_imgs:
+        assert im["nw"] > 0, f"Broken image in Atkinson dossier: {im}"
+    shot(page, out_dir, "05_desktop_atkinson_portrait_dossier.png")
+
+    # Also test clicking a Relic Plate (Robert Brooke marble plaque) & Lightbox!
+    page.click("#search-input")
+    page.fill("#search-input", "Robert Brooke")
+    page.wait_for_timeout(250)
+    page.locator("#search-results .search-item").first.click()
+    page.wait_for_timeout(950)
+    brooke_imgs = page.evaluate("""() => Array.from(document.querySelectorAll('#dossier-drawer img')).map(i => ({src: i.getAttribute('src'), nw: i.naturalWidth, nh: i.naturalHeight}))""")
+    print("Robert Brooke dossier images:", json.dumps(brooke_imgs))
+    assert len(brooke_imgs) >= 1 and brooke_imgs[0]["nw"] > 0, f"Brooke marble plaque missing: {brooke_imgs}"
+    shot(page, out_dir, "06_desktop_brooke_plaque_dossier.png")
+    page.click("#dossier-close")
+    page.wait_for_timeout(250)
 
     # 5. Search + Illuminated Dossier + BFS Lineage Trace
     page.click("#search-input")

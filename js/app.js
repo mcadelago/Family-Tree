@@ -111,6 +111,36 @@
     var colophonModal = document.getElementById('colophon-modal');
     var btnCloseColophon = document.getElementById('btn-close-colophon');
     var btnExportNotes = document.getElementById('btn-export-notes');
+    var relicLightbox = document.getElementById('relic-lightbox');
+    var lightboxImg = document.getElementById('lightbox-img');
+    var lightboxCaption = document.getElementById('lightbox-caption');
+    var lightboxCredit = document.getElementById('lightbox-credit');
+    var btnCloseLightbox = document.getElementById('btn-close-lightbox');
+
+    function openLightbox(src, caption, credit) {
+      if (!relicLightbox || !src) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = caption || 'Archival Plate';
+      lightboxCaption.textContent = caption || '';
+      lightboxCredit.textContent = credit ? ('Source: ' + credit) : '';
+      relicLightbox.classList.add('open');
+      relicLightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      if (!relicLightbox) return;
+      relicLightbox.classList.remove('open');
+      relicLightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    if (btnCloseLightbox) {
+      btnCloseLightbox.addEventListener('click', closeLightbox);
+    }
+    if (relicLightbox) {
+      relicLightbox.addEventListener('click', function (e) {
+        if (e.target === relicLightbox) closeLightbox();
+      });
+    }
 
     var viewport = NS.Viewport.createViewport({
       stageEl: stageEl,
@@ -164,6 +194,45 @@
         : '✦ Trace Lineage to Michael';
 
       clearEl(dossierBodyEl);
+
+      /* Framed Antique Portrait Plate (if verified photo exists) */
+      if (person.photo) {
+        var fig = document.createElement('figure');
+        fig.className = 'dossier-portrait-plate';
+        var imgWrap = document.createElement('button');
+        imgWrap.type = 'button';
+        imgWrap.className = 'plate-zoom-btn';
+        imgWrap.title = 'Click to view full-size portrait';
+        var pImg = document.createElement('img');
+        pImg.src = person.photo;
+        pImg.alt = person.photoCaption || person.name;
+        pImg.className = 'dossier-portrait-img';
+        imgWrap.appendChild(pImg);
+        imgWrap.addEventListener('click', function () {
+          openLightbox(person.photo, person.photoCaption || person.name, person.photoCredit || '');
+        });
+        fig.appendChild(imgWrap);
+
+        if (person.signaturePhoto) {
+          var sigWrap = document.createElement('div');
+          sigWrap.className = 'dossier-signature-wrap';
+          var sigImg = document.createElement('img');
+          sigImg.src = person.signaturePhoto;
+          sigImg.alt = person.name + ' handwritten signature';
+          sigImg.className = 'dossier-signature-img';
+          sigWrap.appendChild(sigImg);
+          fig.appendChild(sigWrap);
+        }
+
+        if (person.photoCaption || person.photoCredit) {
+          var cap = document.createElement('figcaption');
+          cap.className = 'plate-caption';
+          if (person.photoCaption) escText(cap, 'span', 'plate-caption-main', person.photoCaption);
+          if (person.photoCredit) escText(cap, 'span', 'plate-caption-credit', 'Archive: ' + person.photoCredit);
+          fig.appendChild(cap);
+        }
+        dossierBodyEl.appendChild(fig);
+      }
 
       /* Vitals Grid */
       var vitals = document.createElement('div');
@@ -258,6 +327,46 @@
         }
         relSec.appendChild(grid);
         dossierBodyEl.appendChild(relSec);
+      }
+
+      /* Primary Archival Relic Plates (Wills, Plaques, Historic Title Pages) */
+      var relics = [];
+      if (person.relicPhoto) {
+        relics.push({ src: person.relicPhoto, caption: person.relicCaption || person.name, credit: person.relicCredit || '' });
+      }
+      if (person.relicPhoto2) {
+        relics.push({ src: person.relicPhoto2, caption: person.relicCaption2 || person.name, credit: person.relicCredit2 || '' });
+      }
+      if (relics.length) {
+        var relicSec = document.createElement('div');
+        relicSec.className = 'dossier-section';
+        escText(relicSec, 'h3', '', relics.length > 1 ? 'Primary Archival Plates & Documents' : 'Primary Archival Plate');
+        for (var rli = 0; rli < relics.length; rli++) {
+          (function (rl) {
+            var rFig = document.createElement('figure');
+            rFig.className = 'dossier-relic-plate';
+            var rBtn = document.createElement('button');
+            rBtn.type = 'button';
+            rBtn.className = 'plate-zoom-btn';
+            rBtn.title = 'Click to enlarge archival plate';
+            var rImg = document.createElement('img');
+            rImg.src = rl.src;
+            rImg.alt = rl.caption;
+            rImg.className = 'dossier-relic-img';
+            rBtn.appendChild(rImg);
+            rBtn.addEventListener('click', function () {
+              openLightbox(rl.src, rl.caption, rl.credit);
+            });
+            rFig.appendChild(rBtn);
+            var rCap = document.createElement('figcaption');
+            rCap.className = 'plate-caption';
+            escText(rCap, 'span', 'plate-caption-main', rl.caption);
+            if (rl.credit) escText(rCap, 'span', 'plate-caption-credit', 'Source: ' + rl.credit + ' · Click plate to enlarge');
+            rFig.appendChild(rCap);
+            relicSec.appendChild(rFig);
+          })(relics[rli]);
+        }
+        dossierBodyEl.appendChild(relicSec);
       }
 
       /* Primary Sources */
@@ -786,7 +895,9 @@
       var typing = tag === 'input' || tag === 'textarea';
 
       if (e.key === 'Escape') {
-        if (colophonModal.classList.contains('open')) {
+        if (relicLightbox && relicLightbox.classList.contains('open')) {
+          closeLightbox();
+        } else if (colophonModal.classList.contains('open')) {
           closeColophon();
         } else if (searchResultsEl.classList.contains('open')) {
           searchResultsEl.classList.remove('open');
@@ -834,12 +945,12 @@
     /* ---------------- Initial Framing ---------------- */
 
     renderChronicleStep(false);
-    /* Start framing Michael, siblings, BOTH parents (Harry Jr. & Margery V. Phillips), and both grandparent lines */
+    /* Start framing Michael, siblings (with cameo portraits), BOTH parents (Harry Jr. & Margery V. Phillips), and both grandparent lines */
     viewport.fitBounds({
-      minX: 2650,
-      maxX: 5900,
-      minY: 3820,
-      maxY: 5050
+      minX: 2560,
+      maxX: 6080,
+      minY: 4460,
+      maxY: 6060
     }, 64, 0);
   }
 

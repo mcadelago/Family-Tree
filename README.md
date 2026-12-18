@@ -1,6 +1,6 @@
 # The Cadelago & Phillips Family Parchment
 
-An interactive, hand-sketched calligrapher's genealogy chart for **Michael John Cadelago** (son of **Harry Cadelago Jr.** and **Margery V. Phillips**), uniting **78 verified individuals and ancestral houses** across **12 historical tiers** (`1171 – 2026`) on an `8000 × 5400` aged yellowed-parchment SVG canvas with Google-Maps-style pan, zoom, minimap, guided chronicle tour, and illuminated source dossiers.
+An interactive, hand-sketched calligrapher's genealogy chart for **Michael John Cadelago** (son of **Harry Cadelago Jr.** and **Margery V. Phillips**), uniting **105 verified individuals and ancestral houses** across **14 historical tiers** (`1171 – 2026`) on an `8800 × 6180` aged yellowed-parchment SVG canvas with Google-Maps-style pan, zoom, minimap, Natural Earth copperplate *Carta Geografica*, antique sepia portrait cameos, primary archival document plates, guided chronicle tour, and illuminated source dossiers.
 
 **Live GitHub Pages URL:** https://mcadelago.github.io/Family-Tree/
 
@@ -10,9 +10,9 @@ An interactive, hand-sketched calligrapher's genealogy chart for **Michael John 
 
 ## Interactive Features
 - **Google-Maps-Style Navigation:** Smooth cursor-anchored scroll/pinch zoom, drag pan with inertia, double-click zoom, keyboard navigation (`WASD`/Arrows, `+`/`−`, `0` Fit All, `M` Michael, `/` Search), and a clickable/draggable overview minimap.
-- **Hand-Sketched Calligraphic Parchment:** Triple-panel *Carta Geografica* migration atlas, *Cà del Lago* morphological etymology shield & 1798 *Catasto* note, Honor Roll, Gold-Star Patriot seals, botanical branch vines, crimson wax seals, and semantic zoom levels of detail.
-- **Illuminated Scribe's Dossier:** Click any plaque to inspect dates, occupations, historical addresses, primary archival citations, clickable relative chips, shortest-path BFS lineage tracing to Michael across either parent's side, and browser-saved Scribe's Margin Notes (with JSON export).
-- **16-Chapter Guided Chronicle Tour:** Travel chronologically from medieval Verona and 1626 Normandy through Colonial Virginia, Revolutionary Patriots, Genoa's 1798 Catasto, 19th-century Chicago and Upper Lake homesteads, Potrero Hill, San Francisco's 106-year centenarian *Cecilia Marota Cadelago*, and Napa Valley.
+- **Hand-Sketched Calligraphic Parchment & Natural Earth Copperplate Atlas:** High-precision Natural Earth 1:50m triple-panel *Carta Geografica* (Ireland/UK/Normandy/Italy, Eastern/Central US + Great Lakes, and California + San Francisco Bay + Clear Lake + Lake Tahoe), *Cà del Lago* morphological etymology shield & 1798 *Catasto* note, Honor Roll, Gold-Star Patriot seals, antique sepia circular portrait cameos, archival `PLATE` seals, botanical branch vines, crimson wax seals, and semantic zoom levels of detail.
+- **Illuminated Scribe's Dossier & Archival Plate Lightbox:** Click any plaque to inspect framed antique portraits, handwritten signature facsimiles (*Dr. Philip Atkinson*), clickable full-size primary archival plates (Essex County *Robert Brooke* marble courthouse plaque, *David Kirby* SAR Patriot application & 1811 Kentucky will, *Leonard Tarrant* 1791 SC will, 1906 *William & Mary Quarterly* Kerby chronicle, 1895 *Electricity for Everybody* & 1843 *Lucrezia e Atreo* title pages), primary citations, shortest-path BFS lineage tracing to Michael, and browser-saved Scribe's Margin Notes (with JSON export).
+- **18-Chapter Guided Chronicle Tour:** Travel chronologically from the copperplate *Carta Geografica*, 1626 Normandy Huguenots, and 17th-century Virginia founders through Revolutionary Patriots, Genoa's 1798 Catasto, 19th-century Chicago and Upper Lake homesteads, Potrero Hill, San Francisco's 106-year centenarian *Cecilia Marota Cadelago*, and Napa Valley.
 
 ## Workspace Agent Skill & Verification (For Browser QA / Continuing Research)
 This repository ships with an Antigravity workspace skill and orientation docs for browser-equipped agents:
