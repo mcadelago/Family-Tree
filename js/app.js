@@ -170,9 +170,9 @@
       vitals.className = 'dossier-vitals';
       var vitalItems = [
         { lbl: 'Birth / Origin', val: person.birthDate || 'Not publicly indexed' },
-        { lbl: 'Birthplace', val: person.birthPlace || 'California / Italy (est.)' },
+        { lbl: 'Birthplace', val: person.birthPlace || 'Not publicly indexed' },
         { lbl: 'Passing / Status', val: person.deathDate || 'Living / Unrecorded' },
-        { lbl: 'Key Places', val: person.deathPlace || person.cardPlace || 'California' }
+        { lbl: 'Key Places', val: person.deathPlace || person.cardPlace || 'United States / Europe' }
       ];
       for (var vi = 0; vi < vitalItems.length; vi++) {
         var item = document.createElement('div');
@@ -460,7 +460,7 @@
             maxY = Math.max(maxY, p.y + p.h / 2);
           }
         }
-        applyLineageHighlight(directSet, 'Showing Michael John Cadelago\'s Direct Ancestral Spine (Italy → California)');
+        applyLineageHighlight(directSet, 'Showing Michael John Cadelago\'s Direct Ancestral Bloodline (Italy, Ireland, England, Normandy & Colonial Virginia → California)');
         viewport.fitBounds({ minX: minX, maxX: maxX, minY: minY, maxY: maxY }, 70, 720);
         return;
       }
@@ -834,12 +834,12 @@
     /* ---------------- Initial Framing ---------------- */
 
     renderChronicleStep(false);
-    /* Start framing the core 4-generation direct lineage centered on Michael -> Harry Jr. -> Harry A. & Helen -> Pioneers */
+    /* Start framing Michael, siblings, BOTH parents (Harry Jr. & Margery V. Phillips), and both grandparent lines */
     viewport.fitBounds({
-      minX: 1850,
-      maxX: 3920,
-      minY: 1180,
-      maxY: 2990
+      minX: 2650,
+      maxX: 5900,
+      minY: 3820,
+      maxY: 5050
     }, 64, 0);
   }
 

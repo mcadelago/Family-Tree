@@ -80,13 +80,13 @@
 
     /* Aged coffee/tea stain clouds & foxing */
     var stains = [
-      { cx: 680, cy: 520, rx: 480, ry: 310, op: 0.24 },
-      { cx: 4520, cy: 480, rx: 520, ry: 340, op: 0.22 },
-      { cx: 2620, cy: 1750, rx: 920, ry: 540, op: 0.14 },
-      { cx: 880, cy: 2740, rx: 540, ry: 380, op: 0.24 },
-      { cx: 4380, cy: 2780, rx: 600, ry: 390, op: 0.26 },
-      { cx: 1920, cy: 1080, rx: 380, ry: 220, op: 0.13 },
-      { cx: 3420, cy: 2350, rx: 420, ry: 260, op: 0.12 }
+      { cx: 740, cy: 520, rx: 540, ry: 340, op: 0.24 },
+      { cx: W - 760, cy: 540, rx: 580, ry: 360, op: 0.22 },
+      { cx: W * 0.5, cy: H * 0.52, rx: 1120, ry: 680, op: 0.14 },
+      { cx: 1080, cy: H - 720, rx: 620, ry: 410, op: 0.24 },
+      { cx: W - 920, cy: H - 680, rx: 680, ry: 430, op: 0.25 },
+      { cx: 2980, cy: 1380, rx: 460, ry: 270, op: 0.13 },
+      { cx: 5120, cy: 3680, rx: 520, ry: 310, op: 0.12 }
     ];
     for (var i = 0; i < stains.length; i++) {
       var st = stains[i];
@@ -116,14 +116,14 @@
     for (var a = 0; a < angles.length; a++) {
       var rad = (angles[a] * Math.PI) / 180;
       el('line', {
-        x1: 490,
-        y1: 3010,
-        x2: 490 + Math.cos(rad) * 4900,
-        y2: 3010 + Math.sin(rad) * 4900
+        x1: 480,
+        y1: 4950,
+        x2: 480 + Math.cos(rad) * 7800,
+        y2: 4950 + Math.sin(rad) * 7800
       }, rhumbLayer);
     }
-    el('line', { x1: 2600, y1: 120, x2: 2600, y2: 3380 }, rhumbLayer);
-    el('line', { x1: 120, y1: 1750, x2: 5080, y2: 1750 }, rhumbLayer);
+    el('line', { x1: W / 2, y1: 120, x2: W / 2, y2: H - 120 }, rhumbLayer);
+    el('line', { x1: 120, y1: H / 2, x2: W - 120, y2: H / 2 }, rhumbLayer);
 
     /* Warm deckled edge shading */
     el('rect', {
@@ -177,50 +177,46 @@
   }
 
   function renderEraBands(svg, data) {
+    var W = data.WORLD.width;
     var eraLayer = el('g', { id: 'layer-eras' }, svg);
     for (var i = 0; i < data.ERAS.length; i++) {
       var era = data.ERAS[i];
+      var sx = era.lineStartX || 145;
       el('line', {
-        x1: 145, y1: era.bandTop,
-        x2: 5055, y2: era.bandTop,
+        x1: sx, y1: era.bandTop,
+        x2: W - 145, y2: era.bandTop,
         stroke: '#6c4d2b',
         'stroke-width': 1.2,
         'stroke-dasharray': '6 10',
-        opacity: 0.32
+        opacity: 0.34
       }, eraLayer);
 
-      /* Left marginalia label */
-      var leftG = el('g', { opacity: 0.85 }, eraLayer);
-      txt('TIER ' + era.roman, {
-        x: 150, y: era.y - 34,
+      /* Left tier rubricated heading tucked cleanly inside top of band (above card tops) */
+      var leftG = el('g', { opacity: 0.88 }, eraLayer);
+      txt('TIER ' + era.roman + ' · ' + era.title.toUpperCase(), {
+        x: sx + 8, y: era.bandTop + 26,
         'font-family': 'var(--font-display)',
         'font-size': 15,
         'font-weight': 700,
         fill: '#8b2e1f',
-        'letter-spacing': '0.1em'
-      }, leftG);
-      txt(era.title, {
-        x: 150, y: era.y - 10,
-        'font-family': 'var(--font-sc)',
-        'font-size': 17,
-        fill: '#3a2513'
+        'letter-spacing': '0.07em'
       }, leftG);
       txt(era.years, {
-        x: 150, y: era.y + 13,
+        x: sx + 8, y: era.bandTop + 47,
         'font-family': 'var(--font-body)',
         'font-style': 'italic',
         'font-size': 14,
         fill: '#6b4d2e'
       }, leftG);
 
-      /* Right marginalia marker */
+      /* Right marginalia subtitle marker */
       txt(era.roman + ' · ' + era.subtitle, {
-        x: 5045, y: era.y - 8,
+        x: W - 154, y: era.bandTop + 26,
         'text-anchor': 'end',
         'font-family': 'var(--font-sc)',
-        'font-size': 14,
+        'font-size': 14.5,
         fill: '#6b4d2e',
-        opacity: 0.78
+        opacity: 0.82
       }, eraLayer);
     }
   }
@@ -228,33 +224,33 @@
   function renderHeaderAndCartouches(svg, data) {
     var decLayer = el('g', { id: 'layer-decorations' }, svg);
 
-    /* 1. Top Center Title Banner (x: 1300..3900, y: 195..390) */
+    /* 1. Top Center Title Banner (x: 2050..5950, y: 145..355) */
     var banner = el('g', { 'class': 'parchment-ink-wobble' }, decLayer);
     el('path', {
-      d: 'M 1340 205 L 3860 205 Q 3895 292 3860 382 L 1340 382 Q 1305 292 1340 205 Z',
+      d: 'M 2120 155 L 5880 155 Q 5925 250 5880 345 L 2120 345 Q 2075 250 2120 155 Z',
       fill: '#efe0b8',
       stroke: '#3a2513',
-      'stroke-width': 3.2,
+      'stroke-width': 3.4,
       filter: 'url(#soft-drop-shadow)'
     }, banner);
     el('path', {
-      d: 'M 1358 219 L 3842 219 L 3842 368 L 1358 368 Z',
+      d: 'M 2142 170 L 5858 170 L 5858 330 L 2142 330 Z',
       fill: 'none',
       stroke: '#8b2e1f',
       'stroke-width': 1.5
     }, banner);
     /* Decorative ribbon tails */
     el('path', {
-      d: 'M 1340 232 L 1265 232 L 1295 292 L 1265 355 L 1340 355',
+      d: 'M 2120 184 L 2035 184 L 2070 250 L 2035 316 L 2120 316',
       fill: '#e3cc98', stroke: '#3a2513', 'stroke-width': 2.2
     }, banner);
     el('path', {
-      d: 'M 3860 232 L 3935 232 L 3905 292 L 3935 355 L 3860 355',
+      d: 'M 5880 184 L 5965 184 L 5930 250 L 5965 316 L 5880 316',
       fill: '#e3cc98', stroke: '#3a2513', 'stroke-width': 2.2
     }, banner);
 
-    txt('Albero Genealogico della Famiglia Cadelago', {
-      x: 2600, y: 274,
+    txt('Albero Genealogico · Cadelago & Phillips', {
+      x: 4000, y: 226,
       'text-anchor': 'middle',
       'font-family': 'var(--font-display)',
       'font-size': 48,
@@ -262,192 +258,267 @@
       fill: '#2b1d11',
       'letter-spacing': '0.03em'
     }, decLayer);
-    txt('Charted for Michael John Cadelago · Son of Harry Cadelago Jr.', {
-      x: 2600, y: 318,
+    txt('Charted for Michael John Cadelago · Son of Harry Cadelago Jr. & Margery V. Phillips', {
+      x: 4000, y: 274,
       'text-anchor': 'middle',
       'font-family': 'var(--font-script)',
       'font-size': 33,
       fill: '#8b2e1f'
     }, decLayer);
-    txt('1171 Verona  ·  1747 Genova  ·  1896 Bedonia  ·  1917 Perkins  ·  San Francisco  ·  Napa Valley  ·  2026', {
-      x: 2600, y: 354,
+    txt('1171 Verona · 1626 Normandy · 1662 Virginia · 1668 Sligo · 1747 Genova · 1896 Bedonia · San Francisco · Upper Lake · Napa Valley · 2026', {
+      x: 4000, y: 312,
       'text-anchor': 'middle',
       'font-family': 'var(--font-sc)',
       'font-size': 16.5,
-      'letter-spacing': '0.08em',
+      'letter-spacing': '0.07em',
       fill: '#533820'
     }, decLayer);
 
-    /* 2. Upper-Left Migration Vignette Map (x: 220..1140, y: 195..620) */
+    /* 2. Upper-Left Grand Dual-Wing Migration Atlas (x: 240..2680, y: 620..1740) */
     var mig = el('g', { id: 'migration-vignette' }, decLayer);
     el('rect', {
-      x: 220, y: 195, width: 920, height: 425, rx: 6,
-      fill: '#eeddb6', stroke: '#3a2513', 'stroke-width': 2.6,
+      x: 240, y: 620, width: 2440, height: 1120, rx: 8,
+      fill: '#eeddb6', stroke: '#3a2513', 'stroke-width': 2.8,
       'class': 'parchment-ink-wobble',
       filter: 'url(#soft-drop-shadow)'
     }, mig);
     el('rect', {
-      x: 234, y: 209, width: 892, height: 397, rx: 3,
-      fill: 'none', stroke: '#8b2e1f', 'stroke-width': 1.2
+      x: 258, y: 638, width: 2404, height: 1084, rx: 4,
+      fill: 'none', stroke: '#8b2e1f', 'stroke-width': 1.4
     }, mig);
-    txt('CARTA GEOGRAFICA · OLD WORLD TO GOLDEN GATE', {
-      x: 680, y: 237,
+    txt('CARTA GEOGRAFICA · OLD WORLD ORIGINS, COLONIAL VIRGINIA & CALIFORNIA', {
+      x: 1460, y: 684,
       'text-anchor': 'middle',
-      'font-family': 'var(--font-sc)',
-      'font-size': 16,
+      'font-family': 'var(--font-display)',
+      'font-size': 24,
       'font-weight': 700,
-      'letter-spacing': '0.09em',
+      'letter-spacing': '0.08em',
       fill: '#2b1d11'
     }, mig);
+    txt('Two ancestral hemispheres converging across four centuries to Northern California', {
+      x: 1460, y: 716,
+      'text-anchor': 'middle',
+      'font-family': 'var(--font-body)',
+      'font-style': 'italic',
+      'font-size': 17,
+      fill: '#6c4d2b'
+    }, mig);
 
-    /* Graticule lines inside map */
-    var mapGrid = el('g', { stroke: '#6c4d2b', 'stroke-width': 0.8, opacity: 0.28 }, mig);
-    el('line', { x1: 240, y1: 315, x2: 1120, y2: 315 }, mapGrid);
-    el('line', { x1: 240, y1: 425, x2: 1120, y2: 425 }, mapGrid);
-    el('line', { x1: 240, y1: 530, x2: 1120, y2: 530 }, mapGrid);
-    el('line', { x1: 580, y1: 252, x2: 580, y2: 595 }, mapGrid);
-    el('line', { x1: 775, y1: 252, x2: 775, y2: 595 }, mapGrid);
+    /* 3 internal cartographic panels inside Atlas */
+    var panels = [
+      { x: 286, y: 742, w: 748, h: 900, title: 'I. OLD WORLD ORIGINS', sub: 'Ireland, England, Normandy & Italy' },
+      { x: 1086, y: 742, w: 748, h: 900, title: 'II. ATLANTIC TO HEARTLAND', sub: 'Virginia Colony → KY · IL · MO' },
+      { x: 1886, y: 742, w: 748, h: 900, title: 'III. THE GOLDEN STATE', sub: 'Upper Lake · SF · Oakland · Napa' }
+    ];
+    for (var pa = 0; pa < panels.length; pa++) {
+      var pn = panels[pa];
+      el('rect', {
+        x: pn.x, y: pn.y, width: pn.w, height: pn.h, rx: 4,
+        fill: '#f4e7c6', stroke: '#6c4d2b', 'stroke-width': 1.6
+      }, mig);
+      /* Subtle latitude/longitude graticule */
+      for (var gx = 1; gx <= 3; gx++) {
+        el('line', {
+          x1: pn.x + pn.w * (gx / 4), y1: pn.y + 62,
+          x2: pn.x + pn.w * (gx / 4), y2: pn.y + pn.h,
+          stroke: '#6c4d2b', 'stroke-width': 0.7, opacity: 0.24
+        }, mig);
+      }
+      for (var gy = 1; gy <= 3; gy++) {
+        el('line', {
+          x1: pn.x, y1: pn.y + 62 + (pn.h - 62) * (gy / 4),
+          x2: pn.x + pn.w, y2: pn.y + 62 + (pn.h - 62) * (gy / 4),
+          stroke: '#6c4d2b', 'stroke-width': 0.7, opacity: 0.24
+        }, mig);
+      }
+      txt(pn.title, {
+        x: pn.x + pn.w / 2, y: pn.y + 30,
+        'text-anchor': 'middle', 'font-family': 'var(--font-sc)', 'font-size': 16.5, 'font-weight': 700, fill: '#8b2e1f'
+      }, mig);
+      txt(pn.sub, {
+        x: pn.x + pn.w / 2, y: pn.y + 52,
+        'text-anchor': 'middle', 'font-family': 'var(--font-body)', 'font-style': 'italic', 'font-size': 14.5, fill: '#533820'
+      }, mig);
+    }
 
-    /* Stylized Italy outline (left panel x: 255..565, y: 260..585) */
+    /* Panel I Landmasses: Ireland + Great Britain (top-left) & Normandy/Italy (bottom/right) */
     el('path', {
-      d: 'M 285 288 Q 338 265 408 272 Q 465 280 482 325 L 442 356 Q 462 394 495 432 Q 528 468 548 518 Q 558 552 522 572 Q 496 565 488 532 Q 456 492 428 456 Q 396 418 378 392 Q 350 370 326 352 Q 294 338 272 328 Z',
-      fill: '#e2ca95', stroke: '#4b331c', 'stroke-width': 2.2,
-      'class': 'parchment-ink-wobble'
+      d: 'M 332 885 Q 372 862 412 882 Q 422 932 405 975 Q 368 992 330 962 Q 320 920 332 885 Z',
+      fill: '#e2ca95', stroke: '#4b331c', 'stroke-width': 2.1, 'class': 'parchment-ink-wobble'
+    }, mig);
+    el('path', {
+      d: 'M 472 848 Q 528 845 538 898 Q 565 955 572 1002 Q 515 1018 468 996 Q 486 942 465 900 Z',
+      fill: '#e2ca95', stroke: '#4b331c', 'stroke-width': 2.1, 'class': 'parchment-ink-wobble'
+    }, mig);
+    el('path', {
+      d: 'M 478 1068 Q 542 1052 608 1082 L 585 1142 L 478 1125 Z',
+      fill: '#e2ca95', stroke: '#4b331c', 'stroke-width': 1.8, 'class': 'parchment-ink-wobble'
+    }, mig);
+    /* Stylized Italy outline */
+    el('path', {
+      d: 'M 632 1175 Q 698 1148 776 1158 Q 842 1168 860 1222 L 814 1260 Q 838 1308 878 1358 Q 915 1405 938 1472 Q 950 1515 906 1542 Q 872 1532 862 1488 Q 822 1435 790 1388 Q 752 1338 730 1304 Q 696 1276 668 1252 Q 628 1234 612 1218 Z',
+      fill: '#e2ca95', stroke: '#4b331c', 'stroke-width': 2.3, 'class': 'parchment-ink-wobble'
     }, mig);
     /* Apennine hachures */
     el('path', {
-      d: 'M 338 308 L 348 298 L 358 308 M 368 320 L 378 310 L 388 320 M 404 358 L 414 348 L 424 358',
-      fill: 'none', stroke: '#6c4d2b', 'stroke-width': 1.4
+      d: 'M 692 1200 L 704 1188 L 716 1200 M 728 1218 L 740 1206 L 752 1218 M 772 1268 L 784 1256 L 796 1268',
+      fill: 'none', stroke: '#6c4d2b', 'stroke-width': 1.5
     }, mig);
 
-    /* Italy pins */
-    var itPins = [
-      { x: 356, y: 298, label: 'Bedonia (Parma)', dx: 12, dy: -8, anchor: 'start' },
-      { x: 320, y: 318, label: 'Genova', dx: -10, dy: -8, anchor: 'end' },
-      { x: 342, y: 334, label: 'Levanto / Lizza', dx: 12, dy: 5, anchor: 'start' },
-      { x: 382, y: 365, label: 'Toscana (Deri)', dx: 12, dy: 4, anchor: 'start' },
-      { x: 518, y: 534, label: 'Calabria (Marota)', dx: -12, dy: 6, anchor: 'end' }
+    var owPins = [
+      { x: 345, y: 902, label: 'Easky / Kilglass, Co. Sligo', dx: 12, dy: -6, anchor: 'start' },
+      { x: 342, y: 924, label: 'Ballina, Co. Mayo', dx: 12, dy: 8, anchor: 'start' },
+      { x: 528, y: 976, label: 'Campton, Bedfordshire', dx: 12, dy: 4, anchor: 'start' },
+      { x: 536, y: 1084, label: 'Normandy (1626)', dx: 12, dy: 4, anchor: 'start' },
+      { x: 752, y: 1172, label: 'Bedonia (Parma)', dx: 12, dy: -8, anchor: 'start' },
+      { x: 710, y: 1204, label: 'Genova (1747 / 1798)', dx: -10, dy: -12, anchor: 'end' },
+      { x: 734, y: 1228, label: 'Levanto / Lizza', dx: 12, dy: 4, anchor: 'start' },
+      { x: 778, y: 1272, label: 'Toscana (Deri)', dx: 12, dy: 4, anchor: 'start' },
+      { x: 904, y: 1488, label: 'Calabria (Marota)', dx: -12, dy: 6, anchor: 'end' }
     ];
-    for (var ip = 0; ip < itPins.length; ip++) {
-      var p = itPins[ip];
-      el('circle', { cx: p.x, cy: p.y, r: 5, fill: '#8b2e1f', stroke: '#f7eccb', 'stroke-width': 1.5 }, mig);
-      txt(p.label, {
-        x: p.x + p.dx, y: p.y + p.dy,
-        'text-anchor': p.anchor,
-        'font-family': 'var(--font-body)',
-        'font-size': 13.5,
-        'font-weight': 700,
-        fill: '#2b1d11'
+    for (var oi = 0; oi < owPins.length; oi++) {
+      var op = owPins[oi];
+      el('circle', { cx: op.x, cy: op.y, r: 5.5, fill: '#8b2e1f', stroke: '#f7eccb', 'stroke-width': 1.5 }, mig);
+      txt(op.label, {
+        x: op.x + op.dx, y: op.y + op.dy,
+        'text-anchor': op.anchor, 'font-family': 'var(--font-body)', 'font-size': 14.5, 'font-weight': 700, fill: '#2b1d11'
       }, mig);
     }
 
-    /* Stylized California outline (right panel x: 790..1110, y: 260..585) */
+    /* Panel II Landmasses: Eastern US Frontier Belt */
     el('path', {
-      d: 'M 835 270 L 952 270 L 952 365 L 1068 518 L 1034 574 Q 980 572 938 548 Q 898 510 868 465 Q 842 422 835 375 Z',
-      fill: '#e2ca95', stroke: '#4b331c', 'stroke-width': 2.2,
-      'class': 'parchment-ink-wobble'
+      d: 'M 1165 985 Q 1340 968 1580 960 L 1755 955 Q 1785 1035 1742 1140 Q 1712 1240 1658 1340 Q 1600 1445 1515 1525 L 1220 1510 Q 1165 1380 1152 1210 Z',
+      fill: '#e2ca95', stroke: '#4b331c', 'stroke-width': 2.2, 'class': 'parchment-ink-wobble'
     }, mig);
-    /* Sea Voyage Dotted Arrow */
+    /* Appalachian ridge hachures */
     el('path', {
-      d: 'M 515 335 C 615 268, 725 462, 855 408',
-      fill: 'none', stroke: '#3f5560', 'stroke-width': 2.2, 'stroke-dasharray': '7 6'
+      d: 'M 1575 1130 L 1588 1116 L 1601 1130 M 1545 1175 L 1558 1161 L 1571 1175 M 1515 1220 L 1528 1206 L 1541 1220',
+      fill: 'none', stroke: '#6c4d2b', 'stroke-width': 1.6
     }, mig);
-    txt('Atlantic & Continental Passage', {
-      x: 682, y: 344,
-      'text-anchor': 'middle',
-      'font-family': 'var(--font-body)',
-      'font-style': 'italic',
-      'font-size': 13,
-      fill: '#3f5560'
-    }, mig);
-    txt('c. 1900 – 1925', {
-      x: 682, y: 363,
-      'text-anchor': 'middle',
-      'font-family': 'var(--font-sc)',
-      'font-size': 12,
-      fill: '#3f5560'
+
+    var usPins = [
+      { x: 1695, y: 1172, label: 'York / Surry / Essex VA (1639+)', dx: -12, dy: -8, anchor: 'end' },
+      { x: 1648, y: 1228, label: 'Henry / Pittsylvania VA (1777)', dx: -12, dy: 8, anchor: 'end' },
+      { x: 1586, y: 1326, label: 'Greenville, SC (1791)', dx: 12, dy: 5, anchor: 'start' },
+      { x: 1472, y: 1212, label: 'Warren Co., KY (1792–1816)', dx: -12, dy: 4, anchor: 'end' },
+      { x: 1392, y: 1034, label: 'Chicago & Peoria, IL (1840–1911)', dx: 12, dy: -4, anchor: 'start' },
+      { x: 1286, y: 1126, label: 'Putnam Co. MO & IA (1848)', dx: 12, dy: -6, anchor: 'start' },
+      { x: 1245, y: 1308, label: 'Oklahoma (1900)', dx: 12, dy: 5, anchor: 'start' }
+    ];
+    for (var up = 0; up < usPins.length; up++) {
+      var uPin = usPins[up];
+      el('circle', { cx: uPin.x, cy: uPin.y, r: 5.5, fill: '#385848', stroke: '#f7eccb', 'stroke-width': 1.5 }, mig);
+      txt(uPin.label, {
+        x: uPin.x + uPin.dx, y: uPin.y + uPin.dy,
+        'text-anchor': uPin.anchor, 'font-family': 'var(--font-body)', 'font-size': 14, 'font-weight': 700, fill: '#2b1d11'
+      }, mig);
+    }
+
+    /* Panel III Landmass: Stylized California Coast & Interior Valleys */
+    el('path', {
+      d: 'M 2032 852 L 2292 852 L 2292 1085 L 2545 1418 L 2472 1546 Q 2350 1540 2258 1488 Q 2168 1405 2102 1302 Q 2046 1198 2032 1095 Z',
+      fill: '#e2ca95', stroke: '#4b331c', 'stroke-width': 2.3, 'class': 'parchment-ink-wobble'
     }, mig);
 
     var caPins = [
-      { x: 892, y: 365, label: 'Napa Valley', dx: 12, dy: -6, anchor: 'start' },
-      { x: 932, y: 392, label: 'Perkins / Sac. (1917)', dx: 12, dy: 4, anchor: 'start' },
-      { x: 862, y: 405, label: 'San Francisco', dx: 12, dy: 14, anchor: 'start' },
-      { x: 868, y: 425, label: 'Colma & Redwood City', dx: 12, dy: 24, anchor: 'start' }
+      { x: 2116, y: 978, label: 'Upper Lake & Clear Lake (1870s–2011)', dx: 14, dy: -8, anchor: 'start' },
+      { x: 2124, y: 1034, label: 'Napa Valley & Sonoma', dx: 14, dy: -4, anchor: 'start' },
+      { x: 2212, y: 1068, label: 'Perkins / Sacramento (1917)', dx: 14, dy: 4, anchor: 'start' },
+      { x: 2088, y: 1112, label: 'San Francisco (Potrero, North Beach)', dx: 14, dy: 6, anchor: 'start' },
+      { x: 2118, y: 1144, label: 'Oakland (1920) & Colma / Redwood City', dx: 14, dy: 14, anchor: 'start' },
+      { x: 2218, y: 1326, label: 'Santa Maria (1930)', dx: 14, dy: 5, anchor: 'start' }
     ];
     for (var cp = 0; cp < caPins.length; cp++) {
       var q = caPins[cp];
-      el('circle', { cx: q.x, cy: q.y, r: 5, fill: '#8b2e1f', stroke: '#f7eccb', 'stroke-width': 1.5 }, mig);
+      el('circle', { cx: q.x, cy: q.y, r: 5.5, fill: '#8b2e1f', stroke: '#f7eccb', 'stroke-width': 1.5 }, mig);
       txt(q.label, {
         x: q.x + q.dx, y: q.y + q.dy,
-        'text-anchor': q.anchor,
-        'font-family': 'var(--font-body)',
-        'font-size': 13.5,
-        'font-weight': 700,
-        fill: '#2b1d11'
+        'text-anchor': q.anchor, 'font-family': 'var(--font-body)', 'font-size': 14.5, 'font-weight': 700, fill: '#2b1d11'
       }, mig);
     }
-    txt('Potrero Hill (Texas & Utah Sts) · North Beach · Portola', {
-      x: 680, y: 590,
-      'text-anchor': 'middle',
-      'font-family': 'var(--font-body)',
-      'font-style': 'italic',
-      'font-size': 13,
-      fill: '#533820'
+
+    /* Connecting Intercontinental Migration Routes across panels */
+    el('path', {
+      d: 'M 545 920 C 790 830, 1020 1120, 1685 1170',
+      fill: 'none', stroke: '#3f5560', 'stroke-width': 2.2, 'stroke-dasharray': '8 6'
+    }, mig);
+    el('path', {
+      d: 'M 730 1215 C 1180 1440, 1680 1380, 2088 1098',
+      fill: 'none', stroke: '#8b2e1f', 'stroke-width': 2.2, 'stroke-dasharray': '8 6'
+    }, mig);
+    el('path', {
+      d: 'M 1295 1138 C 1600 980, 1840 970, 2116 1002',
+      fill: 'none', stroke: '#385848', 'stroke-width': 2.2, 'stroke-dasharray': '8 6'
+    }, mig);
+    txt('Atlantic Passages (1639–1925)  ·  Appalachian & Prairie Frontier (1777–1900)  ·  Overland to California', {
+      x: 1460, y: 1686,
+      'text-anchor': 'middle', 'font-family': 'var(--font-body)', 'font-style': 'italic', 'font-size': 16.5, fill: '#3a2513'
     }, mig);
 
-    /* 3. Upper-Right Heraldic Seal & Archival Summary Cartouche (x: 4080..4980, y: 195..590) */
+    /* 3. Upper-Left Archival Registry, Etymological Crest & Patriot Honor Roll (x: 240..2680, y: 1810..2500) */
     var herald = el('g', { id: 'heraldic-summary' }, decLayer);
     el('rect', {
-      x: 4080, y: 195, width: 900, height: 395, rx: 6,
-      fill: '#eeddb6', stroke: '#3a2513', 'stroke-width': 2.6,
+      x: 240, y: 1810, width: 2440, height: 690, rx: 8,
+      fill: '#eeddb6', stroke: '#3a2513', 'stroke-width': 2.8,
       'class': 'parchment-ink-wobble',
       filter: 'url(#soft-drop-shadow)'
     }, herald);
     el('rect', {
-      x: 4094, y: 209, width: 872, height: 367, rx: 3,
-      fill: 'none', stroke: '#8b2e1f', 'stroke-width': 1.2
+      x: 258, y: 1828, width: 2404, height: 654, rx: 4,
+      fill: 'none', stroke: '#8b2e1f', 'stroke-width': 1.4
     }, herald);
 
-    /* Heraldic Shield (left side of cartouche) */
-    var shield = el('g', { transform: 'translate(4215, 378)' }, herald);
+    /* Left column: Etymological Crest Shield (centered at x=470, y=2070) */
+    var shield = el('g', { transform: 'translate(470, 2075)' }, herald);
     el('path', {
-      d: 'M -78 -110 L 78 -110 L 78 12 Q 78 88 0 128 Q -78 88 -78 12 Z',
-      fill: '#f5e8c5', stroke: '#3a2513', 'stroke-width': 3,
+      d: 'M -86 -120 L 86 -120 L 86 14 Q 86 98 0 142 Q -86 98 -86 14 Z',
+      fill: '#f5e8c5', stroke: '#3a2513', 'stroke-width': 3.2,
       'class': 'parchment-ink-wobble'
     }, shield);
     el('path', {
-      d: 'M -64 -96 L 64 -96 L 64 8 Q 64 74 0 110 Q -64 74 -64 8 Z',
+      d: 'M -70 -104 L 70 -104 L 70 10 Q 70 82 0 122 Q -70 82 -70 10 Z',
       fill: 'none', stroke: '#9c7420', 'stroke-width': 2
     }, shield);
-    /* Top gold band & 8-point star */
     el('path', {
-      d: 'M -64 -96 L 64 -96 L 64 -38 L -64 -38 Z',
+      d: 'M -70 -104 L 70 -104 L 70 -40 L -70 -40 Z',
       fill: '#8b2e1f', opacity: 0.9
     }, shield);
     el('polygon', {
-      points: '0,-86 6,-72 20,-67 6,-62 0,-48 -6,-62 -20,-67 -6,-72',
+      points: '0,-92 7,-76 22,-70 7,-64 0,-48 -7,-64 -22,-70 -7,-76',
       fill: '#f6df97'
     }, shield);
-    /* Stylized Cà del Lago house & Ligurian lake waves */
     el('path', {
-      d: 'M -24 6 L 0 -18 L 24 6 L 24 34 L -24 34 Z',
+      d: 'M -28 8 L 0 -18 L 28 8 L 28 38 L -28 38 Z',
       fill: '#9c7420', stroke: '#2b1d11', 'stroke-width': 1.8
     }, shield);
     el('path', {
-      d: 'M -46 52 Q -22 40 0 52 Q 22 64 46 52 M -38 72 Q -18 62 0 72 Q 18 82 38 72',
-      fill: 'none', stroke: '#3f5560', 'stroke-width': 3, 'stroke-linecap': 'round'
+      d: 'M -52 58 Q -25 44 0 58 Q 25 72 52 58 M -42 80 Q -20 68 0 80 Q 20 92 42 80',
+      fill: 'none', stroke: '#3f5560', 'stroke-width': 3.2, 'stroke-linecap': 'round'
     }, shield);
     txt('CÀ DEL LAGO', {
-      x: 0, y: 152,
-      'text-anchor': 'middle',
-      'font-family': 'var(--font-sc)',
-      'font-size': 13.5,
-      'font-weight': 700,
-      'letter-spacing': '0.1em',
-      fill: '#8b2e1f'
+      x: 0, y: 174, 'text-anchor': 'middle', 'font-family': 'var(--font-sc)', 'font-size': 15.5, 'font-weight': 700, 'letter-spacing': '0.1em', fill: '#8b2e1f'
+    }, shield);
+    txt('Morphological Etymology Emblem', {
+      x: 0, y: 198, 'text-anchor': 'middle', 'font-family': 'var(--font-body)', 'font-style': 'italic', 'font-size': 14, fill: '#533820'
+    }, shield);
+    txt('"House of the Lake" (Pavia/Verona toponyms;', {
+      x: 0, y: 222, 'text-anchor': 'middle', 'font-family': 'var(--font-body)', 'font-size': 13.5, fill: '#6c4d2b'
+    }, shield);
+    txt('no attested medieval noble crest)', {
+      x: 0, y: 242, 'text-anchor': 'middle', 'font-family': 'var(--font-body)', 'font-size': 13.5, fill: '#6c4d2b'
+    }, shield);
+    txt('1798 Catasto: Franco Cadelago q. Pellegrino', {
+      x: 0, y: 274, 'text-anchor': 'middle', 'font-family': 'var(--font-sc)', 'font-size': 13.5, 'font-weight': 700, fill: '#2b1d11'
+    }, shield);
+    txt('Vico Largo di Prè / Fondaco n. 317, Genova', {
+      x: 0, y: 294, 'text-anchor': 'middle', 'font-family': 'var(--font-body)', 'font-style': 'italic', 'font-size': 13.5, fill: '#533820'
     }, shield);
 
-    /* Dynamic Stats from DATA */
+    /* Vertical dividers inside Cartouche */
+    el('line', { x1: 685, y1: 1862, x2: 685, y2: 2448, stroke: '#8d6c45', 'stroke-width': 1.4, 'stroke-dasharray': '5 6' }, herald);
+    el('line', { x1: 1655, y1: 1862, x2: 1655, y2: 2448, stroke: '#8d6c45', 'stroke-width': 1.4, 'stroke-dasharray': '5 6' }, herald);
+
+    /* Center column: Dynamic Archival Stats */
     var totalEntries = data.PEOPLE.length;
     var housesCount = 0;
     var individualsCount = 0;
@@ -457,45 +528,72 @@
       else individualsCount++;
       if (data.PEOPLE[pi].confidence === 'verified-primary') primaryCount++;
     }
-    txt('ARCHIVAL DOSSIER & REGISTRY', {
-      x: 4350, y: 248,
-      'font-family': 'var(--font-sc)',
-      'font-size': 17,
-      'font-weight': 700,
-      'letter-spacing': '0.07em',
-      fill: '#8b2e1f'
+    txt('ARCHIVAL DOSSIER & DUAL-WING REGISTRY', {
+      x: 725, y: 1882,
+      'font-family': 'var(--font-display)', 'font-size': 19, 'font-weight': 700, 'letter-spacing': '0.06em', fill: '#8b2e1f'
     }, herald);
     var summaryLines = [
-      totalEntries + ' Charted Entries (' + individualsCount + ' Individuals · ' + housesCount + ' Ancestral Houses)',
-      data.UNIONS.length + ' Documented Unions · ' + data.ERAS.length + ' Historical Tiers',
-      primaryCount + ' Primary-Verified Records (Directories & Obituaries)',
-      '1928–1963 Polk\'s San Francisco City Directories',
-      'Tulocay, Italian Cemetery & SF Chronicle Archives',
-      'Geneanet (vchiesa), FamilySearch & ISR La Spezia'
+      totalEntries + ' Charted Entries (' + individualsCount + ' Individuals · ' + housesCount + ' Italian Houses)',
+      data.UNIONS.length + ' Documented Unions · ' + data.ERAS.length + ' Historical Tiers (1171 – 2026)',
+      primaryCount + ' Primary-Verified Records (Directories, Census & Vital Acts)',
+      'Paternal Wing: 1928–63 SF Directories, 1798 Genoa Catasto & Bedonia',
+      'Maternal Wing: WikiTree (Atkinson-3645, Ewing-7404, Phillips-63188)',
+      'Upper Lake Cemetery (CA), Charles Parish Register (VA) & DAR/SAR Rolls',
+      'Napa High \'66, Napa Music Directorships & Bay Area Obituaries'
     ];
     for (var si = 0; si < summaryLines.length; si++) {
       txt('• ' + summaryLines[si], {
-        x: 4350, y: 294 + si * 38,
-        'font-family': 'var(--font-body)',
-        'font-size': 16.5,
-        fill: '#2b1d11'
+        x: 725, y: 1938 + si * 66,
+        'font-family': 'var(--font-body)', 'font-size': 18, fill: '#2b1d11'
       }, herald);
     }
-    txt('Click any plaque to inspect sources & trace lineage', {
-      x: 4350, y: 536,
-      'font-family': 'var(--font-body)',
-      'font-style': 'italic',
-      'font-size': 15.5,
-      fill: '#6c4d2b'
+    txt('Click any parchment plaque to inspect primary citations & trace lineage to Michael', {
+      x: 725, y: 2436,
+      'font-family': 'var(--font-body)', 'font-style': 'italic', 'font-size': 16.5, fill: '#6c4d2b'
     }, herald);
 
-    /* 4. Lower-Left 16-Point Antique Compass Rose (cx: 490, cy: 3010, r: 165) */
+    /* Right column: Patriot & Historical Honor Roll */
+    txt('NOTABLE ANCESTORS & PATRIOT ROLL', {
+      x: 1695, y: 1882,
+      'font-family': 'var(--font-display)', 'font-size': 19, 'font-weight': 700, 'letter-spacing': '0.06em', fill: '#8b2e1f'
+    }, herald);
+    var honorItems = [
+      { title: '★ David Kirby (1738–1811)', desc: 'Revolutionary Patriot · DAR #A065495 · 1777 Henry Co. Oath & KY Grant' },
+      { title: '★ Leonard Douthitt Tarrant (1713–1791)', desc: 'Revolutionary Patriot · DAR #A212262 · Guilford Courthouse Supply' },
+      { title: '✒ Dr. Philip Atkinson, Ph.D. (1826–1898)', desc: 'Knox College Ph.D. \'84 · Author of Early Books on Electricity' },
+      { title: '⚓ Henry Fayson Van Doveracke (b. 1626)', desc: 'French Huguenot Cooper · Normandy → York Co., Virginia' },
+      { title: '❦ Cecile Marota & Helen Granelli Cadelago', desc: '106-Year SF Centenarian & 1944 Commerce HS / Wells Fargo' },
+      { title: '♫ Harry Cadelago Jr. & Angela Zullinger', desc: 'Napa HS Music Director & Sac Philharmonic Dir. / SF Opera' }
+    ];
+    for (var hi = 0; hi < honorItems.length; hi++) {
+      var hy = 1940 + hi * 82;
+      txt(honorItems[hi].title, {
+        x: 1695, y: hy,
+        'font-family': 'var(--font-sc)', 'font-size': 17, 'font-weight': 700, fill: '#2b1d11'
+      }, herald);
+      txt(honorItems[hi].desc, {
+        x: 1716, y: hy + 24,
+        'font-family': 'var(--font-body)', 'font-style': 'italic', 'font-size': 15.5, fill: '#533820'
+      }, herald);
+    }
+
+    /* Wing Headers comfortably positioned above Tier VII (bandTop=2760, card tops=2908) */
+    txt('PATERNAL WING  ·  CADELAGO, DERI, GRANELLI, BONARDI & MAROTA', {
+      x: 2040, y: 2852,
+      'text-anchor': 'middle', 'font-family': 'var(--font-display)', 'font-size': 21, 'font-weight': 700, 'letter-spacing': '0.07em', fill: '#8b2e1f'
+    }, decLayer);
+    txt('MATERNAL WING  ·  PHILLIPS, EWING, ATKINSON & WILKS', {
+      x: 5380, y: 2852,
+      'text-anchor': 'middle', 'font-family': 'var(--font-display)', 'font-size': 21, 'font-weight': 700, 'letter-spacing': '0.07em', fill: '#385848'
+    }, decLayer);
+
+    /* 4. Lower-Left 16-Point Antique Compass Rose (cx: 480, cy: 4950, r: 162) */
     var compass = el('g', {
       id: 'compass-rose',
-      transform: 'translate(490, 3010)',
+      transform: 'translate(480, 4950)',
       'class': 'parchment-ink-wobble'
     }, decLayer);
-    el('circle', { cx: 0, cy: 0, r: 162, fill: '#eeddb6', opacity: 0.75, stroke: '#49301a', 'stroke-width': 2.5 }, compass);
+    el('circle', { cx: 0, cy: 0, r: 162, fill: '#eeddb6', opacity: 0.78, stroke: '#49301a', 'stroke-width': 2.5 }, compass);
     el('circle', { cx: 0, cy: 0, r: 146, fill: 'none', stroke: '#8b2e1f', 'stroke-width': 1.4 }, compass);
     el('circle', { cx: 0, cy: 0, r: 112, fill: 'none', stroke: '#5c3f24', 'stroke-width': 1.1, 'stroke-dasharray': '4 5' }, compass);
 
@@ -549,64 +647,62 @@
     el('circle', { cx: 0, cy: 0, r: 16, fill: '#9c7420', stroke: '#2b1d11', 'stroke-width': 2 }, compass);
     el('circle', { cx: 0, cy: 0, r: 6, fill: '#8b2e1f' }, compass);
 
-    /* 5. Lower-Right Scribe's Legend & Colophon Cartouche (x: 4320..4980, y: 2860..3320) */
+    /* 5. Lower-Right Scribe's Legend & Colophon Cartouche (x: 7060..7760, y: 4720..5210) */
     var colophon = el('g', { id: 'scribe-legend' }, decLayer);
     el('rect', {
-      x: 4320, y: 2860, width: 660, height: 460, rx: 6,
+      x: 7060, y: 4720, width: 700, height: 490, rx: 6,
       fill: '#eeddb6', stroke: '#3a2513', 'stroke-width': 2.6,
       'class': 'parchment-ink-wobble',
       filter: 'url(#soft-drop-shadow)'
     }, colophon);
     el('rect', {
-      x: 4334, y: 2874, width: 632, height: 432, rx: 3,
+      x: 7076, y: 4736, width: 668, height: 458, rx: 3,
       fill: 'none', stroke: '#8b2e1f', 'stroke-width': 1.2
     }, colophon);
 
     txt("SCRIBE'S LEGEND & KEY", {
-      x: 4650, y: 2914,
+      x: 7410, y: 4778,
       'text-anchor': 'middle',
       'font-family': 'var(--font-display)',
-      'font-size': 20,
+      'font-size': 21,
       'font-weight': 700,
       fill: '#2b1d11'
     }, colophon);
 
-    /* Legend items */
-    var legY = 2956;
-    /* Direct trunk sample */
-    el('line', { x1: 4365, y1: legY, x2: 4445, y2: legY, stroke: '#2b1d11', 'stroke-width': 4.5 }, colophon);
-    el('line', { x1: 4365, y1: legY, x2: 4445, y2: legY, stroke: '#8b2e1f', 'stroke-width': 1.5 }, colophon);
-    txt('Direct Bloodline to Michael', { x: 4465, y: legY + 5, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
+    var legY = 4820;
+    el('line', { x1: 7105, y1: legY, x2: 7185, y2: legY, stroke: '#2b1d11', 'stroke-width': 4.5 }, colophon);
+    el('line', { x1: 7105, y1: legY, x2: 7185, y2: legY, stroke: '#8b2e1f', 'stroke-width': 1.5 }, colophon);
+    txt('Direct Bloodline to Michael (Paternal & Maternal)', { x: 7205, y: legY + 5, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
 
-    /* Collateral sample */
-    el('line', { x1: 4365, y1: legY + 42, x2: 4445, y2: legY + 42, stroke: '#6a4b2c', 'stroke-width': 2.3 }, colophon);
-    txt('Collateral Sibling / Cousin Branch', { x: 4465, y: legY + 47, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
+    el('line', { x1: 7105, y1: legY + 40, x2: 7185, y2: legY + 40, stroke: '#6a4b2c', 'stroke-width': 2.3 }, colophon);
+    txt('Collateral Sibling / Cousin Branch', { x: 7205, y: legY + 45, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
 
-    /* Ocean crossing sample */
-    el('line', { x1: 4365, y1: legY + 84, x2: 4445, y2: legY + 84, stroke: '#3f5560', 'stroke-width': 2.2, 'stroke-dasharray': '8 7' }, colophon);
-    txt('Old-World Horizon (Italy → California)', { x: 4465, y: legY + 89, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
+    el('line', { x1: 7105, y1: legY + 80, x2: 7185, y2: legY + 80, stroke: '#3f5560', 'stroke-width': 2.2, 'stroke-dasharray': '8 7' }, colophon);
+    txt('Old-World Horizon (Italy → California)', { x: 7205, y: legY + 85, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
 
-    /* Unconfirmed archival lead sample */
-    el('line', { x1: 4365, y1: legY + 126, x2: 4445, y2: legY + 126, stroke: '#8b2e1f', 'stroke-width': 2.2, 'stroke-dasharray': '5 6' }, colophon);
-    txt('Archival Lead (Kinship Unconfirmed)', { x: 4465, y: legY + 131, 'font-size': 16.5, fill: '#8b2e1f' }, colophon);
+    el('line', { x1: 7105, y1: legY + 120, x2: 7185, y2: legY + 120, stroke: '#8b2e1f', 'stroke-width': 2.2, 'stroke-dasharray': '5 6' }, colophon);
+    txt('Archival Lead (Kinship Unconfirmed)', { x: 7205, y: legY + 125, 'font-size': 16.5, fill: '#8b2e1f' }, colophon);
 
-    /* Wax seal & rings sample */
-    el('circle', { cx: 4405, cy: legY + 170, r: 12, fill: '#96281b', stroke: '#d5a94c', 'stroke-width': 1.8 }, colophon);
-    txt('Crimson Wax Seal · Direct Ancestor', { x: 4465, y: legY + 176, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
+    el('circle', { cx: 7145, cy: legY + 162, r: 11.5, fill: '#96281b', stroke: '#d5a94c', 'stroke-width': 1.8 }, colophon);
+    txt('Crimson Wax Seal · Direct Ancestor', { x: 7205, y: legY + 168, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
 
-    el('circle', { cx: 4398, cy: legY + 214, r: 8, fill: 'none', stroke: '#9c7420', 'stroke-width': 2.2 }, colophon);
-    el('circle', { cx: 4412, cy: legY + 214, r: 8, fill: 'none', stroke: '#8b2e1f', 'stroke-width': 2.2 }, colophon);
-    txt('Entwined Rings · Marriage / Union', { x: 4465, y: legY + 220, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
+    el('circle', { cx: 7145, cy: legY + 202, r: 12.5, fill: '#96281b', stroke: '#d5a94c', 'stroke-width': 2 }, colophon);
+    el('polygon', { points: '7145,5013 7148,5020 7155,5020 7149,5024 7151,5031 7145,5027 7139,5031 7141,5024 7135,5020 7142,5020', fill: '#f6df97' }, colophon);
+    txt('Gold-Star Seal · Revolutionary War Patriot', { x: 7205, y: legY + 208, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
 
-    el('line', { x1: 4360, y1: 3212, x2: 4940, y2: 3212, stroke: '#7d5932', 'stroke-width': 1.2 }, colophon);
-    txt('Every fact strictly verified from primary city directories,', {
-      x: 4650, y: 3246, 'text-anchor': 'middle', 'font-style': 'italic', 'font-size': 14.5, fill: '#533820'
+    el('circle', { cx: 7138, cy: legY + 244, r: 8, fill: 'none', stroke: '#9c7420', 'stroke-width': 2.2 }, colophon);
+    el('circle', { cx: 7152, cy: legY + 244, r: 8, fill: 'none', stroke: '#8b2e1f', 'stroke-width': 2.2 }, colophon);
+    txt('Entwined Rings · Marriage / Union', { x: 7205, y: legY + 250, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
+
+    el('line', { x1: 7100, y1: 5106, x2: 7720, y2: 5106, stroke: '#7d5932', 'stroke-width': 1.2 }, colophon);
+    txt('Strictly verified from public directories, censuses, obituaries', {
+      x: 7410, y: 5138, 'text-anchor': 'middle', 'font-style': 'italic', 'font-size': 14.5, fill: '#533820'
     }, colophon);
-    txt('vital obituaries & historical registries · No invented dates.', {
-      x: 4650, y: 3270, 'text-anchor': 'middle', 'font-style': 'italic', 'font-size': 14.5, fill: '#533820'
+    txt('and parish/vital registries · Zero invented links or dates.', {
+      x: 7410, y: 5162, 'text-anchor': 'middle', 'font-style': 'italic', 'font-size': 14.5, fill: '#533820'
     }, colophon);
     txt('Anno Domini MMXXVI', {
-      x: 4650, y: 3297, 'text-anchor': 'middle', 'font-family': 'var(--font-sc)', 'font-size': 13.5, fill: '#8b2e1f', 'letter-spacing': '0.12em'
+      x: 7410, y: 5189, 'text-anchor': 'middle', 'font-family': 'var(--font-sc)', 'font-size': 14, fill: '#8b2e1f', 'letter-spacing': '0.12em'
     }, colophon);
   }
 
@@ -747,12 +843,12 @@
         el('path', {
           d: buildLeafPath(midX - 4, midY - 12, -135, 19),
           fill: '#385848', stroke: '#2b1d11', 'stroke-width': 1.1, opacity: 0.9,
-          'class': 'edge-path', 'data-from': edge.from, 'data-to': edge.to, 'data-direct': 'true'
+          'class': 'edge-path', 'data-from': edge.from, 'data-from-type': edge.fromType, 'data-to': edge.to, 'data-direct': 'true'
         }, branchLayer);
         el('path', {
           d: buildLeafPath(midX + 4, midY + 14, 42, 18),
           fill: '#486b56', stroke: '#2b1d11', 'stroke-width': 1.1, opacity: 0.9,
-          'class': 'edge-path', 'data-from': edge.from, 'data-to': edge.to, 'data-direct': 'true'
+          'class': 'edge-path', 'data-from': edge.from, 'data-from-type': edge.fromType, 'data-to': edge.to, 'data-direct': 'true'
         }, branchLayer);
       } else {
         edgeAttrs.stroke = '#654729';
@@ -884,8 +980,12 @@
         }, starG);
       } else if (p.isDirectLine && !p.isHouse) {
         var sealG = el('g', { transform: 'translate(' + (left + p.w - 19) + ',' + (top + 22) + ')' }, g);
-        el('circle', { cx: 0, cy: 0, r: 10.5, fill: '#96281b', stroke: '#d5a94c', 'stroke-width': 1.5 }, sealG);
-        el('circle', { cx: 0, cy: 0, r: 6.5, fill: 'none', stroke: '#f3d89b', 'stroke-width': 0.9, opacity: 0.8 }, sealG);
+        el('circle', { cx: 0, cy: 0, r: p.isPatriot ? 12.5 : 10.5, fill: '#96281b', stroke: '#d5a94c', 'stroke-width': p.isPatriot ? 2 : 1.5 }, sealG);
+        if (p.isPatriot) {
+          el('polygon', { points: '0,-8.5 2.4,-2.4 8.5,-2.4 3.6,1.6 5.4,7.8 0,4 -5.4,7.8 -3.6,1.6 -8.5,-2.4 -2.4,-2.4', fill: '#f6df97' }, sealG);
+        } else {
+          el('circle', { cx: 0, cy: 0, r: 6.5, fill: 'none', stroke: '#f3d89b', 'stroke-width': 0.9, opacity: 0.8 }, sealG);
+        }
       } else if (p.confidence === 'archival-unconfirmed') {
         var qBadge = el('g', { transform: 'translate(' + (left + p.w - 19) + ',' + (top + 22) + ')' }, g);
         el('circle', { cx: 0, cy: 0, r: 9.5, fill: '#f6e7c3', stroke: '#8b2e1f', 'stroke-width': 1.4 }, qBadge);
@@ -1022,6 +1122,8 @@
       }
     }
 
+    svg.setAttribute('width', data.WORLD.width);
+    svg.setAttribute('height', data.WORLD.height);
     svg.setAttribute('viewBox', '0 0 ' + data.WORLD.width + ' ' + data.WORLD.height);
 
     var peopleById = {};

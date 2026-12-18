@@ -90,8 +90,8 @@ html, body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 5200px;
-  height: 3500px;
+  width: 8000px;
+  height: 5400px;
   transform-origin: 0 0;
   will-change: transform;
   box-shadow:
@@ -103,8 +103,8 @@ html, body {
 
 #parchment-svg {
   display: block;
-  width: 5200px;
-  height: 3500px;
+  width: 8000px;
+  height: 5400px;
 }
 
 /* ==========================================================================

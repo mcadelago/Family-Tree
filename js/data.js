@@ -4,2165 +4,5330 @@
   var NS = (global.CadelagoTree = global.CadelagoTree || {});
 
   var WORLD = {
-    width: 5200,
-    height: 3500,
-    margin: 140
-  };
+  "width": 8000,
+  "height": 5400,
+  "margin": 140
+};
 
   var ERAS = [
-    {
-      id: 'era-horizon',
-      tier: 1,
-      y: 790,
-      bandTop: 650,
-      bandBottom: 1020,
-      roman: 'I',
-      title: 'The Old-World Horizon',
-      subtitle: 'Liguria · Emilia-Romagna · Toscana · Calabria',
-      years: '1171 – c. 1915'
-    },
-    {
-      id: 'era-pioneers',
-      tier: 2,
-      y: 1300,
-      bandTop: 1060,
-      bandBottom: 1560,
-      roman: 'II',
-      title: 'Italian Pioneers in California',
-      subtitle: 'Perkins · North Beach · Potrero Hill',
-      years: 'c. 1896 – 1972'
-    },
-    {
-      id: 'era-sf-gen',
-      tier: 3,
-      y: 1830,
-      bandTop: 1600,
-      bandBottom: 2090,
-      roman: 'III',
-      title: 'The San Francisco Generation',
-      subtitle: 'Potrero · Portola · Rossi Ave · Colma',
-      years: '1917 – 2026'
-    },
-    {
-      id: 'era-napa-gen',
-      tier: 4,
-      y: 2350,
-      bandTop: 2130,
-      bandBottom: 2590,
-      roman: 'IV',
-      title: 'San Francisco to Napa Valley',
-      subtitle: 'Music · Journalism · Public Service',
-      years: 'c. 1945 – Present'
-    },
-    {
-      id: 'era-proband',
-      tier: 5,
-      y: 2830,
-      bandTop: 2630,
-      bandBottom: 3030,
-      roman: 'V',
-      title: "Michael's Generation",
-      subtitle: 'Napa · San Francisco · Sacramento Valley',
-      years: 'Contemporary'
-    },
-    {
-      id: 'era-future',
-      tier: 6,
-      y: 3210,
-      bandTop: 3060,
-      bandBottom: 3340,
-      roman: 'VI',
-      title: 'The Next Leaf on the Vine',
-      subtitle: 'Great-Grandchildren of Harry & Helen',
-      years: 'Present'
-    }
-  ];
+  {
+    "id": "era-colonial-va",
+    "tier": 1,
+    "y": 660,
+    "bandTop": 465,
+    "bandBottom": 850,
+    "lineStartX": 2740,
+    "roman": "I",
+    "title": "17th-Century Colonial Virginia & Normandy",
+    "subtitle": "York Co. \u00b7 Surry Co. \u00b7 Essex Co. \u00b7 Normandy",
+    "years": "1626 \u2013 1748"
+  },
+  {
+    "id": "era-colonial-ireland",
+    "tier": 2,
+    "y": 1040,
+    "bandTop": 850,
+    "bandBottom": 1230,
+    "lineStartX": 2740,
+    "roman": "II",
+    "title": "Colonial Virginia & Anglo-Irish Sligo\u2013Mayo",
+    "subtitle": "Charles Parish VA \u00b7 Ballina \u00b7 Kilglass",
+    "years": "1668 \u2013 1795"
+  },
+  {
+    "id": "era-revolution",
+    "tier": 3,
+    "y": 1420,
+    "bandTop": 1230,
+    "bandBottom": 1610,
+    "lineStartX": 2740,
+    "roman": "III",
+    "title": "American Revolution Patriots & Irish Gentry",
+    "subtitle": "Henry Co. VA \u00b7 Warren Co. KY \u00b7 Co. Mayo",
+    "years": "1694 \u2013 1811"
+  },
+  {
+    "id": "era-frontier-ky",
+    "tier": 4,
+    "y": 1800,
+    "bandTop": 1610,
+    "bandBottom": 1990,
+    "lineStartX": 2740,
+    "roman": "IV",
+    "title": "Kentucky Frontier & County Sligo",
+    "subtitle": "Pittsylvania VA \u00b7 Alvaton KY \u00b7 Rinroe",
+    "years": "1748 \u2013 1823"
+  },
+  {
+    "id": "era-atlantic-mo",
+    "tier": 5,
+    "y": 2180,
+    "bandTop": 1990,
+    "bandBottom": 2370,
+    "lineStartX": 2740,
+    "roman": "V",
+    "title": "Missouri Frontier & Atlantic Crossings",
+    "subtitle": "Putnam Co. MO \u00b7 Peoria IL \u00b7 Ontario \u00b7 England",
+    "years": "1782 \u2013 1878"
+  },
+  {
+    "id": "era-scholars-pioneers",
+    "tier": 6,
+    "y": 2560,
+    "bandTop": 2370,
+    "bandBottom": 2760,
+    "lineStartX": 2740,
+    "roman": "VI",
+    "title": "Midwest Scholars & Overland Pioneers",
+    "subtitle": "Chicago \u00b7 Knox College \u00b7 West Virginia \u2192 Lake Co. CA",
+    "years": "1822 \u2013 1912"
+  },
+  {
+    "id": "era-horizon-ca",
+    "tier": 7,
+    "y": 2980,
+    "bandTop": 2760,
+    "bandBottom": 3220,
+    "lineStartX": 145,
+    "roman": "VII",
+    "title": "Old-World Italian Houses & 19th-c. California",
+    "subtitle": "Liguria \u00b7 Parma \u00b7 Toscana \u00b7 Calabria \u00b7 Upper Lake \u00b7 SF",
+    "years": "1171 \u2013 1958"
+  },
+  {
+    "id": "era-great-grandparents",
+    "tier": 8,
+    "y": 3460,
+    "bandTop": 3220,
+    "bandBottom": 3700,
+    "lineStartX": 145,
+    "roman": "VIII",
+    "title": "Great-Grandparents in California",
+    "subtitle": "Perkins \u00b7 Potrero Hill \u00b7 Lake Co. \u00b7 Oakland \u00b7 Napa",
+    "years": "1877 \u2013 1972"
+  },
+  {
+    "id": "era-grandparents",
+    "tier": 9,
+    "y": 3960,
+    "bandTop": 3700,
+    "bandBottom": 4210,
+    "lineStartX": 145,
+    "roman": "IX",
+    "title": "Grandparents & Extended San Francisco Elders",
+    "subtitle": "Potrero \u00b7 Portola \u00b7 Rossi Ave \u00b7 Oakland \u00b7 Upper Lake",
+    "years": "1917 \u2013 2026"
+  },
+  {
+    "id": "era-parents",
+    "tier": 10,
+    "y": 4440,
+    "bandTop": 4210,
+    "bandBottom": 4660,
+    "lineStartX": 145,
+    "roman": "X",
+    "title": "San Francisco to Napa Valley",
+    "subtitle": "Music \u00b7 Education \u00b7 Journalism \u00b7 Public Service",
+    "years": "c. 1945 \u2013 Present"
+  },
+  {
+    "id": "era-proband",
+    "tier": 11,
+    "y": 4860,
+    "bandTop": 4660,
+    "bandBottom": 5050,
+    "lineStartX": 145,
+    "roman": "XI",
+    "title": "Michael's Generation",
+    "subtitle": "Napa \u00b7 San Francisco \u00b7 Sacramento Valley",
+    "years": "Contemporary"
+  },
+  {
+    "id": "era-future",
+    "tier": 12,
+    "y": 5200,
+    "bandTop": 5050,
+    "bandBottom": 5330,
+    "lineStartX": 145,
+    "roman": "XII",
+    "title": "The Next Leaf on the Vine",
+    "subtitle": "Great-Grandchildren of Harry & Helen",
+    "years": "Present"
+  }
+];
 
   var PEOPLE = [
-    /* =====================================================================
-       TIER 1 — OLD-WORLD ARCHIVAL HORIZON (y = 790)
-       ===================================================================== */
-    {
-      id: 'house-marota',
-      isHouse: true,
-      name: 'House of Marota',
-      shortTitle: 'House of Marota',
-      maidenName: '',
-      nicknames: ['Calabrian Roots'],
-      role: 'Ancestral Origin · Marota Lineage',
-      generation: -4,
-      x: 770,
-      y: 790,
-      w: 340,
-      h: 148,
-      birthDate: '19th Century – Early 20th c.',
-      birthPlace: 'Calabria, Southern Italy',
-      deathDate: '',
-      deathPlace: 'North Beach & Russian Hill, San Francisco',
-      occupations: ['Immigrant Pioneers', 'San Francisco Trades'],
-      addresses: ['Kearny & Green Sts, North Beach, SF', '2035 Larkin St, Russian Hill, SF'],
-      lineageGroup: 'horizon-italy',
-      isDirectLine: false,
-      confidence: 'surname-heritage',
-      cardDates: '19th – 20th c. · Calabria → SF',
-      cardPlace: 'Calabria, Italy',
-      cardDetail: 'Calabrian grandparents of Cecilia Marota Cadelago',
-      bio: 'The Marota branch connected to the Cadelago family traces its Italian roots to Calabria. In her 2026 obituary, Cecilia Marota Cadelago recalled growing up in a bustling, multi-generational Italian-American household on Larkin Street in San Francisco alongside her beloved mother and Calabrian grandparents. Her parents, Ferdinando and Theresa Marota, first settled at Kearny and Green Streets in North Beach before establishing the longtime Marota family home at 2035 Larkin Street.',
-      stories: [
-        'Cecilia remembered an era when three generations filled the flat on Larkin Street and Italian hospitality anchored every Sunday table.',
-        'Her brother Nicholas V. Marota was born right in the heart of North Beach at Kearny and Green in January 1923.'
-      ],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Cecilia Marota Cadelago Obituary (2026)',
-          detail: 'Explicitly cites her upbringing with her mother and "Calabrasi grandparents" and the large family flat on Larkin Street.'
-        },
-        {
-          label: 'Dignity Memorial — Nicholas V. Marota Obituary (2018)',
-          detail: 'Confirms birth at Kearny & Green Streets in North Beach to Ferdinando and Theresa Marota.'
-        }
-      ],
-      researchLeads: [
-        'Search 1920 & 1930 U.S. Federal Censuses for Ferdinando/Fred Marota on Larkin or Green Streets to identify the exact Calabrian comune.',
-        'Check San Francisco passenger arrival manifests and WWII draft registrations for Ferdinando Marota.'
-      ],
-      parents: [],
-      spouses: [],
-      children: ['fernando-marota', 'theresa-marota'],
-      siblings: []
-    },
-    {
-      id: 'house-cadelago',
-      isHouse: true,
-      name: 'House of Cadelago',
-      shortTitle: 'House of Cadelago',
-      maidenName: '',
-      nicknames: ['Cà del Lago', 'Ligurian Line'],
-      role: 'Patrilineal Ancestral Horizon',
-      generation: -4,
-      x: 1920,
-      y: 790,
-      w: 340,
-      h: 148,
-      birthDate: 'Documented by 1747',
-      birthPlace: 'Genova & Levanto (Lizza), Liguria, Italy',
-      deathDate: '',
-      deathPlace: 'Liguria → California & Argentina',
-      occupations: ['Genoese Burghers & Writers', 'Ligurian Villagers', 'Resistance Partisans'],
-      addresses: ['Prè Quarter, Genova (1798)', 'Lizza & Groppo di Levanto', 'Cimitero di Staglieno, Genova (1892)'],
-      lineageGroup: 'horizon-italy',
-      isDirectLine: true,
-      confidence: 'surname-heritage',
-      cardDates: '1747 – 1945 · Genova & Levanto',
-      cardPlace: 'Liguria, Italy',
-      cardDetail: 'Cà del Lago · Rare Ligurian surname',
-      bio: 'Cadelago is an exceptionally rare Northern Italian toponymic surname—derived from "Cà del Lago" ("House of the Lake")—with its historic heartland tightly concentrated in Liguria between the Maritime Republic of Genoa and the eastern Riviera town of Levanto (notably the hillside hamlet of Lizza). Archival registries confirm the family in Genoa by the mid-1700s, including Francesco Cadelago and his daughter Maria Cadelago (born c. 1747 in Genoa, who married Giovanni Battista Peluffo c. 1765). In 1798, Franco Cadelago appears in the Catasto (land registry) of the Democratic Ligurian Republic in the Prè district of Genoa. In 1843, Dottore Francesco Cadelago published the tragic dramas "Lucrezia e Atreo" and the verse "Angiolina." In 1892, Giuseppe Cadelago commissioned a monument for Carlo Cadelago at Genoa\'s famed Monumental Cemetery of Staglieno. In Levanto, partisan hero Manrico Cadelago (born April 15, 1915 in Lizza; killed April 15, 1945 near Pontremoli) earned the Bronze Medal of Military Valor.',
-      stories: [
-        'Cognomix distribution maps confirm Liguria remains the primary historic epicenter of the Cadelago surname in Italy, with only a handful of families carrying the name worldwide—making California and Argentine diaspora branches closely clustered around a shared Ligurian origin.',
-        'At Genoa\'s Monumental Cemetery of Staglieno (1892) and in Levanto\'s Giardini Manrico Cadelago, the surname endures in civic marble and stone.'
-      ],
-      sources: [
-        {
-          label: 'FamilySearch Historical Records — Genova, Liguria',
-          detail: 'Indexes Maria Cadelago (b. c. 1747, Genova), daughter of Francesco Cadelago, m. Giovanni Battista Peluffo c. 1765.'
-        },
-        {
-          label: 'Comune di Genova — Catasto della Repubblica Ligure (1798)',
-          detail: 'Records Franco Cadelago residing/holding property in the Prè quarter of Genoa.'
-        },
-        {
-          label: 'Internet Archive (lucreziaeatreot00cadegoog, 1843)',
-          detail: 'Lucrezia e Atreo: tragedie del dottore Francesco Cadelago; Angiolina: carme (published 1843).'
-        },
-        {
-          label: 'Memorie Digitali Liguri — Cimitero di Staglieno (1892)',
-          detail: 'Archival monument design commissioned by Giuseppe Cadelago for Carlo Cadelago.'
-        },
-        {
-          label: 'Istituto Storico della Resistenza (ISR La Spezia)',
-          detail: 'Biography of Manrico Cadelago (1915–1945), born in Lizza, Levanto; Bronze Medal of Military Valor.'
-        }
-      ],
-      researchLeads: [
-        'Pull Alberto B. Cadelago\'s WWI/WWII U.S. Draft Registration Card and NARA California Naturalization Petition to confirm his exact birth comune (Genova, Levanto, or nearby Liguria) and arrival ship.',
-        'Search FamilySearch "California, San Mateo County, Colma, Italian Cemetery Records, 1899–2011" for Alberto B. & Jennie Cadelago.',
-        'Browse Archivio di Stato di Genova & La Spezia civil records (1866–1910) and Portale Antenati once interactive access is opened.'
-      ],
-      parents: [],
-      spouses: [],
-      children: ['alberto-cadelago'],
-      siblings: []
-    },
-    {
-      id: 'house-deri',
-      isHouse: true,
-      name: 'House of Deri',
-      shortTitle: 'House of Deri',
-      maidenName: '',
-      nicknames: ['Gli Deri', 'Desiderio'],
-      role: 'Ancestral Origin · Deri Lineage',
-      generation: -4,
-      x: 2580,
-      y: 790,
-      w: 340,
-      h: 148,
-      birthDate: 'Attested 13th Century+',
-      birthPlace: 'Tuscany (Florence, Pisa, Lucca) → Liguria',
-      deathDate: '',
-      deathPlace: 'Northern Italy → California',
-      occupations: ['Tuscan Merchants & Notables', 'Poets', 'Maritime Traders'],
-      addresses: ['Florence & Siena (13th c.+)', 'Lucca (18th c.)', 'Pisa & Ligurian Coast'],
-      lineageGroup: 'horizon-italy',
-      isDirectLine: true,
-      confidence: 'surname-heritage',
-      cardDates: '13th c.+ · Tuscany & Liguria',
-      cardPlace: 'Tuscany → Liguria',
-      cardDetail: 'Tuscan patronymic from Derio / Desiderio',
-      bio: 'The surname Deri is an ancient Central-Northern Italian patronymic rooted primarily in Tuscany (Florence, Pisa, Lucca, and Siena) with historical coastal spillover into neighboring Liguria. In medieval Italian naming conventions, the "-i" ending denoted the genitive plural ("the sons/family of Dero or Derio")—a shortened hypocoristic form of Desiderio (from the Latin Desiderius, "the desired one") or compressed noble prefixes ("De\'"). Archives record Deri families in Florence and Siena as early as the 13th century, including late-15th-century poet Matteo Deri and 18th-century Lucca merchant households.',
-      stories: [
-        'Maritime commerce between Pisa, Lucca, and Genoa carried Tuscan families northward along the Riviera di Levante into Liguria, where Jennie Deri\'s path likely intersected with Alberto Cadelago\'s.',
-        'California\'s Sacramento Valley—particularly Folsom, Perkins, and Stockton—hosted tight-knit Tuscan and Ligurian agricultural communities in the 1910s.'
-      ],
-      sources: [
-        {
-          label: 'Italian Onomastic & Archival Surveys (NameCensus / IAGI / Ministero della Cultura)',
-          detail: 'Documents medieval Tuscan origins in Florence and Siena (13th c.), Lucca merchants (18th c.), and distribution across Pisa, Pistoia, and Liguria.'
-        },
-        {
-          label: 'Tulocay Cemetery Obituary — Virginia Garibaldi (2013)',
-          detail: 'Confirms Jennie Deri and Albert Cadelago were both Italian immigrants living in Perkins, CA by 1917.'
-        }
-      ],
-      researchLeads: [
-        'Search 1920 & 1930 U.S. Census records for Alberto & Jennie (Deri) Cadelago to recover Jennie\'s birth year, arrival year, and native province in Italy.',
-        'Cross-check Sacramento County marriage indexes (c. 1910–1916) for Albert Cadelago and Jennie Deri.'
-      ],
-      parents: [],
-      spouses: [],
-      children: ['jennie-deri'],
-      siblings: []
-    },
-    {
-      id: 'house-granelli',
-      isHouse: true,
-      name: 'House of Granelli',
-      shortTitle: 'House of Granelli',
-      maidenName: '',
-      nicknames: ['Granellus', 'Val di Taro'],
-      role: 'Ancestral Origin · Granelli Lineage',
-      generation: -4,
-      x: 3240,
-      y: 790,
-      w: 340,
-      h: 148,
-      birthDate: 'Attested 1171 / Parish 1613+',
-      birthPlace: 'Bedonia & Val di Taro, Parma, Emilia-Romagna',
-      deathDate: '',
-      deathPlace: 'Apennines → Potrero Hill, SF',
-      occupations: ['Grain Merchants & Millers', 'Apennine Farmers', 'Emigrants to California'],
-      addresses: ['Verona (1171) & Modena (1190)', 'Parishes of Sant\'Antonino, Alpe, Tasola & Montarsiccio, Bedonia'],
-      lineageGroup: 'horizon-italy',
-      isDirectLine: true,
-      confidence: 'surname-heritage',
-      cardDates: '1171 / 1613+ · Bedonia, Parma',
-      cardPlace: 'Bedonia, Emilia-Romagna',
-      cardDetail: 'Val di Taro parish archives & grain etymology',
-      bio: 'The Granelli surname is deeply rooted in Northern Italy across the Parma and Piacenza Apennines, Lombardy, and neighboring Liguria. Etymologically derived from Latin granum ("grain" or "seed") with the diminutive/patronymic suffix "-elli," it denoted either grain merchants/millers or descendants of a medieval forebear named Granellus—attested in Verona as early as 1171 and Modena in 1190. In the upper Taro River valley around Bedonia, Parma (from which Giuseppe Granelli emigrated), FamilySearch preserves ecclesiastical records for Sant\'Antonino parish back to 1613 and Alpe (Santa Maria Assunta) to 1743, alongside neighboring hamlets Tasola, Montarsiccio, Porcigatone, and Tornolo.',
-      stories: [
-        'Bedonia sits astride the historic Apennine passes linking Parma to the Ligurian coast and Genoa—explaining how mountain families from Bedonia forged enduring marriages and neighborhoods with Ligurian families in San Francisco\'s Potrero District.',
-        'At least half a dozen Granelli branches from the Parma Apennines settled in San Francisco by the 1920s–1950s.'
-      ],
-      sources: [
-        {
-          label: 'FamilySearch Catalog — Italy, Parma, Bedonia',
-          detail: 'Holdings include Sant\'Antonino church records (1613–1916), Alpe church records (1743–1941), and Stato Civile civil registration (1806–1910).'
-        },
-        {
-          label: 'Italian Genealogical & Onomastic Records (Verona 1171 / Modena 1190)',
-          detail: 'Traces medieval personal name Granellus and Upper Taro Valley clusters in Bedonia, Tornolo, and Porcigatone.'
-        },
-        {
-          label: 'Geneanet Tree (vchiesa / Vitt Chiesa)',
-          detail: 'Links Giuseppe Granelli directly to Bedonia, Province of Parma, Italy.'
-        }
-      ],
-      researchLeads: [
-        'Inspect the Bedonia civil registries (Stato Civile, 1806–1910) on FamilySearch for the 1896 birth act of Giuseppe Granelli to reveal his parents\' and four grandparents\' names.',
-        'Access the full vchiesa tree on Geneanet to trace Giuseppe Granelli\'s Bedonia ancestors back through the 1700s.'
-      ],
-      parents: [],
-      spouses: [],
-      children: ['giuseppe-granelli'],
-      siblings: []
-    },
-    {
-      id: 'house-bonardi',
-      isHouse: true,
-      name: 'House of Bonardi',
-      shortTitle: 'House of Bonardi',
-      maidenName: '',
-      nicknames: ['Bonardo', 'Bedonia Chain Migration'],
-      role: 'Ancestral Origin · Bonardi Lineage',
-      generation: -4,
-      x: 3860,
-      y: 790,
-      w: 340,
-      h: 148,
-      birthDate: 'Medieval Roots – 1900',
-      birthPlace: 'Bedonia (Parma) & Lombardy, Italy',
-      deathDate: '',
-      deathPlace: 'Bedonia → San Francisco',
-      occupations: ['Apennine Families', 'Bay Area Chain Pioneers'],
-      addresses: ['Bedonia, Val di Taro, Parma', 'Potrero & Mission Districts, SF'],
-      lineageGroup: 'horizon-italy',
-      isDirectLine: true,
-      confidence: 'surname-heritage',
-      cardDates: 'Medieval – 1900 · Bedonia',
-      cardPlace: 'Bedonia & Lombardy',
-      cardDetail: 'Bonardo ("Good & Brave") · Bedonia → SF',
-      bio: 'Bonardi is a classic Northern Italian patronymic reflecting the early-medieval fusion of Latin and Lombard cultures in the Po Valley and Northern Apennines: it derives from the personal name Bonardo, uniting Italian buono ("good") with Germanic hard ("brave, hardy, strong"). Concentrated historically in Lombardy and Piedmont and established in the mountain valleys of Parma, the Bonardi family of Bedonia participated in remarkable transatlantic chain migration to San Francisco—captured in Bedoniese local histories (such as Esvaso.it) describing sister Albina calling relatives over from Bedonia because "here there is plenty of work, and Italian craftsmanship is prized."',
-      stories: [
-        'Local Bedonia chronicles recount how the Bonardi sisters settled permanently in California, married, and raised families while keeping memories alive through photographs and letters mailed back to the Apennines.'
-      ],
-      sources: [
-        {
-          label: 'Geneanet Tree (vchiesa / Vitt Chiesa)',
-          detail: 'Records Clementina Albina Bonardi in Bedonia, Parma, Italy, married to Giuseppe Granelli.'
-        },
-        {
-          label: 'Esvaso.it — "Io sono quella del puntino" (Bedonia Emigration Chronicle)',
-          detail: 'Documents the Bonardi family\'s 20th-century chain migration from Bedonia to San Francisco.'
-        },
-        {
-          label: 'Italian Surname Etymology Dictionaries',
-          detail: 'Confirms derivation from medieval Germanic-Latin compound personal name Bonardo (buono + hard).'
-        }
-      ],
-      researchLeads: [
-        'Pull Clementina Albina Bonardi\'s c. 1896 birth record in Bedonia Stato Civile on FamilySearch to uncover her Bonardi parents and maternal line.',
-        'Check New York / Ellis Island passenger lists for Clementina Albina Bonardi arriving c. 1913–1925.'
-      ],
-      parents: [],
-      spouses: [],
-      children: ['albina-bonardi'],
-      siblings: []
-    },
-
-    /* =====================================================================
-       TIER 2 — THE ITALIAN IMMIGRANT GENERATION (y = 1300)
-       ===================================================================== */
-    {
-      id: 'fernando-marota',
-      name: 'Ferdinando "Fernando / Fred" C. Marota',
-      shortTitle: 'Ferdinando Marota',
-      maidenName: '',
-      nicknames: ['Fernando', 'Fred'],
-      role: 'Uncle-in-Law Patriarch (Marota Line)',
-      generation: -3,
-      x: 580,
-      y: 1300,
-      w: 260,
-      h: 130,
-      birthDate: 'Late 19th Century',
-      birthPlace: 'Italy (Calabrian family roots)',
-      deathDate: 'Post-1963',
-      deathPlace: 'San Francisco, California',
-      occupations: ['Co-Proprietor, Marota & Silvestri Shoe Shiners (44 & 48 Leidesdorff St, SF)'],
-      addresses: ['Kearny & Green Sts, North Beach, SF (1923)', '2035 Larkin St, Russian Hill, SF (1940–1963)'],
-      lineageGroup: 'collateral-marota',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'fl. 1920 – 1963 · SF',
-      cardPlace: 'North Beach & 2035 Larkin St',
-      cardDetail: 'Partner, Marota & Silvestri · Father of Cecilia',
-      bio: 'Ferdinando (often recorded as Fernando or Fred C.) Marota and his wife Theresa established their family in San Francisco\'s North Beach neighborhood—living near Kearny and Green Streets in 1923—before moving to 2035 Larkin Street on Russian Hill. For decades (verified in Polk\'s San Francisco City Directories from 1935 through 1963), he was co-proprietor of "Marota & Silvestri" with Saml Silvestri at 48 and 44 Leidesdorff Street in downtown San Francisco.',
-      stories: [
-        'Polk\'s 1940, 1942, 1955, and 1963 San Francisco City Directories trace Ferdinando\'s multi-decade constancy at 44 Leidesdorff Street and 2035 Larkin Street, where two of his sons (Salvatore and Nicholas) and daughter Cecilia launched their lives.'
-      ],
-      sources: [
-        {
-          label: 'Polk\'s Crocker-Langley San Francisco City Directories (1935, 1940, 1942, 1955, 1963)',
-          detail: 'Lists Fred / Fred C. (Theresa) Marota, shoe shiner (Marota & Silvestri), 44–48 Leidesdorff St, residence 2035 Larkin St.'
-        },
-        {
-          label: 'Dignity Memorial — Nicholas V. Marota Obituary (2018)',
-          detail: 'Names parents Ferdinando and Theresa Marota of North Beach (Kearny & Green).'
-        }
-      ],
-      researchLeads: [
-        'Check 1920–1950 U.S. Federal Censuses for 2035 Larkin St and Kearny/Green to find Ferdinando\'s exact birth year and Italian birthplace.'
-      ],
-      parents: ['house-marota'],
-      spouses: ['theresa-marota'],
-      children: ['fred-marota-jr', 'sal-marota', 'nick-marota', 'cecilia-marota'],
-      siblings: []
-    },
-    {
-      id: 'theresa-marota',
-      name: 'Theresa Marota',
-      shortTitle: 'Theresa Marota',
-      maidenName: '',
-      nicknames: [],
-      role: 'Matriarch of 2035 Larkin St (Marota Line)',
-      generation: -3,
-      x: 960,
-      y: 1300,
-      w: 260,
-      h: 130,
-      birthDate: 'Late 19th / Early 20th c.',
-      birthPlace: 'Italian-Calabrian Heritage',
-      deathDate: '20th Century',
-      deathPlace: 'San Francisco, California',
-      occupations: ['Matriarch of the Larkin Street Household'],
-      addresses: ['Kearny & Green Sts, North Beach, SF', '2035 Larkin St, Russian Hill, SF'],
-      lineageGroup: 'collateral-marota',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'fl. 1920 – 1963+ · SF',
-      cardPlace: '2035 Larkin St, San Francisco',
-      cardDetail: 'Mother of Cecilia, Nick, Sal & Fred',
-      bio: 'Theresa Marota was the wife of Ferdinando ("Fred") Marota and mother of Cecilia, Nicholas V., Salvatore F., and Fred Marota. Together with her husband, she anchored the multi-generational Italian-American home at 2035 Larkin Street in San Francisco—commemorated decades later in property records under the "Cecelia M. Cadelago and Theresa M. Marota Trust."',
-      stories: [
-        'When daughter Cecilia reached 106 years of age in 2026, her obituary fondly remembered the packed family flat on Larkin Street led by her mother and Calabrian grandparents.'
-      ],
-      sources: [
-        {
-          label: 'Polk\'s San Francisco City Directories (1935–1963)',
-          detail: 'Listed alongside husband Fred Marota at 2035 Larkin St.'
-        },
-        {
-          label: 'San Francisco Property Records & Nicholas V. Marota Obituary (2018)',
-          detail: 'Confirms Theresa Marota as mother and co-namesake of the Cecelia M. Cadelago & Theresa M. Marota Trust for 2035 Larkin St.'
-        }
-      ],
-      researchLeads: [
-        'Locate Theresa Marota\'s maiden surname via California birth/marriage indices for Cecilia (May 16, 1920) or Nicholas (Jan 19, 1923).'
-      ],
-      parents: ['house-marota'],
-      spouses: ['fernando-marota'],
-      children: ['fred-marota-jr', 'sal-marota', 'nick-marota', 'cecilia-marota'],
-      siblings: []
-    },
-    {
-      id: 'alberto-cadelago',
-      name: 'Alberto B. "Albert" Cadelago',
-      shortTitle: 'Alberto B. Cadelago',
-      maidenName: '',
-      nicknames: ['Albert', 'Albt B.'],
-      role: 'Paternal Great-Grandfather',
-      generation: -3,
-      x: 2090,
-      y: 1300,
-      w: 280,
-      h: 136,
-      birthDate: 'Late 19th Century (pre-1897 est.)',
-      birthPlace: 'Italy (Liguria region origin)',
-      deathDate: 'Post-1942',
-      deathPlace: 'California',
-      occupations: [
-        'Laborer (1930, 1931, 1935 SF Directories)',
-        'Watchman (1936–1942 SF Directories)',
-        'Watchman, Fruit Industries (1939 SF Directory)'
-      ],
-      addresses: [
-        'Perkins, Sacramento County, CA (1917)',
-        '930 Texas St, Potrero Hill, San Francisco (1930–1942+)'
-      ],
-      lineageGroup: 'direct-cadelago',
-      isDirectLine: true,
-      confidence: 'verified-primary',
-      cardDates: 'fl. 1917 – 1942+ · Italy → CA',
-      cardPlace: 'Perkins → 930 Texas St, SF',
-      cardDetail: 'Watchman · Father of Harry A., Ernie, Virginia & Angelo',
-      bio: 'Alberto B. ("Albert") Cadelago is Michael\'s earliest individually documented Cadelago ancestor in California. An Italian immigrant married to fellow Italian immigrant Jennie Deri, Alberto first appears in family records in Perkins, California (a rural agricultural community near Folsom and Sacramento), where their eldest daughter Virginia was born in January 1917. Sometime between 1923 and 1930 (not yet listed in 1920 or 1923 directories), the family relocated to San Francisco\'s Potrero Hill, settling permanently at 930 Texas Street. Across Polk\'s San Francisco City Directories from 1930 through 1942, Alberto worked first as a laborer and later as a watchman—specifically recorded in 1939 as a watchman for Fruit Industries.',
-      stories: [
-        'The 1939 Potrero Hill Fire Rescue (Oakland Tribune, Feb 1939): During an early-morning residential fire at 930 Texas Street, the family dog\'s frantic barking woke 13-year-old Harry Cadelago, who roused his father Alberto. Together, father and son alerted the neighboring Valverdi family and nearby tenants in the endangered flats, preventing tragedy.'
-      ],
-      sources: [
-        {
-          label: 'Tulocay Cemetery Obituary — Virginia Garibaldi (2013)',
-          detail: 'Confirms Virginia was born Jan 25, 1917 in Perkins, CA, "the first child of Italian immigrants Albert Cadelago and Jennie Deri," moving as a young girl to San Francisco.'
-        },
-        {
-          label: 'Polk\'s Crocker-Langley San Francisco City Directories (1930, 1931, 1935, 1936, 1939, 1940, 1942)',
-          detail: '1930: "Cadelago Albt (Jennie) lab h930 Texas" | 1935: "Cadelago Alberto (Geni) lab r930 Texas" | 1939: "Cadelago Albt B wtchmn Fruit Industries" | 1940–42: "Cadelago Albt B wtchmn h930 Texas".'
-        },
-        {
-          label: 'Oakland Tribune (February 1939, via NewspaperArchive)',
-          detail: 'News dispatch detailing Alberto Cadelago and 13-year-old son Harry escaping and rescuing neighbors during a night fire at 930 Texas St.'
-        }
-      ],
-      researchLeads: [
-        'Retrieve the 1920 & 1930 U.S. Federal Censuses (Sacramento County / San Francisco Potrero Hill) and the newly opened 1950 Census for 930 Texas St to determine Alberto\'s exact birth year, arrival ship, and Ligurian hometown.',
-        'Check NARA Northern District of California Naturalization Index and WWI/WWII Draft Cards for "Alberto Cadelago".'
-      ],
-      parents: ['house-cadelago'],
-      spouses: ['jennie-deri'],
-      children: ['virginia-cadelago', 'ernest-cadelago', 'harry-a-cadelago', 'angelo-cadelago', 'alfred-cadelago'],
-      siblings: []
-    },
-    {
-      id: 'jennie-deri',
-      name: 'Jennie ("Geni") Deri',
-      shortTitle: 'Jennie Deri',
-      maidenName: 'Deri',
-      nicknames: ['Geni'],
-      role: 'Paternal Great-Grandmother',
-      generation: -3,
-      x: 2470,
-      y: 1300,
-      w: 280,
-      h: 136,
-      birthDate: 'Late 19th Century',
-      birthPlace: 'Italy (Tuscan/Ligurian Deri lineage)',
-      deathDate: 'Post-1936',
-      deathPlace: 'California',
-      occupations: ['Homemaker & Pioneer Mother'],
-      addresses: [
-        'Perkins, Sacramento County, CA (1917)',
-        '930 Texas St, Potrero Hill, San Francisco (1930–1936+)'
-      ],
-      lineageGroup: 'direct-deri',
-      isDirectLine: true,
-      confidence: 'verified-primary',
-      cardDates: 'fl. 1917 – 1936+ · Italy → CA',
-      cardPlace: 'Perkins → 930 Texas St, SF',
-      cardDetail: 'Wife of Alberto B. Cadelago · Mother of 4',
-      bio: 'Jennie Deri (recorded phonetically as "Geni" in the 1935 San Francisco City Directory) was an Italian immigrant who married Alberto B. Cadelago. Beginning their California life in Perkins near Folsom and Sacramento—where daughter Virginia was born in January 1917—Jennie and Alberto moved to 930 Texas Street in San Francisco\'s Potrero Hill by 1930, raising Virginia, Ernest, Harry A., and Angelo.',
-      stories: [
-        'The 1935 Polk\'s Directory spelling "Alberto (Geni)" preserves how San Francisco clerks transcribed Jennie\'s Italian pronunciation of her name.'
-      ],
-      sources: [
-        {
-          label: 'Tulocay Cemetery Obituary — Virginia Garibaldi (2013)',
-          detail: 'Identifies Italian immigrant parents Albert Cadelago and Jennie Deri.'
-        },
-        {
-          label: 'Polk\'s Crocker-Langley San Francisco City Directories (1930, 1931, 1935, 1936)',
-          detail: 'Recorded as spouse "(Jennie)" in 1930, 1931, 1936 and "(Geni)" in 1935 at 930 Texas St.'
-        }
-      ],
-      researchLeads: [
-        'Search FamilySearch Italian Cemetery (Colma) records (1899–2011) and California Death Index for Jennie Cadelago.',
-        'Check whether San Francisco residents listed under "Deri" in 1930–1940 directories (e.g., Michael Deri, fisherman at 2631 Hyde) were cousins or brothers.'
-      ],
-      parents: ['house-deri'],
-      spouses: ['alberto-cadelago'],
-      children: ['virginia-cadelago', 'ernest-cadelago', 'harry-a-cadelago', 'angelo-cadelago', 'alfred-cadelago'],
-      siblings: []
-    },
-    {
-      id: 'giuseppe-granelli',
-      name: 'Giuseppe "Joseph" Granelli',
-      shortTitle: 'Giuseppe Granelli',
-      maidenName: '',
-      nicknames: ['Giussepi', 'Giuseppi', 'Joseph'],
-      role: 'Paternal-Maternal Great-Grandfather',
-      generation: -3,
-      x: 3320,
-      y: 1300,
-      w: 280,
-      h: 136,
-      birthDate: 'c. May 5, 1896 (per Geneanet)',
-      birthPlace: 'Bedonia, Province of Parma, Emilia-Romagna, Italy',
-      deathDate: 'c. Dec 29, 1972 (per Geneanet)',
-      deathPlace: 'San Francisco, California',
-      occupations: [
-        'Mattress Maker & Upholsterer (1928–1942 SF Directories)',
-        'Factory Worker (1940) & Machinist (1943 SF Directory)',
-        'Janitor, SF Public Library (1955 SF Directory)',
-        'Bright Building Maintenance (1963 SF Directory)'
-      ],
-      addresses: [
-        'Bedonia, Parma, Italy',
-        '534 Utah St, Potrero District, SF (1928–1930)',
-        '468 Utah St, Potrero District, SF (1940–1963+, homeowner ©, Tel. KL 2-2055)'
-      ],
-      lineageGroup: 'direct-granelli',
-      isDirectLine: true,
-      confidence: 'verified-primary',
-      cardDates: 'c. 1896 – c. 1972 · Bedonia → SF',
-      cardPlace: '534 & 468 Utah St, Potrero Hill',
-      cardDetail: 'Mattress maker · SF Public Library · Father of Helen',
-      bio: 'Giuseppe ("Joseph") Granelli emigrated from Bedonia in the mountains of Parma, Italy, to San Francisco\'s Potrero District, where he and his wife Clementina Albina Bonardi raised their daughter Helen Margaret (born April 22, 1926). Primary Polk\'s San Francisco City Directories trace Giuseppe step-by-step across four decades on Utah Street—literally just three blocks west of the Cadelagos on Texas Street! In 1928–1930 he lived at 534 Utah St working as a mattress maker and upholsterer; by 1940 he had moved to 468 Utah St, purchasing the home by 1942 (marked with the homeowner symbol ©). During WWII (1943) he worked as a machinist, later serving as janitor at the San Francisco Public Library (1955) and in maintenance for the Bright Building (1963).',
-      stories: [
-        'Potrero Neighbors Before Marriage: In 1930–1942, Giuseppe Granelli\'s home at 468/534 Utah Street and Alberto Cadelago\'s home at 930 Texas Street stood less than a ten-minute walk apart on Potrero Hill—where young Harry A. Cadelago and Helen Granelli grew up blocks from one another!',
-        'Archival Note on Geneanet Dates: The Geneanet user tree "vchiesa" indexes both Giuseppe Granelli and spouse Clementina Albina Bonardi under May 5, 1896 – Dec 29, 1972 in public snippet previews; cross-checking Bedonia civil records and California Death Index will verify whether one date pair was mirrored across the couple\'s linked entries.'
-      ],
-      sources: [
-        {
-          label: 'Polk\'s Crocker-Langley San Francisco City Directories (1928–1963)',
-          detail: '1928–30: "Granelli Jos (Albina) / Giuseppi (Elbina) mattress mkr h534 Utah" | 1940–63: "Granelli Jos (Clementina) h468 Utah ©" (machinist 1943; janitor SF Pub Lib 1955; Bright Bldg Mtce 1963).'
-        },
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Names parents "the late Giussepi and Albina Granelli" of San Francisco\'s Potrero District.'
-        },
-        {
-          label: 'Geneanet Family Tree (vchiesa)',
-          detail: 'Identifies Giuseppe Granelli (Bedonia, Parma, Italy → San Francisco, CA) and spouse Clementina Albina Bonardi.'
-        }
-      ],
-      researchLeads: [
-        'Verify Giuseppe Granelli\'s exact Bedonia birth record and California Death Index entry (1972 vs. 1963–1985) to confirm his individual vital dates apart from Albina\'s.',
-        'Search FamilySearch Italian Cemetery (Colma) records for Giuseppe and Clementina Albina Granelli.'
-      ],
-      parents: ['house-granelli'],
-      spouses: ['albina-bonardi'],
-      children: ['helen-granelli'],
-      siblings: []
-    },
-    {
-      id: 'albina-bonardi',
-      name: 'Clementina Albina "Albina" (Bonardi) Granelli',
-      shortTitle: 'Albina Bonardi Granelli',
-      maidenName: 'Bonardi',
-      nicknames: ['Albina', 'Elbina', 'Clementina'],
-      role: 'Paternal-Maternal Great-Grandmother',
-      generation: -3,
-      x: 3700,
-      y: 1300,
-      w: 280,
-      h: 136,
-      birthDate: 'May 5, 1896 (per Geneanet)',
-      birthPlace: 'Bedonia, Province of Parma, Emilia-Romagna, Italy',
-      deathDate: 'December 29, 1972 (per Geneanet)',
-      deathPlace: 'San Francisco, California',
-      occupations: ['Seamstress (1928 SF Directory)', 'Homemaker'],
-      addresses: [
-        'Bedonia, Parma, Italy',
-        '538 / 534 Utah St, Potrero District, SF (1928–1930)',
-        '468 Utah St, Potrero District, SF (1940–1963+)'
-      ],
-      lineageGroup: 'direct-bonardi',
-      isDirectLine: true,
-      confidence: 'verified-primary',
-      cardDates: '1896 – 1972 · Bedonia → SF',
-      cardPlace: '534 & 468 Utah St, Potrero Hill',
-      cardDetail: 'Seamstress · Maiden name Bonardi · Mother of Helen',
-      bio: 'Clementina Albina Bonardi was born in Bedonia, Province of Parma, Italy, and married fellow Bedoniese Giuseppe Granelli. An extraordinary primary-source confirmation bridges Italian and American archives: Geneanet (vchiesa) names Giuseppe Granelli\'s wife "Clementina Albina Bonardi," while Helen Cadelago\'s obituary names her mother "Albina Granelli"—and Polk\'s San Francisco City Directories record her as "Albina" (1928–29, including "Granelli Albina Mrs smstrs r538 Utah"), "Elbina" (1930), and "Clementina" (1940–1963) living at 534 and 468 Utah Street with Giuseppe and daughter Helen! She passed away in San Francisco on December 29, 1972.',
-      stories: [
-        'Triangulating Three Archives: Without reading the 1928, 1930, and 1940–63 San Francisco City Directories side-by-side, a researcher might never realize that "Albina Granelli" of Helen\'s obituary and "Clementina Albina Bonardi" of the Bedonia parish records were the exact same seamstress on Utah Street.'
-      ],
-      sources: [
-        {
-          label: 'Geneanet Family Tree (vchiesa)',
-          detail: 'Records Clementina Albina Bonardi (b. May 5, 1896, Bedonia, Parma, Italy; d. Dec 29, 1972, San Francisco, CA), spouse of Giuseppe Granelli.'
-        },
-        {
-          label: 'Polk\'s San Francisco City Directories (1928, 1929, 1930, 1940, 1942, 1943, 1955, 1963)',
-          detail: '1928: "Granelli Albina Mrs smstrs r538 Utah" & "Jos (Albina)" at 534 Utah | 1930: "(Elbina)" | 1940–63: "Jos (Clementina)" at 468 Utah.'
-        },
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Names mother Albina Granelli.'
-        }
-      ],
-      researchLeads: [
-        'Confirm whether Albina Bonardi of Esvaso.it\'s Bedonia chronicle ("who left in 1933") is a cousin/namesake or relative of Clementina Albina Bonardi (already in SF by 1926).'
-      ],
-      parents: ['house-bonardi'],
-      spouses: ['giuseppe-granelli'],
-      children: ['helen-granelli'],
-      siblings: []
-    },
-
-    /* =====================================================================
-       TIER 3 — THE SAN FRANCISCO GENERATION (y = 1830)
-       ===================================================================== */
-    {
-      id: 'fred-marota-jr',
-      name: 'Fred Marota (Jr.)',
-      shortTitle: 'Fred Marota',
-      maidenName: '',
-      nicknames: [],
-      role: 'Sibling of Cecilia Marota Cadelago',
-      generation: -2,
-      x: 330,
-      y: 1830,
-      w: 250,
-      h: 130,
-      birthDate: '20th Century',
-      birthPlace: 'San Francisco, California',
-      deathDate: 'Living as of June 2026',
-      deathPlace: '',
-      occupations: ['Produce Worker (1955 SF Directory)'],
-      addresses: ['2035 Larkin St, SF', '2811 Polk St, SF (1955)'],
-      lineageGroup: 'collateral-marota',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'fl. 1955 – 2026 · SF',
-      cardPlace: '2811 Polk St, San Francisco',
-      cardDetail: 'Brother of Cecilia, Nick & Sal Marota',
-      bio: 'Fred Marota was the son of Ferdinando and Theresa Marota and brother of Cecilia Marota Cadelago, Nicholas V. Marota, and Salvatore F. Marota. In the 1955 San Francisco City Directory, he was listed as a produce worker living at 2811 Polk Street with his wife Elizabeth. He survived both his brother Nick (2018) and his 106-year-old sister Cecilia (2026).',
-      stories: [
-        'Longevity ran deep in the Marota family of Larkin Street: Nicholas lived to 95, Cecilia to 106, and brothers Fred and Sal both survived into 2026.'
-      ],
-      sources: [
-        {
-          label: 'Polk\'s San Francisco City Directory (1955)',
-          detail: 'Lists "Marota Fred (Eliz) produce wkr h2811 Polk" right above father Fred\'s entry at 2035 Larkin.'
-        },
-        {
-          label: 'Obituaries of Nicholas V. Marota (2018) & Cecilia Marota Cadelago (2026)',
-          detail: 'Named as surviving brother Fred Marota.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['fernando-marota', 'theresa-marota'],
-      spouses: [],
-      children: [],
-      siblings: ['sal-marota', 'nick-marota', 'cecilia-marota']
-    },
-    {
-      id: 'sal-marota',
-      name: 'Salvatore F. "Sal" Marota',
-      shortTitle: 'Salvatore "Sal" Marota',
-      maidenName: '',
-      nicknames: ['Sal'],
-      role: 'Sibling of Cecilia Marota Cadelago',
-      generation: -2,
-      x: 630,
-      y: 1830,
-      w: 250,
-      h: 130,
-      birthDate: '20th Century',
-      birthPlace: 'San Francisco, California',
-      deathDate: 'Living as of June 2026',
-      deathPlace: '',
-      occupations: ['San Francisco Police Officer (SFPD, 1955–1963+ Directories)'],
-      addresses: ['2035 Larkin St, SF (1963)', '464 43rd Ave, Apt 306, SF (1955)'],
-      lineageGroup: 'collateral-marota',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'fl. 1955 – 2026 · SF',
-      cardPlace: 'San Francisco, CA',
-      cardDetail: 'SFPD Police Officer · Brother of Cecilia',
-      bio: 'Salvatore F. ("Sal") Marota served alongside his brother Nicholas as a San Francisco Police Department officer, appearing as a city policeman in both the 1955 and 1963 Polk\'s San Francisco City Directories. He later participated in property trust transfers for the longtime Marota family residence at 2035 Larkin Street and survived his sister Cecilia in June 2026.',
-      stories: [],
-      sources: [
-        {
-          label: 'Polk\'s San Francisco City Directories (1955 & 1963)',
-          detail: '1955: "Marota Salvatore city police r464 43d av apt 306" | 1963: "Marota Salvatore city policemn r2035 Larkin".'
-        },
-        {
-          label: 'Obituaries of Nicholas V. Marota (2018) & Cecilia Marota Cadelago (2026)',
-          detail: 'Named as surviving brother Salvatore / Sal Marota.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['fernando-marota', 'theresa-marota'],
-      spouses: [],
-      children: [],
-      siblings: ['fred-marota-jr', 'nick-marota', 'cecilia-marota']
-    },
-    {
-      id: 'nick-marota',
-      name: 'Nicholas V. "Nick" Marota',
-      shortTitle: 'Nicholas V. Marota',
-      maidenName: '',
-      nicknames: ['Nick'],
-      role: 'Sibling of Cecilia Marota Cadelago',
-      generation: -2,
-      x: 930,
-      y: 1830,
-      w: 250,
-      h: 130,
-      birthDate: 'January 19, 1923',
-      birthPlace: 'North Beach (Kearny & Green), San Francisco, CA',
-      deathDate: 'May 22, 2018 (Age 95)',
-      deathPlace: 'Santa Rosa, CA (Entombed Holy Cross Cemetery, Colma)',
-      occupations: [
-        'Usher, Alhambra Theatre (1940 SF Directory)',
-        'U.S. Coast Guard Veteran (WWII, USS Cambria)',
-        'Co-Proprietor, Nick & Toots Fountain (1955 SF Directory)',
-        'San Francisco Police Officer (25-year SFPD Veteran)'
-      ],
-      addresses: ['2035 Larkin St, SF (1940–42)', '77 Cervantes Blvd, SF (1955)', 'Daly City, CA (1963)'],
-      lineageGroup: 'collateral-marota',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: '1923 – 2018 · Age 95',
-      cardPlace: 'North Beach SF → Santa Rosa',
-      cardDetail: 'USS Cambria (WWII) · 25-yr SFPD Veteran',
-      bio: 'Nicholas V. ("Nick") Marota was born in North Beach at Kearny and Green Streets on January 19, 1923, graduated from Galileo High School in 1941, and started as an usher at San Francisco\'s Alhambra Theatre (1940 Directory). During WWII he served in the U.S. Coast Guard aboard the attack transport USS Cambria. After operating "Nick & Toots Fountain" in the Marina with his beloved wife of 58 years, Doris Mae "Dody" Marota (d. 2005), Nick served 25 years as a San Francisco Police Officer.',
-      stories: [
-        'Married to Doris Mae "Dody" for 58 years; survived by daughters Valerie Marota and Nicole (Jerry) Walker (preceded by daughter Barbara Rommel).'
-      ],
-      sources: [
-        {
-          label: 'Dignity Memorial & SFPD Widows and Orphans — Nicholas V. Marota Obituary (2018)',
-          detail: 'Full biography: Jan 19, 1923 – May 22, 2018; parents Ferdinando & Theresa; Galileo HS \'41; USS Cambria; 25-year SFPD; Holy Cross Cemetery, Colma.'
-        },
-        {
-          label: 'Polk\'s San Francisco City Directories (1940, 1942, 1955, 1963)',
-          detail: '1940: Alhambra Theatre usher at 2035 Larkin | 1955: Nick & Toots Fountain | 1963: city policeman, Daly City.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['fernando-marota', 'theresa-marota'],
-      spouses: [],
-      children: [],
-      siblings: ['fred-marota-jr', 'sal-marota', 'cecilia-marota']
-    },
-    {
-      id: 'cecilia-marota',
-      name: 'Cecilia "Cecile" (Marota) Cadelago',
-      shortTitle: 'Cecilia Marota Cadelago',
-      maidenName: 'Marota',
-      nicknames: ['Arcelia Manuela Marota', 'Cecile', 'Celia', 'Ce', 'Kai', 'Auntie Cece'],
-      role: 'Paternal Great-Aunt (by Marriage)',
-      generation: -2,
-      x: 1340,
-      y: 1830,
-      w: 260,
-      h: 130,
-      birthDate: 'May 16, 1920',
-      birthPlace: 'San Francisco, California',
-      deathDate: 'June 21, 2026 (Age 106)',
-      deathPlace: 'San Francisco, California',
-      occupations: [
-        'Stenographer & Bookkeeper, Bear Photo Service (1942–43 SF Directories)',
-        'Co-Owner & Business Partner, Cadelago Downtown SF Photo Studios & AAA Photos'
-      ],
-      addresses: [
-        '2035 Larkin St, Russian Hill, SF',
-        '34 Rossi Ave, Lone Mountain, SF (1955–1963+)',
-        'Clear Lake (Glenhaven), Lake County, CA'
-      ],
-      lineageGroup: 'collateral-marota',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: '1920 – 2026 · Age 106!',
-      cardPlace: 'San Francisco & Clear Lake',
-      cardDetail: 'Centenarian · 72 yrs wed to Ernie · Photo studios',
-      bio: 'Born Arcelia Manuela Marota on May 16, 1920, in San Francisco, "Auntie Cece" (named Cecile by her husband Ernie) lived an extraordinary 106 years, passing on June 21, 2026—remarkably the same calendar day (June 21) as her sister-in-law Helen Cadelago nine years earlier! She attended St. Bridget\'s, worked as a stenographer and bookkeeper for Bear Photo Service (already listed under her married name Cecilia M. Cadelago in 1942–43 SF City Directories), and shared 72 years of marriage and business partnership with Ernie Cadelago running their downtown San Francisco photography studios.',
-      stories: [
-        'Bear Photo Service Romance: By 1942–43, Cecilia was already keeping the books for Bear Photo Service at 2035 Larkin St—the photographic world that soon grew into her and Ernie\'s own downtown studio at First & Market Streets.',
-        'At 106, Cecilia remained the cherished matriarch bridging Michael\'s generation back to 1920s North Beach and Russian Hill.'
-      ],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Cecilia Marota Cadelago Obituary (June 2026)',
-          detail: 'May 16, 1920 – June 21, 2026 (age 106); born Arcelia Manuela Marota; 72-yr marriage to Ernie; children Christopher, Terry, Paul, Jean; Evergreen Mortuary of McAvoy O\'Hara.'
-        },
-        {
-          label: 'Polk\'s San Francisco City Directories (1942, 1943, 1955, 1963)',
-          detail: '1942: "Marota Cecilia M sten Bear Photo Serv r2035 Larkin" | 1943: "Cadelago Cecilia M bkpr Bear Photo Serv r2035 Larkin" | 1955–63: "(Cecilia M)" at 34 Rossi Ave.'
-        },
-        {
-          label: 'Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Named as surviving sister-in-law Cecile Cadelago.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['fernando-marota', 'theresa-marota'],
-      spouses: ['ernest-cadelago'],
-      children: ['christopher-cadelago', 'teresa-cadelago', 'paul-cadelago', 'jean-cadelago'],
-      siblings: ['fred-marota-jr', 'sal-marota', 'nick-marota']
-    },
-    {
-      id: 'ernest-cadelago',
-      name: 'Ernest C. "Ernie" Cadelago',
-      shortTitle: 'Ernest "Ernie" Cadelago',
-      maidenName: '',
-      nicknames: ['Ernie'],
-      role: 'Paternal Great-Uncle',
-      generation: -2,
-      x: 1690,
-      y: 1830,
-      w: 260,
-      h: 130,
-      birthDate: 'Prior to 1925 (c. 1918–1924 est.)',
-      birthPlace: 'California',
-      deathDate: 'September 24, 2015',
-      deathPlace: 'San Francisco, California',
-      occupations: [
-        'WWII U.S. Navy Reconnaissance Photographer',
-        'Photographer & Proprietor, AAA Photos / AAA Blueprint & Photographic Studio (15 1st St & 833 Market St R410, SF)'
-      ],
-      addresses: [
-        '930 Texas St, Potrero Hill, SF (1944 SF Directory)',
-        '34 Rossi Ave, Lone Mountain, SF (1955–2015, Tel. SK 2-3696)',
-        'Clear Lake (Glenhaven), CA'
-      ],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'pre-1925 – 2015 · SF',
-      cardPlace: '930 Texas St → 34 Rossi Ave',
-      cardDetail: 'WWII Navy Photo · AAA Photos (1st & Market)',
-      bio: 'Ernest C. ("Ernie") Cadelago was the son of Alberto B. Cadelago and Jennie Deri, and older brother of Harry A. Cadelago. During World War II, he served as a U.S. Navy reconnaissance photographer. Returning to San Francisco after living at 930 Texas Street (recorded in the 1944 City Directory), Ernie and his wife of 72 years, Cecilia ("Cecile"), built AAA Photos—a beloved San Francisco Financial District fixture at 15 First Street and 833 Market Street. Away from the darkroom, Ernie piloted small private airplanes, captained his motorboat with family at Clear Lake (Glenhaven), and was a gifted self-taught tradesman.',
-      stories: [
-        'Ernie and Cecile lived at 34 Rossi Avenue near USF for over sixty years—a house still listed in the 1955 and 1963 directories right alongside their daughter Teresa Ann\'s 1968 USF Sociology graduation.'
-      ],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Ernest "Ernie" Cadelago Obituary (2015)',
-          detail: 'Died Sept 24, 2015 in SF; WWII Navy reconnaissance photographer; downtown SF photo studios at 1st & Market; Clear Lake motorboating & private pilot; survived by Cecile & 4 children.'
-        },
-        {
-          label: 'Polk\'s San Francisco City Directories (1944, 1955, 1963)',
-          detail: '1944: "Cadelage Ernest h930 Texas" | 1955: "Cadelago Ernest C (Cecilia) photog h34 Rossi av" | 1963: "AAA Photos (Ernest C Cadelago) photog 15 1st / 833 Market R410".'
-        },
-        {
-          label: 'Tulocay Cemetery Obituary — Virginia Garibaldi (2013)',
-          detail: 'Names surviving brother Ernest Cadelago (and wife Cecile).'
-        }
-      ],
-      researchLeads: [
-        'Check 1930 & 1940 U.S. Federal Censuses for 930 Texas St to determine Ernie\'s exact birth year.'
-      ],
-      parents: ['alberto-cadelago', 'jennie-deri'],
-      spouses: ['cecilia-marota'],
-      children: ['christopher-cadelago', 'teresa-cadelago', 'paul-cadelago', 'jean-cadelago'],
-      siblings: ['virginia-cadelago', 'angelo-cadelago', 'harry-a-cadelago']
-    },
-    {
-      id: 'virginia-cadelago',
-      name: 'Virginia (Cadelago) Ceresa Garibaldi',
-      shortTitle: 'Virginia Cadelago Garibaldi',
-      maidenName: 'Cadelago',
-      nicknames: [],
-      role: 'Paternal Great-Aunt',
-      generation: -2,
-      x: 2070,
-      y: 1830,
-      w: 260,
-      h: 130,
-      birthDate: 'January 25, 1917',
-      birthPlace: 'Perkins (near Folsom/Sacramento), CA',
-      deathDate: 'October 12, 2013 (Age 96)',
-      deathPlace: 'Napa, CA (Tulocay Cemetery / Carmelite Monastery Oakville)',
-      occupations: ['Community Leader · St. John\'s Institute #26 (YLI)', 'St. Apollinaris Parish Member'],
-      addresses: [
-        'Perkins, CA (1917)',
-        'San Francisco, CA (childhood through mid-life)',
-        'Saratoga, CA',
-        'Napa, CA (c. 1988–2013)'
-      ],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: '1917 – 2013 · Age 96',
-      cardPlace: 'Perkins → SF → Saratoga → Napa',
-      cardDetail: 'Eldest child of Alberto & Jennie · Mother of Al Ceresa',
-      bio: 'Virginia Garibaldi (née Cadelago) was the eldest child of Italian immigrants Alberto B. Cadelago and Jennie Deri, born in Perkins, California on January 25, 1917. Moving to San Francisco as a young girl, she spent half her life in the city, later lived in Saratoga, and spent her final 25 years in Napa (overlapping closely with her nephew Harry Jr.\'s family there!). She married into the Ceresa family (having son Al Ceresa) and later the Garibaldi family, and was deeply active in the Young Ladies\' Institute (St. John\'s Institute #26) and St. Apollinaris Parish.',
-      stories: [
-        'Virginia\'s 2013 Napa obituary is the keystone genealogical bridge connecting the Napa Cadelagos, San Francisco\'s Ernie & Cecile and Helen Cadelago, and the family\'s Italian immigrant founders Alberto Cadelago & Jennie Deri back to Perkins in 1917!'
-      ],
-      sources: [
-        {
-          label: 'Tulocay Cemetery Funeral Home — Virginia Garibaldi Obituary (Oct 2013)',
-          detail: 'Born Jan 25, 1917, Perkins, CA; died Oct 12, 2013, Napa, CA (age 96); eldest child of Albert Cadelago & Jennie Deri; survived by son Al (Pat) Ceresa, brother Ernest (Cecile) Cadelago, sister-in-law Helen Cadelago.'
-        }
-      ],
-      researchLeads: [
-        'Check California Birth Index (1905–1995) under surname phonetic variants or Sacramento County birth records for Virginia Cadelago (Jan 25, 1917).'
-      ],
-      parents: ['alberto-cadelago', 'jennie-deri'],
-      spouses: [],
-      children: ['al-ceresa'],
-      siblings: ['ernest-cadelago', 'angelo-cadelago', 'harry-a-cadelago']
-    },
-    {
-      id: 'angelo-cadelago',
-      name: 'Angelo Thomas Cadelago',
-      shortTitle: 'Angelo T. Cadelago',
-      maidenName: '',
-      nicknames: ['Angelo'],
-      role: 'Paternal Great-Uncle',
-      generation: -2,
-      x: 2430,
-      y: 1830,
-      w: 250,
-      h: 130,
-      birthDate: 'November 8, 1931',
-      birthPlace: 'San Francisco, California (est.)',
-      deathDate: 'March 28, 2019 (Age 87)',
-      deathPlace: 'Redwood City, California',
-      occupations: ['Alumnus, Sacred Heart High School, San Francisco (1949 Yearbook)'],
-      addresses: ['930 Texas St, SF (childhood est.)', 'Redwood City, San Mateo County, CA'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: '1931 – 2019 · Age 87',
-      cardPlace: 'San Francisco → Redwood City',
-      cardDetail: 'Sacred Heart HS \'49 · Youngest brother',
-      bio: 'Angelo Thomas Cadelago was born on November 8, 1931, and grew up in San Francisco, where he appears in the 1949 Sacred Heart High School yearbook (sophomore class). In June 2017, he was named among the surviving relatives (brother-in-law) in Helen Margaret Cadelago\'s obituary. He lived on the Peninsula in Redwood City and passed away on March 28, 2019, at age 87.',
-      stories: [
-        'Appearing as a sophomore in Sacred Heart High School\'s 1949 San Francisco yearbook places Angelo right alongside his brother Harry A. and sister-in-law Helen\'s Potrero generation.'
-      ],
-      sources: [
-        {
-          label: 'Crippen & Flynn Chapels Memorial — Redwood City (2019)',
-          detail: 'Records Angelo Thomas Cadelago: November 8, 1931 – March 28, 2019 (age 87).'
-        },
-        {
-          label: 'SFgenealogy.org — Sacred Heart High School Yearbook (1949)',
-          detail: 'Lists Angelo Cadelago among the 1949 student body.'
-        },
-        {
-          label: 'Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Names surviving brother-in-law Angelo Cadelago.'
-        }
-      ],
-      researchLeads: [
-        'Contact Crippen & Flynn (Redwood City) or inspect the 1940 & 1950 Censuses for 930 Texas St to verify Angelo\'s household and any descendants.'
-      ],
-      parents: ['alberto-cadelago', 'jennie-deri'],
-      spouses: [],
-      children: [],
-      siblings: ['virginia-cadelago', 'ernest-cadelago', 'harry-a-cadelago']
-    },
-    {
-      id: 'harry-a-cadelago',
-      name: 'Harry A. Cadelago (Sr.)',
-      shortTitle: 'Harry A. Cadelago Sr.',
-      maidenName: '',
-      nicknames: ['Harry'],
-      role: 'Paternal Grandfather',
-      generation: -2,
-      x: 2870,
-      y: 1830,
-      w: 280,
-      h: 136,
-      birthDate: 'c. 1925 (age 13 in Feb 1939)',
-      birthPlace: 'California (est.)',
-      deathDate: 'Prior to June 2017',
-      deathPlace: 'San Francisco / Colma, CA',
-      occupations: [
-        'Gardener (1955 & 1963 Polk\'s SF City Directories)',
-        'Distance Runner (Napa Valley Marathon)'
-      ],
-      addresses: [
-        '930 Texas St, Potrero Hill, SF (1939)',
-        '268 Somerset St, Portola District, SF (1955–1963+, homeowner ©, Tel. JU 7-9564)'
-      ],
-      lineageGroup: 'direct-cadelago',
-      isDirectLine: true,
-      confidence: 'verified-primary',
-      cardDates: 'c. 1925 – pre-2017 · SF',
-      cardPlace: '930 Texas St → 268 Somerset St, SF',
-      cardDetail: 'Gardener · 1939 Fire Hero · Marathoner · Grandfather',
-      bio: 'Harry A. Cadelago Sr. was the son of Alberto B. Cadelago and Jennie Deri, and Michael\'s paternal grandfather. Growing up at 930 Texas Street on Potrero Hill, Harry first made headlines at age 13 in February 1939 when his barking dog alerted him to a midnight fire—and he woke his father Alberto to help save their neighbors. He married Potrero neighbor Helen Margaret Granelli, settled down as a gardener and homeowner at 268 Somerset Street in San Francisco\'s Portola District (verified in the 1955 & 1963 Polk\'s Directories, near St. Elizabeth Church), and raised two children: Harry Jr. and Elaine. A passionate long-distance runner, Harry A. also ran the Napa Valley Marathon alongside his son Harry Jr.',
-      stories: [
-        'The Boy and the Barking Dog (1939): According to the February 1939 Oakland Tribune, 13-year-old Harry Cadelago\'s dog barked furiously when flames broke out at 930 Texas Street, waking Harry and Alberto in time to rescue the Valverdi family and other tenants.',
-        'Passing the Torch of Running: Historical Napa Valley Marathon results list both Harry Cadelago of San Francisco and Harry Cadelago Jr. of Napa—linking grandfather, father, and brother Joe across generations of Napa Valley miles!'
-      ],
-      sources: [
-        {
-          label: 'Polk\'s San Francisco City Directories (1955 & 1963)',
-          detail: '1955: "Cadelago Harry A (Helen M) gdnr h268 Somerset" (JU 7-9564, homeowner ©) | 1963: "Cadelago Harry A (Helen M) gdnr h268 Somerset".'
-        },
-        {
-          label: 'Oakland Tribune (February 1939, via NewspaperArchive)',
-          detail: 'Identifies 13-year-old Harry Cadelago and father Alberto Cadelago at 930 Texas Street.'
-        },
-        {
-          label: 'Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Names "the late Harry A. Cadelago," children Harry (Rosanne) and Elaine (Jim) King, and grandchildren.'
-        },
-        {
-          label: 'Napa Valley Marathon Historical Results',
-          detail: 'Documents both Harry Cadelago (San Francisco) and Harry Cadelago Jr. (Napa) in race records.'
-        }
-      ],
-      researchLeads: [
-        'Search FamilySearch Italian Cemetery (Colma) archives & Social Security Death Index / California Death Index for Harry A. Cadelago\'s exact birth & death dates.',
-        'Check 1930 & 1940 U.S. Federal Censuses at 930 Texas St.'
-      ],
-      parents: ['alberto-cadelago', 'jennie-deri'],
-      spouses: ['helen-granelli'],
-      children: ['harry-cadelago-jr', 'elaine-cadelago-king'],
-      siblings: ['virginia-cadelago', 'ernest-cadelago', 'angelo-cadelago']
-    },
-    {
-      id: 'helen-granelli',
-      name: 'Helen Margaret (Granelli) Cadelago',
-      shortTitle: 'Helen M. Granelli Cadelago',
-      maidenName: 'Granelli',
-      nicknames: [],
-      role: 'Paternal Grandmother',
-      generation: -2,
-      x: 3270,
-      y: 1830,
-      w: 280,
-      h: 136,
-      birthDate: 'April 22, 1926',
-      birthPlace: 'San Francisco, California (Potrero District)',
-      deathDate: 'June 21, 2017 (Age 91)',
-      deathPlace: 'San Francisco, CA (Buried The Italian Cemetery, Colma)',
-      occupations: [
-        'Clerk, Wells Fargo Bank & Union Trust Co. (1944 SF Directory)',
-        'St. Elizabeth Over 50 Club Member · Cook, Seamstress & Crafter'
-      ],
-      addresses: [
-        '534 & 468 Utah St, Potrero District, SF (childhood–1944)',
-        '268 Somerset St, Portola District, SF (1955–2017)',
-        '466 Utah St (Helen M. Cadelago Trust)'
-      ],
-      lineageGroup: 'direct-granelli',
-      isDirectLine: true,
-      confidence: 'verified-primary',
-      cardDates: '1926 – 2017 · Age 91',
-      cardPlace: 'Potrero → 268 Somerset St, SF',
-      cardDetail: 'Wells Fargo Clerk \'44 · Colma Italian Cemetery',
-      bio: 'Born in San Francisco on April 22, 1926, to Bedonia immigrants Giuseppe and Clementina Albina (Bonardi) Granelli, Helen Margaret Granelli grew up in the Potrero District on Utah Street. She attended Daniel Webster Grammar School and graduated from Commerce High School in 1944—listed that very year in Polk\'s San Francisco City Directory as a clerk at Wells Fargo Bank & Union Trust Co. She married Potrero neighbor Harry A. Cadelago, raising Harry Jr. and Elaine on Somerset Street in the Portola District. Devoted to St. Elizabeth Church (Somerset & Wayland Sts) and her Commerce HS alumni circle, Helen loved cooking, sewing, crafting, and travel, and was laid to rest at The Italian Cemetery in Colma in June 2017.',
-      stories: [
-        'Commerce High \'44 to Wells Fargo: The 1944 Polk\'s San Francisco Directory preserves a snapshot of 18-year-old Helen right at graduation: "Granelli Helen M clk WFB&UTCo r468 Utah."',
-        'Her 2017 obituary explicitly celebrates all four of her grandchildren: Angela (Chad) Zullinger, Joseph (Amanda) Cadelago, Michael Cadelago, and Robert King.'
-      ],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (June 2017)',
-          detail: 'Born April 22, 1926, SF; died June 21, 2017 (age 91); parents Giussepi & Albina Granelli; Daniel Webster & Commerce HS \'44; St. Elizabeth Church; Italian Cemetery, Colma; names children, grandchildren, and great-grandchildren.'
-        },
-        {
-          label: 'Polk\'s San Francisco City Directories (1942, 1943, 1944, 1955, 1963)',
-          detail: '1942–43: "Helen r468 Utah" | 1944: "Granelli Helen M clk WFB&UTCo r468 Utah" | 1955–63: "Cadelago Harry A (Helen M) gdnr h268 Somerset".'
-        },
-        {
-          label: 'San Francisco Property Records — 466 Utah St',
-          detail: 'Linked historically to the Helen M. Cadelago Trust adjacent to her parents\' 468 Utah St property.'
-        }
-      ],
-      researchLeads: [
-        'Look up Helen\'s grave plot at The Italian Cemetery (540 F St, Colma) to check whether Harry A. Cadelago and Giuseppe & Albina Granelli share adjacent plots.'
-      ],
-      parents: ['giuseppe-granelli', 'albina-bonardi'],
-      spouses: ['harry-a-cadelago'],
-      children: ['harry-cadelago-jr', 'elaine-cadelago-king'],
-      siblings: []
-    },
-    {
-      id: 'alfred-cadelago',
-      name: 'Alfred "Alf" Cadelago',
-      shortTitle: 'Alfred "Alf" Cadelago',
-      maidenName: '',
-      nicknames: ['Alf'],
-      role: 'Archival Directory Record · Kinship Unconfirmed',
-      generation: -2,
-      x: 3740,
-      y: 1830,
-      w: 250,
-      h: 130,
-      birthDate: 'Early 20th Century (est.)',
-      birthPlace: 'Unknown',
-      deathDate: 'Unknown',
-      deathPlace: 'Unknown',
-      occupations: ['Listed in 1940 Polk\'s San Francisco City Directory'],
-      addresses: ['171 Fell St, San Francisco, CA (1940)'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'archival-unconfirmed',
-      cardDates: 'fl. 1940 · SF Directory',
-      cardPlace: '171 Fell St, San Francisco',
-      cardDetail: 'Unconfirmed kinship · 1940 SF Directory entry',
-      bio: 'In the 1940 Polk\'s San Francisco City Directory (p. 222), a single entry—"Cadelago Alf r171 Fell"—appears immediately beneath "Cadelago Albt B wtchmn h930 Texas." Because Alfred is not named among surviving siblings in Virginia Garibaldi\'s 2013 obituary or Helen Cadelago\'s 2017 obituary, his exact kinship to Alberto B. Cadelago (possibly another son who predeceased them, a younger brother/cousin of Alberto, or an unrelated namesake) awaits verification in the 1940 U.S. Census.',
-      stories: [
-        'Preserved on this parchment with a dashed archival-lead line so no authentic primary-source clue is lost while keeping confirmed bloodlines strictly distinct from unconfirmed leads.'
-      ],
-      sources: [
-        {
-          label: 'Polk\'s Crocker-Langley San Francisco City Directory (1940, p. 222)',
-          detail: 'Exact transcription: "Cadelago Albt B wtchmn h930 Texas / " Alf r171 Fell".'
-        }
-      ],
-      researchLeads: [
-        'Look up 171 Fell St in the 1940 U.S. Federal Census Enumeration District for San Francisco to check Alf Cadelago\'s age, birthplace, and household.'
-      ],
-      parents: ['alberto-cadelago', 'jennie-deri'],
-      spouses: [],
-      children: [],
-      siblings: []
-    },
-
-    /* =====================================================================
-       TIER 4 — PARENTS, AUNTS, UNCLES & COUSINS ONCE REMOVED (y = 2350)
-       ===================================================================== */
-    {
-      id: 'christopher-cadelago',
-      name: 'Christopher Cadelago',
-      shortTitle: 'Christopher Cadelago',
-      maidenName: '',
-      nicknames: ['Chris'],
-      role: 'First Cousin Once Removed',
-      generation: -1,
-      x: 920,
-      y: 2350,
-      w: 240,
-      h: 132,
-      birthDate: '20th Century',
-      birthPlace: 'San Francisco, California',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: ['Son of Ernest & Cecilia Cadelago (Archival note on SF journalist namesake)'],
-      addresses: ['San Francisco, CA (childhood est.)'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'SF · Son of Ernie & Cecile',
-      cardPlace: 'San Francisco, CA',
-      cardDetail: 'Named in 2015 & 2026 family obituaries',
-      bio: 'Christopher Cadelago is named as a child of Ernest "Ernie" and Cecilia "Cecile" Cadelago in both Ernie\'s 2015 obituary and Cecilia\'s 2026 obituary. Archival & Identity Note: Prominent San Francisco native and UC Berkeley alumnus Christopher ("Chris") Cadelago (California Bureau Chief / Executive Editor at POLITICO, formerly San Francisco Chronicle & Sacramento Bee) is a well-known public figure in California media; public obituaries identify Ernie & Cecile\'s son by name without explicitly confirming whether he is the journalist or a father/namesake across generations.',
-      stories: [
-        'Consistent with our strict verification standards, both the verified obituary placement and the archival note on POLITICO\'s Chris Cadelago are recorded without assuming an unverified identity match.'
-      ],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Obituaries of Ernest (2015) & Cecilia Cadelago (2026)',
-          detail: 'Lists Christopher among the four children of Ernest and Cecilia Cadelago.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['ernest-cadelago', 'cecilia-marota'],
-      spouses: [],
-      children: [],
-      siblings: ['teresa-cadelago', 'paul-cadelago', 'jean-cadelago']
-    },
-    {
-      id: 'teresa-cadelago',
-      name: 'Teresa Ann "Terry" Cadelago',
-      shortTitle: 'Teresa Ann "Terry" Cadelago',
-      maidenName: 'Cadelago',
-      nicknames: ['Terry', 'Terri'],
-      role: 'First Cousin Once Removed',
-      generation: -1,
-      x: 1220,
-      y: 2350,
-      w: 240,
-      h: 132,
-      birthDate: 'c. 1946 (est. from USF \'68)',
-      birthPlace: 'San Francisco, California',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: ['Sociology Graduate, University of San Francisco (Class of 1968)'],
-      addresses: ['34 Rossi Ave, San Francisco (adjacent to USF campus)'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'USF Class of \'68 · SF',
-      cardPlace: 'San Francisco, CA',
-      cardDetail: 'B.A. Sociology, USF · Daughter of Ernie & Cecile',
-      bio: 'Teresa Ann ("Terry" / "Terri") Cadelago is the daughter of Ernest and Cecilia Cadelago. Listed as a Sociology major from San Francisco in the University of San Francisco Class of 1968 roster (published on SFgenealogy.org), she grew up just blocks from USF\'s Lone Mountain campus on Rossi Avenue.',
-      stories: [],
-      sources: [
-        {
-          label: 'SFgenealogy.org — University of San Francisco Class of 1968 Roster',
-          detail: 'Records "Teresa Ann Cadelago, Sociology major from San Francisco."'
-        },
-        {
-          label: 'Obituaries of Ernest (2015) & Cecilia Cadelago (2026)',
-          detail: 'Names daughter Terri / Terry.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['ernest-cadelago', 'cecilia-marota'],
-      spouses: [],
-      children: [],
-      siblings: ['christopher-cadelago', 'paul-cadelago', 'jean-cadelago']
-    },
-    {
-      id: 'paul-cadelago',
-      name: 'Paul Cadelago',
-      shortTitle: 'Paul Cadelago',
-      maidenName: '',
-      nicknames: [],
-      role: 'First Cousin Once Removed',
-      generation: -1,
-      x: 1520,
-      y: 2350,
-      w: 240,
-      h: 132,
-      birthDate: '20th Century',
-      birthPlace: 'San Francisco, California',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [],
-      addresses: ['San Francisco Bay Area'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'SF · Son of Ernie & Cecile',
-      cardPlace: 'San Francisco, CA',
-      cardDetail: 'Named in 2015 & 2026 family obituaries',
-      bio: 'Paul Cadelago is the son of Ernest "Ernie" and Cecilia "Cecile" Cadelago, named among their four children in both the 2015 San Francisco Chronicle obituary for Ernest and the 2026 obituary for Cecilia.',
-      stories: [],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Obituaries of Ernest (2015) & Cecilia Cadelago (2026)',
-          detail: 'Named among surviving children Christopher, Terry/Terri, Paul, and Jean.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['ernest-cadelago', 'cecilia-marota'],
-      spouses: [],
-      children: [],
-      siblings: ['christopher-cadelago', 'teresa-cadelago', 'jean-cadelago']
-    },
-    {
-      id: 'jean-cadelago',
-      name: 'Jean Cadelago',
-      shortTitle: 'Jean Cadelago',
-      maidenName: 'Cadelago',
-      nicknames: [],
-      role: 'First Cousin Once Removed',
-      generation: -1,
-      x: 1820,
-      y: 2350,
-      w: 240,
-      h: 132,
-      birthDate: '20th Century',
-      birthPlace: 'San Francisco, California',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [],
-      addresses: ['San Francisco Bay Area'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'SF · Daughter of Ernie & Cecile',
-      cardPlace: 'San Francisco, CA',
-      cardDetail: 'Named in 2015 & 2026 family obituaries',
-      bio: 'Jean Cadelago is the daughter of Ernest "Ernie" and Cecilia "Cecile" Cadelago, named among their four children in both Ernie\'s 2015 obituary and Cecilia\'s 2026 obituary.',
-      stories: [],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Obituaries of Ernest (2015) & Cecilia Cadelago (2026)',
-          detail: 'Named among surviving children Christopher, Terry/Terri, Paul, and Jean.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['ernest-cadelago', 'cecilia-marota'],
-      spouses: [],
-      children: [],
-      siblings: ['christopher-cadelago', 'teresa-cadelago', 'paul-cadelago']
-    },
-    {
-      id: 'al-ceresa',
-      name: 'Al Ceresa',
-      shortTitle: 'Al Ceresa (& Pat)',
-      maidenName: '',
-      nicknames: [],
-      role: 'First Cousin Once Removed',
-      generation: -1,
-      x: 2180,
-      y: 2350,
-      w: 240,
-      h: 132,
-      birthDate: '20th Century',
-      birthPlace: 'California',
-      deathDate: 'Living as of 2013',
-      deathPlace: '',
-      occupations: [],
-      addresses: ['Northern California'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'CA · Son of Virginia',
-      cardPlace: 'California',
-      cardDetail: 'Married to Pat Ceresa · Virginia\'s son',
-      bio: 'Al Ceresa is the son of Virginia (Cadelago) Ceresa Garibaldi and grandson of Italian immigrants Alberto B. Cadelago and Jennie Deri. He and his wife Pat Ceresa are named as Virginia\'s surviving son and daughter-in-law in her October 2013 Tulocay Cemetery obituary in Napa.',
-      stories: [],
-      sources: [
-        {
-          label: 'Tulocay Cemetery Obituary — Virginia Garibaldi (Oct 2013)',
-          detail: '"Survived by her son and daughter-in-law, Al and Pat Ceresa."'
-        }
-      ],
-      researchLeads: [],
-      parents: ['virginia-cadelago'],
-      spouses: [],
-      children: [],
-      siblings: []
-    },
-    {
-      id: 'harry-cadelago-jr',
-      name: 'Harry Cadelago Jr.',
-      shortTitle: 'Harry Cadelago Jr.',
-      maidenName: '',
-      nicknames: ['Harry'],
-      role: 'Father of Michael John Cadelago',
-      generation: -1,
-      x: 2860,
-      y: 2350,
-      w: 280,
-      h: 136,
-      birthDate: 'Mid-20th Century',
-      birthPlace: 'San Francisco, California (est.)',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [
-        'Instrumental Music Director, Napa High School (retired 2008)',
-        'Conductor, Napa Valley College Orchestra & Wind Ensemble',
-        'Composer (Gantt Music: "A Journey For Tomorrow", "A Moment In Time")',
-        'Assistant Conductor & Tuba Player, Sonoma Hometown Band',
-        'Marathon Runner (Napa Valley Marathon Legacy Program)'
-      ],
-      addresses: ['268 Somerset St, San Francisco (youth est.)', 'Napa Valley, California'],
-      lineageGroup: 'direct-cadelago',
-      isDirectLine: true,
-      confidence: 'verified-primary',
-      cardDates: 'SF → Napa, CA · Living',
-      cardPlace: 'Napa Valley, California',
-      cardDetail: 'Music Director · Composer · Marathon Legacy',
-      bio: 'Harry Cadelago Jr.—son of Harry A. Cadelago Sr. and Helen Margaret Granelli, and father of Michael John Cadelago—is one of Northern California\'s most respected music educators and conductors. For decades, he served as Instrumental Music Director at Napa High School (retiring in 2008), leading marching bands, concert bands, jazz bands, and orchestras on memorable performances and tours from Hawaii to England. He also conducted the Napa Valley College Orchestra and Wind Ensemble (including a noted November 2019 concert with the Generation Gap Big Band), composed original band works published via Gantt Music, and continues performing on tuba and serving as Assistant Conductor of the Sonoma Hometown Band. Outside the concert hall, he is a celebrated long-distance runner honored in the Napa Valley Marathon Legacy Program.',
-      stories: [
-        'A Family Symphony: Music and endurance athletics run hand-in-hand in Harry Jr.\'s branch—from Harry Sr.\'s San Francisco marathon starts and Harry Jr.\'s Napa High School podium to daughter Angela\'s San Francisco Opera career and son Joe & Michael\'s running and cycling pursuits.'
-      ],
-      sources: [
-        {
-          label: 'Napa High Band / NVUSD & North Bay Bohemian',
-          detail: 'Documents Harry Cadelago\'s decades as Napa High Instrumental Music Director through his 2008 retirement and international tours.'
-        },
-        {
-          label: 'Sonoma Sun & Gantt Music',
-          detail: 'Profiles his work as Napa Valley College conductor, published composer ("A Journey For Tomorrow", "A Moment In Time"), and Sonoma Hometown Band assistant conductor & tuba player.'
-        },
-        {
-          label: 'Napa Valley Marathon Legacy Program',
-          detail: 'Recognizes Harry Cadelago Jr. among multi-decade consecutive marathon finishers.'
-        },
-        {
-          label: 'Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Names son Harry (Rosanne) Cadelago.'
-        }
-      ],
-      researchLeads: [
-        'Use the Scribe\'s Margin Note panel to record Harry Jr.\'s marriage details and maternal-side parents if desired for your family archive.'
-      ],
-      parents: ['harry-a-cadelago', 'helen-granelli'],
-      spouses: ['rosanne-cadelago'],
-      children: ['angela-cadelago-zullinger', 'michael-john-cadelago', 'joseph-cadelago'],
-      siblings: ['elaine-cadelago-king']
-    },
-    {
-      id: 'rosanne-cadelago',
-      name: 'Rosanne Cadelago',
-      shortTitle: 'Rosanne Cadelago',
-      maidenName: '',
-      nicknames: [],
-      role: 'Wife of Harry Cadelago Jr.',
-      generation: -1,
-      x: 3240,
-      y: 2350,
-      w: 260,
-      h: 132,
-      birthDate: '20th Century',
-      birthPlace: 'California (est.)',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: ['Member of the Napa Cadelago Family'],
-      addresses: ['Napa, California'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'Napa, CA · Living',
-      cardPlace: 'Napa, California',
-      cardDetail: 'Wife of Harry Cadelago Jr.',
-      bio: 'Rosanne Cadelago is named as the wife of Harry Cadelago Jr. ("Harry (Rosanne) Cadelago") in the June 2017 San Francisco obituary of Helen Margaret Cadelago. Publicly indexed records note a stepdaughter relationship in Harry\'s Napa family context without specifying individual maternal parentage across his children—so the family tree accurately charts Rosanne as Harry Jr.\'s spouse without assuming unverified biological lines.',
-      stories: [
-        'Scribe\'s Note: Because living maternal lineages are carefully protected in public archives, you can use the Margin Note box below to privately record your mother\'s full maiden name and maternal grandparents in your browser.'
-      ],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Lists "loving mother of Harry (Rosanne) Cadelago."'
-        }
-      ],
-      researchLeads: [
-        'Optionally add Rosanne\'s maiden family or Michael\'s maternal line via private Scribe Notes (stored locally in your browser only).'
-      ],
-      parents: [],
-      spouses: ['harry-cadelago-jr'],
-      children: [],
-      siblings: []
-    },
-    {
-      id: 'elaine-cadelago-king',
-      name: 'Elaine (Cadelago) King',
-      shortTitle: 'Elaine Cadelago King',
-      maidenName: 'Cadelago',
-      nicknames: [],
-      role: 'Paternal Aunt',
-      generation: -1,
-      x: 3740,
-      y: 2350,
-      w: 260,
-      h: 132,
-      birthDate: 'Mid-20th Century',
-      birthPlace: 'San Francisco, California (est.)',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [],
-      addresses: ['268 Somerset St, San Francisco (youth est.)'],
-      lineageGroup: 'collateral-king',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'SF · Living',
-      cardPlace: 'San Francisco Bay Area',
-      cardDetail: 'Daughter of Harry A. & Helen · Mother of Robert King',
-      bio: 'Elaine (Cadelago) King is the daughter of Harry A. Cadelago Sr. and Helen Margaret Granelli, and sister of Harry Cadelago Jr. She married Jim King, and together they raised their son Robert King.',
-      stories: [],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Lists "loving mother of Harry (Rosanne) Cadelago and Elaine (Jim) King" and grandson Robert King.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['harry-a-cadelago', 'helen-granelli'],
-      spouses: ['jim-king'],
-      children: ['robert-king'],
-      siblings: ['harry-cadelago-jr']
-    },
-    {
-      id: 'jim-king',
-      name: 'Jim King',
-      shortTitle: 'Jim King',
-      maidenName: '',
-      nicknames: [],
-      role: 'Paternal Uncle (by Marriage)',
-      generation: -1,
-      x: 4080,
-      y: 2350,
-      w: 250,
-      h: 132,
-      birthDate: 'Mid-20th Century',
-      birthPlace: '',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [],
-      addresses: ['San Francisco Bay Area'],
-      lineageGroup: 'collateral-king',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'Bay Area · Living',
-      cardPlace: 'California',
-      cardDetail: 'Husband of Elaine Cadelago King',
-      bio: 'Jim King is the husband of Elaine (Cadelago) King and father of Robert King, named in Helen Margaret Cadelago\'s June 2017 San Francisco obituary.',
-      stories: [],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Named as spouse of Elaine King.'
-        }
-      ],
-      researchLeads: [],
-      parents: [],
-      spouses: ['elaine-cadelago-king'],
-      children: ['robert-king'],
-      siblings: []
-    },
-
-    /* =====================================================================
-       TIER 5 — MICHAEL'S GENERATION (y = 2830)
-       ===================================================================== */
-    {
-      id: 'angela-cadelago-zullinger',
-      name: 'Angela (Cadelago) Zullinger',
-      shortTitle: 'Angela Cadelago Zullinger',
-      maidenName: 'Cadelago',
-      nicknames: [],
-      role: 'Sister of Michael John Cadelago',
-      generation: 0,
-      x: 2050,
-      y: 2830,
-      w: 260,
-      h: 132,
-      birthDate: 'Late 20th Century',
-      birthPlace: 'Napa, California',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [
-        'Coloratura Soprano (San Francisco Opera Chorus, Jarvis Conservatory, Music in the Vineyards)',
-        'Certified Public Accountant (CPA) & Arts Finance Professional'
-      ],
-      addresses: ['Napa & San Francisco Bay Area, CA'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'Napa → SF · Living',
-      cardPlace: 'Napa & San Francisco, CA',
-      cardDetail: 'SF Opera Soprano · CPA · Mother of Ellen & Hannah',
-      bio: 'A native of Napa and daughter of music director Harry Cadelago Jr., Angela (Cadelago) Zullinger is an accomplished coloratura soprano and CPA. Trained locally in voice with Carolyn Bisel and piano with Marian Long, Angela went on to sing extensively with the San Francisco Opera Chorus, regional symphony orchestras, Jarvis Conservatory, and Music in the Vineyards, while also serving in arts finance. She married Chad Zullinger, and they have two daughters, Ellen and Hannah.',
-      stories: [
-        'Continuing the family\'s San Francisco-Napa bond, Angela returned from Napa to perform on the historic stage of the San Francisco Opera—just across town from where her grandparents Helen and Harry A. built their family home.'
-      ],
-      sources: [
-        {
-          label: 'Jarvis Conservatory, Music in the Vineyards & AudienceAccess Biographies',
-          detail: 'Confirms Napa native Angela Cadelago, daughter of Napa HS Music Director Harry Cadelago, San Francisco Opera Chorus soprano & CPA.'
-        },
-        {
-          label: 'Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Lists granddaughter Angela (Chad) Zullinger and great-granddaughters Ellen and Hannah Zullinger.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['harry-cadelago-jr'],
-      spouses: ['chad-zullinger'],
-      children: ['ellen-zullinger', 'hannah-zullinger'],
-      siblings: ['michael-john-cadelago', 'joseph-cadelago']
-    },
-    {
-      id: 'chad-zullinger',
-      name: 'Chad Zullinger',
-      shortTitle: 'Chad Zullinger',
-      maidenName: '',
-      nicknames: [],
-      role: 'Brother-in-Law',
-      generation: 0,
-      x: 2390,
-      y: 2830,
-      w: 240,
-      h: 132,
-      birthDate: 'Late 20th Century',
-      birthPlace: '',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [],
-      addresses: ['San Francisco Bay Area / Northern CA'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'Bay Area · Living',
-      cardPlace: 'California',
-      cardDetail: 'Husband of Angela · Father of Ellen & Hannah',
-      bio: 'Chad Zullinger is the husband of Angela (Cadelago) Zullinger and father of Ellen and Hannah Zullinger, named in Helen Margaret Cadelago\'s June 2017 obituary.',
-      stories: [],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Named as spouse of Angela Zullinger.'
-        }
-      ],
-      researchLeads: [],
-      parents: [],
-      spouses: ['angela-cadelago-zullinger'],
-      children: ['ellen-zullinger', 'hannah-zullinger'],
-      siblings: []
-    },
-    {
-      id: 'michael-john-cadelago',
-      name: 'Michael John Cadelago',
-      shortTitle: 'Michael John Cadelago',
-      maidenName: '',
-      nicknames: ['Michael'],
-      role: 'Proband · Subject of This Chart',
-      generation: 0,
-      x: 2860,
-      y: 2830,
-      w: 310,
-      h: 148,
-      birthDate: 'Late 20th Century',
-      birthPlace: 'California',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: ['Regional Cycling & Cyclocross Enthusiast'],
-      addresses: ['Napa Valley / Pacific Northwest'],
-      lineageGroup: 'direct-cadelago',
-      isDirectLine: true,
-      isProband: true,
-      confidence: 'verified-primary',
-      cardDates: 'Proband · Living',
-      cardPlace: 'California → Pacific Northwest',
-      cardDetail: 'Son of Harry Jr. · Direct Cadelago-Granelli Heir',
-      bio: 'Michael John Cadelago is the subject (proband) of this hand-sketched genealogical chart—son of Napa Valley music educator and conductor Harry Cadelago Jr., grandson of San Franciscans Harry A. Cadelago Sr. and Helen Margaret Granelli, and great-grandson of four Italian pioneers who crossed the Atlantic to build new lives in California: Alberto B. Cadelago (Liguria), Jennie Deri (Tuscany/Liguria), Giuseppe Granelli (Bedonia, Parma), and Clementina Albina Bonardi (Bedonia, Parma). Public regional athletic logs note his participation in Northern California / Pacific Northwest cycling and cyclocross racing.',
-      stories: [
-        'From the Apennines and Ligurian Coast to Today: This parchment traces Michael\'s documented family story across four continents and centuries—from 1171 Verona and 1747 Genoa to a 1917 ranch near Folsom, a 1939 Potrero Hill night fire, San Francisco\'s First & Market photography studios, Napa High School\'s concert stage, and today.'
-      ],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Named among surviving grandchildren: "dear grandmother of Angela (Chad) Zullinger, Joseph (Amanda) Cadelago, Michael Cadelago, and Robert King."'
-        },
-        {
-          label: 'CrossResults.com',
-          detail: 'Records regional cycling/cyclocross event results for Michael Cadelago.'
-        }
-      ],
-      researchLeads: [
-        'Click "Trace Lineage to Michael" on any ancestor\'s dossier—or use Scribe Margin Notes—to add your maternal lineage and private family dates!'
-      ],
-      parents: ['harry-cadelago-jr'],
-      spouses: [],
-      children: [],
-      siblings: ['angela-cadelago-zullinger', 'joseph-cadelago']
-    },
-    {
-      id: 'joseph-cadelago',
-      name: 'Joseph "Joe" Cadelago',
-      shortTitle: 'Joseph "Joe" Cadelago',
-      maidenName: '',
-      nicknames: ['Joe'],
-      role: 'Brother of Michael John Cadelago',
-      generation: 0,
-      x: 3340,
-      y: 2830,
-      w: 260,
-      h: 132,
-      birthDate: 'c. 1979 (Vintage HS \'97)',
-      birthPlace: 'Napa, California (est.)',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [
-        'Public Sector Manager, Waste Management (Sacramento & Yolo Counties)',
-        'Board Member, Davis & Woodland Chambers of Commerce; Rotary Club',
-        '2025 Volunteer of the Year (West Sacramento Chamber of Commerce)',
-        'Napa Valley Marathon Finisher'
-      ],
-      addresses: ['Napa, CA (Vintage HS \'97)', 'Sacramento / Yolo Region, CA'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'VHS \'97 · Napa → Sac Valley',
-      cardPlace: 'Sacramento / Yolo, CA',
-      cardDetail: 'Civic Leader · Marathoner · Husband of Amanda',
-      bio: 'Joseph ("Joe") Cadelago is Michael\'s brother, grandson of Harry A. and Helen Cadelago. A 1997 graduate of Vintage High School in Napa, Joe attended Chico State—where he met his wife Amanda—and went on to serve as Public Sector Manager at Waste Management for Sacramento and Yolo Counties. A dedicated civic volunteer serving on the Davis and Woodland Chambers of Commerce boards and Rotary Club, Joe was named 2025 Volunteer of the Year by the West Sacramento Chamber of Commerce, and has also run the Napa Valley Marathon alongside the family\'s multi-generation running tradition.',
-      stories: [
-        'Full Circle to the Sacramento Valley: Working across Sacramento and Yolo Counties, Joe returned his career to the very valley where great-grandfather Alberto and great-grandmother Jennie first welcomed Virginia in 1917!'
-      ],
-      sources: [
-        {
-          label: 'AllLeadersMustServe.org, Woodland Rotary & West Sacramento News-Ledger (2025)',
-          detail: 'Biographical profile: Waste Management Public Sector Manager, Chico State (met Amanda, married 20+ years), 2025 West Sacramento Volunteer of the Year.'
-        },
-        {
-          label: 'Vintage High School Alumni (Class of 1997) & Napa Valley Marathon Records',
-          detail: 'Confirms Napa roots and marathon participation.'
-        },
-        {
-          label: 'Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Names grandson Joseph (Amanda) Cadelago.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['harry-cadelago-jr'],
-      spouses: ['amanda-cadelago'],
-      children: [],
-      siblings: ['angela-cadelago-zullinger', 'michael-john-cadelago']
-    },
-    {
-      id: 'amanda-cadelago',
-      name: 'Amanda Cadelago',
-      shortTitle: 'Amanda Cadelago',
-      maidenName: '',
-      nicknames: [],
-      role: 'Sister-in-Law',
-      generation: 0,
-      x: 3680,
-      y: 2830,
-      w: 240,
-      h: 132,
-      birthDate: 'Late 20th Century',
-      birthPlace: '',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: ['Chico State Alumna'],
-      addresses: ['Sacramento / Yolo Region, CA'],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'Sac Valley · Living',
-      cardPlace: 'Northern California',
-      cardDetail: 'Wife of Joseph Cadelago (m. 20+ yrs)',
-      bio: 'Amanda Cadelago met her husband Joseph ("Joe") Cadelago while both were attending California State University, Chico; they have been married for over two decades and are named together in Helen Margaret Cadelago\'s June 2017 obituary.',
-      stories: [],
-      sources: [
-        {
-          label: 'AllLeadersMustServe.org & Legacy.com (2017)',
-          detail: 'Confirms marriage of 20+ years after meeting at Chico State and listing in Helen Cadelago\'s obituary.'
-        }
-      ],
-      researchLeads: [],
-      parents: [],
-      spouses: ['joseph-cadelago'],
-      children: [],
-      siblings: []
-    },
-    {
-      id: 'robert-king',
-      name: 'Robert King',
-      shortTitle: 'Robert King',
-      maidenName: '',
-      nicknames: [],
-      role: 'First Cousin of Michael John Cadelago',
-      generation: 0,
-      x: 4080,
-      y: 2830,
-      w: 240,
-      h: 132,
-      birthDate: 'Late 20th Century',
-      birthPlace: 'California (est.)',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [],
-      addresses: ['San Francisco Bay Area'],
-      lineageGroup: 'collateral-king',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'Bay Area · Living',
-      cardPlace: 'California',
-      cardDetail: 'Son of Elaine & Jim King · Cousin of Michael',
-      bio: 'Robert King is Michael\'s first cousin, the son of Elaine (Cadelago) King and Jim King, and grandson of Harry A. and Helen Margaret Cadelago.',
-      stories: [],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: 'Named among Helen\'s four grandchildren alongside Angela, Joseph, and Michael.'
-        }
-      ],
-      researchLeads: [],
-      parents: ['elaine-cadelago-king', 'jim-king'],
-      spouses: [],
-      children: [],
-      siblings: []
-    },
-
-    /* =====================================================================
-       TIER 6 — THE NEXT GENERATION (y = 3210)
-       ===================================================================== */
-    {
-      id: 'ellen-zullinger',
-      name: 'Ellen Zullinger',
-      shortTitle: 'Ellen Zullinger',
-      maidenName: '',
-      nicknames: [],
-      role: 'Niece of Michael John Cadelago',
-      generation: 1,
-      x: 2060,
-      y: 3210,
-      w: 230,
-      h: 116,
-      birthDate: 'Early 21st Century',
-      birthPlace: 'California (est.)',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [],
-      addresses: [],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'Present Generation',
-      cardPlace: 'California',
-      cardDetail: 'Daughter of Angela & Chad · Great-granddaughter',
-      bio: 'Ellen Zullinger is the daughter of Angela (Cadelago) and Chad Zullinger, niece of Michael John Cadelago, and one of the two great-granddaughters celebrated in Helen Margaret Cadelago\'s June 2017 San Francisco obituary.',
-      stories: [],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: '"Proud great-grandmother of Ellen and Hannah Zullinger."'
-        }
-      ],
-      researchLeads: [],
-      parents: ['angela-cadelago-zullinger', 'chad-zullinger'],
-      spouses: [],
-      children: [],
-      siblings: ['hannah-zullinger']
-    },
-    {
-      id: 'hannah-zullinger',
-      name: 'Hannah Zullinger',
-      shortTitle: 'Hannah Zullinger',
-      maidenName: '',
-      nicknames: [],
-      role: 'Niece of Michael John Cadelago',
-      generation: 1,
-      x: 2380,
-      y: 3210,
-      w: 230,
-      h: 116,
-      birthDate: 'Early 21st Century',
-      birthPlace: 'California (est.)',
-      deathDate: 'Living',
-      deathPlace: '',
-      occupations: [],
-      addresses: [],
-      lineageGroup: 'collateral-cadelago',
-      isDirectLine: false,
-      confidence: 'verified-primary',
-      cardDates: 'Present Generation',
-      cardPlace: 'California',
-      cardDetail: 'Daughter of Angela & Chad · Great-granddaughter',
-      bio: 'Hannah Zullinger is the daughter of Angela (Cadelago) and Chad Zullinger, niece of Michael John Cadelago, and great-granddaughter of Harry A. and Helen Margaret (Granelli) Cadelago.',
-      stories: [],
-      sources: [
-        {
-          label: 'San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)',
-          detail: '"Proud great-grandmother of Ellen and Hannah Zullinger."'
-        }
-      ],
-      researchLeads: [],
-      parents: ['angela-cadelago-zullinger', 'chad-zullinger'],
-      spouses: [],
-      children: [],
-      siblings: ['ellen-zullinger']
-    }
-  ];
+  {
+    "id": "robert-kerby",
+    "name": "Robert Kerby (Kirby)",
+    "shortTitle": "Robert Kerby",
+    "maidenName": "",
+    "nicknames": [
+      "Kirby"
+    ],
+    "role": "Maternal 8x Great-Grandfather",
+    "generation": -10,
+    "x": 3140,
+    "y": 660,
+    "w": 255,
+    "h": 134,
+    "birthDate": "May 1, 1662",
+    "birthPlace": "Charles Parish, York County, Colony of Virginia",
+    "deathDate": "April 25, 1727",
+    "deathPlace": "Charles Parish, York County, Colony of Virginia",
+    "occupations": [
+      "Colonial Virginia Planter (York County)"
+    ],
+    "addresses": [
+      "Charles Parish, York County, Virginia Colony"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "1662 \u2013 1727 \u00b7 York Co., VA",
+    "cardPlace": "Charles Parish, Virginia",
+    "cardDetail": "Son of Thomas Kirby (arr. VA 1639)",
+    "bio": "Robert Kerby was born on May 1, 1662, in Charles Parish, York County, Colony of Virginia, son of Thomas Kirby (who arrived in Virginia by 1639 and died in York County in 1668) and Mary (Ray) Kerby. By January 1690, Robert married widow Catherine (Clarke) Tompkins in Charles Parish, where their son John was born in July 1698. Robert died on April 25, 1727.",
+    "stories": [
+      "Represents the earliest documented American arrival in Michael's verified pedigree: father Thomas Kirby's 1639 Virginia settlement predates the American Revolution by 137 years."
+    ],
+    "sources": [
+      {
+        "label": "WikiTree Kerby-44 / Kirby-544 & Charles Parish Register",
+        "detail": "Records birth (May 1, 1662), marriage to Catherine Clark Tompkins, son John's 1698 birth, and death (Apr 25, 1727)."
+      }
+    ],
+    "researchLeads": [
+      "Browse York County VA probate wills/inventories on FamilySearch for Thomas Kirby (1668) and Robert Kerby (1727)."
+    ],
+    "parents": [],
+    "spouses": [
+      "catherine-clarke"
+    ],
+    "children": [
+      "john-kerby"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "catherine-clarke",
+    "name": "Catherine (Clarke) Kerby",
+    "shortTitle": "Catherine Clarke",
+    "maidenName": "Clarke",
+    "nicknames": [
+      "Clark"
+    ],
+    "role": "Maternal 8x Great-Grandmother",
+    "generation": -10,
+    "x": 3480,
+    "y": 660,
+    "w": 255,
+    "h": 134,
+    "birthDate": "December 1, 1672",
+    "birthPlace": "Charles Parish, York County, Colony of Virginia",
+    "deathDate": "May 30, 1745",
+    "deathPlace": "Charles Parish, York County, Colony of Virginia",
+    "occupations": [
+      "Colonial Virginia Matriarch"
+    ],
+    "addresses": [
+      "Charles Parish, York County, Virginia Colony"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1672 \u2013 1745 \u00b7 York Co., VA",
+    "cardPlace": "Charles Parish, Virginia",
+    "cardDetail": "Granddaughter of French Huguenot (1626 Normandy)",
+    "bio": "Born December 1, 1672, in Charles Parish, York County, Virginia to John Clark and Elizabeth Fason (b. Feb 18, 1652). Her maternal grandfather, Henry Fayson Van Doveracke (b. 1626 in Douveria, Normandy, France; d. May 7, 1693, York Co., VA), was a French Huguenot cooper and early settler who married Rebecca Plouvier (b. 1634, Virginia). Catherine married Samuel Tompkins first and Robert Kerby by January 1690.",
+    "stories": [
+      "French Huguenot Horizon: Through Catherine's mother Elizabeth Fason, Michael's maternal ancestry traces back to Norman Huguenot cooper Henry Fayson Van Doveracke (b. 1626, France)."
+    ],
+    "sources": [
+      {
+        "label": "Charles Parish Register, York Co., VA (via WikiTree Clarke-7407 & Van_Doveracke-1)",
+        "detail": "Primary parish register birth (1 Dec 1672) and death (30 May 1745); FHL microfilm."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "robert-kerby"
+    ],
+    "children": [
+      "john-kerby"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "william-owen",
+    "name": "William Owen (Owens)",
+    "shortTitle": "William Owen",
+    "maidenName": "",
+    "nicknames": [
+      "Owens"
+    ],
+    "role": "Maternal 8x Great-Grandfather",
+    "generation": -10,
+    "x": 3900,
+    "y": 660,
+    "w": 255,
+    "h": 134,
+    "birthDate": "c. 1672",
+    "birthPlace": "Southwark Parish, Surry County, Colony of Virginia",
+    "deathDate": "October 23, 1752",
+    "deathPlace": "Halifax County, Colony of Virginia",
+    "occupations": [
+      "Colonial Virginia Landowner"
+    ],
+    "addresses": [
+      "Surry County \u2192 Henrico/Goochland \u2192 Halifax Co., VA"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1672 \u2013 1752 \u00b7 Surry \u2192 Halifax",
+    "cardPlace": "Colonial Virginia",
+    "cardDetail": "Son of Gentleman Colonist Bartholomew Owen",
+    "bio": "William Owen (who used the Welsh surname spelling Owens in his will) was born c. 1672 in Southwark Parish, Surry County, Virginia, son of gentleman colonist Bartholomew Owen (d. 1677, Surry Co., VA; first recorded in Virginia by 1658 and 1661 land indenture at Grayes Creek) and Joanna Jennings (daughter of John Jennings, Isle of Wight Co., VA). He married Lydia Lansford and died in Halifax County on October 23, 1752.",
+    "stories": [
+      "Surname Transition: WikiTree Owen-1906 notes that William consistently used 'Owens' in his will while some branches kept 'Owen'\u2014reflecting the classic Welsh patronymic addition of '-s'."
+    ],
+    "sources": [
+      {
+        "label": "WikiTree Owen-1906 & Owen-3244 / Surry & Halifax Co. VA Court Records",
+        "detail": "Documents Surry County origin, Bartholomew Owen (1661 Grayes Creek indenture), wife Lydia Lansford, and 1752 Halifax death."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "lydia-lansford"
+    ],
+    "children": [
+      "joanna-owen"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "lydia-lansford",
+    "name": "Lydia (Lansford) Owen",
+    "shortTitle": "Lydia Lansford",
+    "maidenName": "Lansford",
+    "nicknames": [
+      "Lunsford"
+    ],
+    "role": "Maternal 8x Great-Grandmother",
+    "generation": -10,
+    "x": 4240,
+    "y": 660,
+    "w": 255,
+    "h": 134,
+    "birthDate": "c. 1680 (est.)",
+    "birthPlace": "Colony of Virginia",
+    "deathDate": "August 6, 1745",
+    "deathPlace": "Goochland County, Colony of Virginia",
+    "occupations": [
+      "Colonial Virginia Matriarch"
+    ],
+    "addresses": [
+      "Henrico & Goochland Counties, Virginia Colony"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "d. 1745 \u00b7 Goochland Co., VA",
+    "cardPlace": "Henrico \u2192 Goochland, VA",
+    "cardDetail": "Mother of Joanna Owen Kerby",
+    "bio": "Lydia Lansford (also written Lunsford in colonial Virginia transcripts) married William Owen (Owens) and passed away on August 6, 1745, in Goochland County, Virginia. Their daughter Joanna Owen (b. 1713, Henrico Co., VA) married John Kerby in Goochland County in 1729.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Lansford-40 & Owen-1155",
+        "detail": "Records marriage to William Owen and Aug 6, 1745 death in Goochland Co., VA."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "william-owen"
+    ],
+    "children": [
+      "joanna-owen"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "leonard-tarrant-sr",
+    "name": "Leonard Tarrant Sr.",
+    "shortTitle": "Leonard Tarrant Sr.",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 8x Great-Grandfather",
+    "generation": -10,
+    "x": 4680,
+    "y": 660,
+    "w": 255,
+    "h": 134,
+    "birthDate": "c. 1660 / 1682",
+    "birthPlace": "Middlesex County, Colony of Virginia",
+    "deathDate": "October 18, 1718",
+    "deathPlace": "Essex County, Colony of Virginia",
+    "occupations": [
+      "Colonial Virginia Planter"
+    ],
+    "addresses": [
+      "Middlesex & Essex Counties, Virginia Colony"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1660s \u2013 1718 \u00b7 Essex Co., VA",
+    "cardPlace": "Middlesex \u2192 Essex Co., VA",
+    "cardDetail": "Named in 1712 Will of Samuel Thacker",
+    "bio": "Leonard Tarrant Sr. lived in Middlesex and Essex Counties, Colony of Virginia. He married Mary Brooke circa 1713 (dated closely by the December 16, 1712 will of Samuel Thacker in Essex County, which named Mary Brooke unmarried and her father Robert Brooke). Leonard passed away on October 18, 1718, in Essex County, leaving son Leonard Douthitt Tarrant and two daughters.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Essex County VA Probate (Will of Samuel Thacker, Dec 16, 1712) & WikiTree Tarrant-50",
+        "detail": "Bounds marriage to Mary Brooke c. 1713 and death Oct 18, 1718 in Essex County."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "mary-brooke"
+    ],
+    "children": [
+      "leonard-douthitt-tarrant"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "mary-brooke",
+    "name": "Mary (Brooke) Tarrant",
+    "shortTitle": "Mary Brooke",
+    "maidenName": "Brooke",
+    "nicknames": [],
+    "role": "Maternal 8x Great-Grandmother",
+    "generation": -10,
+    "x": 5020,
+    "y": 660,
+    "w": 255,
+    "h": 134,
+    "birthDate": "c. 1674 \u2013 1684",
+    "birthPlace": "Old Rappahannock (now Essex) County, Colony of Virginia",
+    "deathDate": "December 20, 1748",
+    "deathPlace": "Essex County, Colony of Virginia",
+    "occupations": [
+      "Colonial Virginia Matriarch (Farmers Hall Brooke Family)"
+    ],
+    "addresses": [
+      "Farmers Hall, Essex County, Virginia"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1684 \u2013 1748 \u00b7 Essex Co., VA",
+    "cardPlace": "Farmers Hall, Essex Co., VA",
+    "cardDetail": "Daughter of Robert Brooke & Catherine Booth",
+    "bio": "Mary Brooke was the daughter of Robert Brooke of Farmers Hall, Essex County, Virginia (b. c. 1653, as he stated his age as 40 in a 1693 deed; d. post-1712) and Catherine Booth (proved via the June 19, 1689 Old Rappahannock power of attorney and Humphrey Booth connection). Published in the Virginia Magazine of History and Biography (Vol. 9, 1902), her Brooke ancestors arrived in Virginia from Hampshire, England in the mid-1600s. Mary married Leonard Tarrant Sr. c. 1713.",
+    "stories": [
+      "Through Mary's maternal Mason line (Edward Mason & Mary Conway), secondary sources note New England (Wethersfield & Saybrook, Connecticut) ties back to early 1600s England."
+    ],
+    "sources": [
+      {
+        "label": "Virginia Magazine of History & Biography Vol. 9 (1902) & WikiTree Brooke-19 / Booth-849",
+        "detail": "Proves Mary's parentage via 1712 Thacker will, 1693 Robert Brooke deed, and 1689 Rappahannock power of attorney."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "leonard-tarrant-sr"
+    ],
+    "children": [
+      "leonard-douthitt-tarrant"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "john-kerby",
+    "name": "John Kerby (Kirby)",
+    "shortTitle": "John Kerby",
+    "maidenName": "",
+    "nicknames": [
+      "Kirby"
+    ],
+    "role": "Maternal 7x Great-Grandfather",
+    "generation": -9,
+    "x": 3500,
+    "y": 1040,
+    "w": 260,
+    "h": 136,
+    "birthDate": "July 19, 1698",
+    "birthPlace": "Charles Parish, York County, Colony of Virginia",
+    "deathDate": "November 19, 1772",
+    "deathPlace": "Pittsylvania County, Colony of Virginia",
+    "occupations": [
+      "Planter (South side of Pigg River, Snow & Turkey Creeks)",
+      "Quaker (South River MM) \u2192 Baptist (1767)"
+    ],
+    "addresses": [
+      "Charles Parish, York Co. \u2192 Goochland \u2192 Lunenburg \u2192 Pittsylvania Co., VA"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1698 \u2013 1772 \u00b7 York \u2192 Pittsylvania",
+    "cardPlace": "Charles Parish \u2192 Pigg River, VA",
+    "cardDetail": "12 children with Joanna Owen",
+    "bio": "Born July 19, 1698, and baptized at Charles Church in Charles Parish, York County, Virginia (recorded verbatim in the Charles Parish Register, FHL microfilm 1033913), John Kerby married Joanna Owen in Goochland County in 1729. Moving west as Virginia's Piedmont frontier opened\u2014from Goochland (1729\u201340) to Lunenburg (1748) and the Pigg River in present-day Pittsylvania/Franklin County (1750\u201372)\u2014John and Joanna raised twelve children. Affiliated with the South River Monthly Meeting of Friends until May 16, 1767, when they joined the Baptist Church.",
+    "stories": [
+      "Primary vital certainty: Both John Kerby's July 19, 1698 birth and his Piedmont land migration along the Pigg River are documented in surviving Virginia parish and county records."
+    ],
+    "sources": [
+      {
+        "label": "Virginia Births & Christenings (Charles Parish, York, FHL #1033913) & WikiTree Kerby-43",
+        "detail": "Confirms July 19, 1698 birth to Robert Kerby & Catherine Clark; 1729 marriage; 1772 Pittsylvania death."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "robert-kerby",
+      "catherine-clarke"
+    ],
+    "spouses": [
+      "joanna-owen"
+    ],
+    "children": [
+      "david-kirby"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "joanna-owen",
+    "name": "Joanna (Owen) Kerby",
+    "shortTitle": "Joanna Owen",
+    "maidenName": "Owen",
+    "nicknames": [
+      "Owens",
+      "Johanna"
+    ],
+    "role": "Maternal 7x Great-Grandmother",
+    "generation": -9,
+    "x": 3880,
+    "y": 1040,
+    "w": 260,
+    "h": 136,
+    "birthDate": "January 3, 1713",
+    "birthPlace": "Henrico County, Colony of Virginia",
+    "deathDate": "1795",
+    "deathPlace": "Pittsylvania County, Colony of Virginia",
+    "occupations": [
+      "Piedmont Frontier Matriarch"
+    ],
+    "addresses": [
+      "Henrico \u2192 Goochland \u2192 Pittsylvania County, VA"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "1713 \u2013 1795 \u00b7 Henrico \u2192 Pittsylvania",
+    "cardPlace": "Pittsylvania County, Virginia",
+    "cardDetail": "Mother of Patriot David Kirby & 11 siblings",
+    "bio": "Born January 3, 1713, in Henrico County, Virginia to William Owens and Lydia Lansford, Joanna Owen married John Kerby in Goochland County in 1729. Over nineteen years she gave birth to twelve children, including Revolutionary War Patriot David Kirby, before passing away in Pittsylvania County in 1795.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Alberta Dennstedt, 'The Owen-Kearby-Turley Connection' (Virginia Genealogist 23, 1979) & WikiTree Owen-1155",
+        "detail": "Published scholarly treatment in Virginia Genealogist pp. 259\u2013265."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "william-owen",
+      "lydia-lansford"
+    ],
+    "spouses": [
+      "john-kerby"
+    ],
+    "children": [
+      "david-kirby"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "leonard-douthitt-tarrant",
+    "name": "Leonard Douthitt Tarrant (Revolutionary Patriot)",
+    "shortTitle": "Leonard Douthitt Tarrant",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 7x Great-Grandfather \u00b7 Revolutionary War Patriot",
+    "generation": -9,
+    "x": 4850,
+    "y": 1040,
+    "w": 285,
+    "h": 142,
+    "birthDate": "April 4, 1713 / 1714",
+    "birthPlace": "Essex County, Colony of Virginia",
+    "deathDate": "February 20, 1791",
+    "deathPlace": "Tarrant Family Cemetery, Greenville, South Carolina",
+    "occupations": [
+      "Virginia Planter & Revolutionary War Patriotic Civil Servant (DAR #A212262)"
+    ],
+    "addresses": [
+      "Essex & Henry Counties, Virginia \u2192 Greenville, South Carolina"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "isPatriot": true,
+    "confidence": "verified-primary",
+    "cardDates": "1713 \u2013 1791 \u00b7 \u2605 DAR #A212262",
+    "cardPlace": "Essex VA \u2192 Greenville, SC",
+    "cardDetail": "Patriot: Supplied troops for Guilford Courthouse",
+    "bio": "Son of Leonard Tarrant Sr. and Mary Brooke of Essex County, Virginia, Leonard Douthitt Tarrant rendered recognized Patriotic Service during the American Revolution. Public service claims establish that he furnished 375 pounds of beef to troops marching from Henry County, Virginia toward the pivotal Battle of Guilford Courthouse, and was paid by the Commonwealth on September 13, 1783 (DAR Ancestor #A212262). After his first wife Mary (mother of 8 children including Elizabeth Tarrant Kirby), he married Mary Hargrove on May 6, 1771 in Amherst County (FHL microfilm 30,273), later settling in Greenville, South Carolina.",
+    "stories": [
+      "American Revolution Honor: Marked on this parchment with a Golden Patriot Star\u2014Leonard supplied Continental and militia forces before the Battle of Guilford Courthouse (1781), while his son-in-law David Kirby swore the 1777 Henry County Oath of Allegiance!"
+    ],
+    "sources": [
+      {
+        "label": "Daughters of the American Revolution (DAR) Ancestor #A212262",
+        "detail": "Patriotic Service, Virginia: supplied 375 lbs beef for Henry County troops marching to Guilford Courthouse (paid Sep 13, 1783)."
+      },
+      {
+        "label": "Virginia Marriages, Amherst Co. (FHL #30,273) & WikiTree Tarrant-48",
+        "detail": "Parentage from 1712 Thacker will; burial in Tarrant Family Cemetery near Piedmont, Greenville, SC."
+      }
+    ],
+    "researchLeads": [
+      "Verify exact birth/maiden identity of his first wife Mary (mother of Elizabeth Tarrant, b. c. 1740\u201342)."
+    ],
+    "parents": [
+      "leonard-tarrant-sr",
+      "mary-brooke"
+    ],
+    "spouses": [],
+    "children": [
+      "elizabeth-tarrant"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "george-leech",
+    "name": "George Leech",
+    "shortTitle": "George Leech",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 7x Great-Grandfather",
+    "generation": -9,
+    "x": 5840,
+    "y": 1040,
+    "w": 255,
+    "h": 134,
+    "birthDate": "c. 1668",
+    "birthPlace": "Ballina, County Mayo, Ireland",
+    "deathDate": "c. 1741",
+    "deathPlace": "Kilglass, County Sligo, Ireland",
+    "occupations": [
+      "Anglo-Irish Landed Family (Mayo & Sligo)"
+    ],
+    "addresses": [
+      "Ballina, Co. Mayo & Kilglass, Co. Sligo, Ireland"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1668 \u2013 1741 \u00b7 Mayo \u2192 Sligo",
+    "cardPlace": "Ballina \u2192 Kilglass, Ireland",
+    "cardDetail": "Crowned early Sligo\u2013Mayo Leech progenitor",
+    "bio": "George Leech (b. c. 1668 in Ballina, County Mayo, Ireland; d. c. 1741 in Kilglass, County Sligo) married Elizabeth Nicholson and anchored the Leech family along the tidal Moy estuary between Mayo and County Sligo, documented in Burke's Landed Gentry of Great Britain and Ireland.",
+    "stories": [
+      "Notice the geography of Michael's Irish ancestors: Ballina (Co. Mayo), Castleconor, Kilglass, and Easky/Rathlee (Co. Sligo) all cluster within roughly 12 miles along Killala Bay!"
+    ],
+    "sources": [
+      {
+        "label": "Burke's Landed Gentry of Ireland & WikiTree Leech-1762",
+        "detail": "Records George Leech (c. 1668\u20131741) and wife Elizabeth Nicholson across Ballina & Kilglass."
+      }
+    ],
+    "researchLeads": [
+      "Verify Kilglass Church of Ireland vestry registers & National Archives of Ireland Registry of Deeds leases for early 1700s Leech entries."
+    ],
+    "parents": [],
+    "spouses": [
+      "elizabeth-nicholson"
+    ],
+    "children": [
+      "john-leech"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "elizabeth-nicholson",
+    "name": "Elizabeth (Nicholson) Leech",
+    "shortTitle": "Elizabeth Nicholson",
+    "maidenName": "Nicholson",
+    "nicknames": [],
+    "role": "Maternal 7x Great-Grandmother",
+    "generation": -9,
+    "x": 6180,
+    "y": 1040,
+    "w": 255,
+    "h": 134,
+    "birthDate": "c. 1669",
+    "birthPlace": "Castleconor, County Sligo, Ireland",
+    "deathDate": "c. 1733",
+    "deathPlace": "Kilglass, County Sligo, Ireland",
+    "occupations": [],
+    "addresses": [
+      "Castleconor & Kilglass, County Sligo, Ireland"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1669 \u2013 1733 \u00b7 Co. Sligo",
+    "cardPlace": "Castleconor \u2192 Kilglass, Ireland",
+    "cardDetail": "Spouse of George Leech",
+    "bio": "Elizabeth Nicholson (b. c. 1669 in Castleconor, County Sligo; d. c. 1733 in neighboring Kilglass, County Sligo) married George Leech of Ballina, connecting the Castleconor/Kilglass Nicholson and Leech families.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Nicholson-10733",
+        "detail": "Documents Castleconor birth c. 1669 and Kilglass burial c. 1733."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "george-leech"
+    ],
+    "children": [
+      "john-leech"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "robert-orme",
+    "name": "Robert Orme of County Mayo",
+    "shortTitle": "Robert Orme",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 7x Great-Grandfather",
+    "generation": -9,
+    "x": 6620,
+    "y": 1040,
+    "w": 255,
+    "h": 134,
+    "birthDate": "c. 1672 / 1680",
+    "birthPlace": "County Mayo, Ireland",
+    "deathDate": "1769",
+    "deathPlace": "County Mayo, Ireland",
+    "occupations": [
+      "County Mayo Landed Gentry"
+    ],
+    "addresses": [
+      "County Mayo, Ireland"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1680 \u2013 1769 \u00b7 Co. Mayo",
+    "cardPlace": "County Mayo, Ireland",
+    "cardDetail": "Son of James Orme & Elizabeth Barrow",
+    "bio": "Robert Orme was born circa 1672\u20131680 in County Mayo, Ireland, son of James Orme (c. 1643\u20131707, County Mayo landowner by c. 1671) and Elizabeth Barrow (c. 1650\u20131718, Cork/Mayo), and died in County Mayo in 1769. He married Elizabeth Johnston. Critical Evidentiary Caveat: While 19th-century Burke's Landed Gentry claimed his father James Orme was a younger son of William Orme & Anne Brudenell of Hanch Hall, Staffordshire, contemporary Staffordshire parish registers and stone family memorials omit James entirely\u2014so this chart stops cleanly with the verified Irish Mayo generation.",
+    "stories": [
+      "Strict Verification Standard: Rather than repeating an unverified Burke's Landed Gentry noble pedigree back to medieval Brudenell/Throckmorton/Hussey lines, this parchment transparently preserves the unproven Staffordshire claim strictly as an archival research note."
+    ],
+    "sources": [
+      {
+        "label": "WikiTree Orme-811 & Orme Name Study (Critical Primary-Evidence Review)",
+        "detail": "Documents Robert (1680\u20131769) as son of James & Elizabeth (Barrow) Orme in Co. Mayo while flagging the Staffordshire Hanch Hall Burke's pedigree as unproven."
+      }
+    ],
+    "researchLeads": [
+      "Examine National Archives Dublin Orme estate papers (Vol. 2 p. 130) to clarify James Orme's actual pre-1671 English parish origin."
+    ],
+    "parents": [],
+    "spouses": [
+      "elizabeth-johnston"
+    ],
+    "children": [
+      "mary-orme"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "elizabeth-johnston",
+    "name": "Elizabeth (Johnston) Orme",
+    "shortTitle": "Elizabeth Johnston",
+    "maidenName": "Johnston",
+    "nicknames": [],
+    "role": "Maternal 7x Great-Grandmother",
+    "generation": -9,
+    "x": 6960,
+    "y": 1040,
+    "w": 255,
+    "h": 134,
+    "birthDate": "c. 1685",
+    "birthPlace": "Ireland",
+    "deathDate": "1761",
+    "deathPlace": "County Mayo, Ireland",
+    "occupations": [],
+    "addresses": [
+      "County Mayo, Ireland"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1685 \u2013 1761 \u00b7 Co. Mayo",
+    "cardPlace": "County Mayo, Ireland",
+    "cardDetail": "Daughter of James Johnston & Elizabeth Leslie",
+    "bio": "Elizabeth Johnston (c. 1685\u20131761, daughter of James Johnston and Elizabeth Leslie) married Robert Orme of County Mayo, Ireland, becoming the mother of Mary (Orme) Leech.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Johnston-23687 & Orme-811",
+        "detail": "Records Elizabeth Johnston (1685\u20131761) and Mayo marriage to Robert Orme."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "robert-orme"
+    ],
+    "children": [
+      "mary-orme"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "david-kirby",
+    "name": "David Kirby (Kerby) \u2014 Revolutionary Patriot",
+    "shortTitle": "David Kirby",
+    "maidenName": "",
+    "nicknames": [
+      "Kerby"
+    ],
+    "role": "Maternal 6x Great-Grandfather \u00b7 Revolutionary War Patriot",
+    "generation": -8,
+    "x": 3900,
+    "y": 1420,
+    "w": 285,
+    "h": 142,
+    "birthDate": "July 14, 1738",
+    "birthPlace": "Virginia (Pittsylvania / Goochland region)",
+    "deathDate": "April 1811 (Will proved Apr 26 / May 11, 1811)",
+    "deathPlace": "Warren County, Kentucky",
+    "occupations": [
+      "Revolutionary War Patriot (DAR #A065495, SAR #95440)",
+      "Kentucky Frontier Landowner (200-Acre Grant, 1803)"
+    ],
+    "addresses": [
+      "Henry & Pittsylvania Counties, VA",
+      "Warren County, Kentucky (1800\u20131811)"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "isPatriot": true,
+    "confidence": "verified-primary",
+    "cardDates": "1738 \u2013 1811 \u00b7 \u2605 DAR #A065495",
+    "cardPlace": "Virginia \u2192 Warren Co., KY",
+    "cardDetail": "1777 Oath of Allegiance \u00b7 200-ac KY grant",
+    "bio": "Son of John Kerby and Joanna Owen, David Kirby (b. July 14, 1738, Virginia) married Elizabeth Tarrant in 1756, raising ten children. During the American Revolution, David rendered recognized Patriotic Service by swearing the Oath of Allegiance and Fidelity in Henry County, Virginia on September 13, 1777 (DAR Ancestor #A065495; SAR #95440). After the war he joined the westward migration across the Cumberland Gap into Warren County, Kentucky (appearing on the 1800 tax list and receiving a 200-acre Kentucky land grant surveyed February 17, 1803). His estate was probated in Warren County Will Book A (p. 236) on April 26, 1811, naming son Solomon.",
+    "stories": [
+      "Across the Appalachians: David Kirby's migration from Henry County, VA to Warren County, KY opened the frontier route that carried his descendants step-by-step to Missouri, Oklahoma, and Clear Lake, California!"
+    ],
+    "sources": [
+      {
+        "label": "DAR Ancestor #A065495 & SAR Membership #95440",
+        "detail": "Verifies Oath of Allegiance and Fidelity in Henry County, Virginia (13 Sep 1777)."
+      },
+      {
+        "label": "Warren County, KY Will Book A (1799\u20131813, p. 236) & Kentucky Land Grants Book 1",
+        "detail": "200-acre survey (17 Feb 1803) and estate bequest to Solomon Kerby (26 Apr 1811)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "john-kerby",
+      "joanna-owen"
+    ],
+    "spouses": [
+      "elizabeth-tarrant"
+    ],
+    "children": [
+      "solomon-kerby"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "elizabeth-tarrant",
+    "name": "Elizabeth (Tarrant) Kirby",
+    "shortTitle": "Elizabeth Tarrant",
+    "maidenName": "Tarrant",
+    "nicknames": [],
+    "role": "Maternal 6x Great-Grandmother",
+    "generation": -8,
+    "x": 4360,
+    "y": 1420,
+    "w": 265,
+    "h": 138,
+    "birthDate": "c. 1739 \u2013 1742 (June 7, 1742 / c. 1740)",
+    "birthPlace": "Virginia (Essex / Henry County)",
+    "deathDate": "April 1811",
+    "deathPlace": "Warren County, Kentucky",
+    "occupations": [
+      "Frontier Pioneer & Mother of Ten"
+    ],
+    "addresses": [
+      "Henry County, VA \u2192 Warren County, Kentucky"
+    ],
+    "lineageGroup": "direct-maternal-va",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1740 \u2013 1811 \u00b7 VA \u2192 KY",
+    "cardPlace": "Warren County, Kentucky",
+    "cardDetail": "Daughter of Patriot L.D. Tarrant \u00b7 10 children",
+    "bio": "Elizabeth Tarrant was the daughter of Virginia Revolutionary Patriot Leonard Douthitt Tarrant (DAR #A212262). Around 1756 she married fellow Patriot David Kirby; together they raised ten children (Jesse, Leonard Tarrant, Solomon, Agnes, Sarah, Asa, Samuel L., Elizabeth, Zeporah, and Josiah Isaiah) and crossed into Warren County, Kentucky, where both passed in April 1811.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "SAR Application #95440 & WikiTree Tarrant-7",
+        "detail": "Connects father Leonard Douthitt Tarrant, husband David Kirby, and son Solomon Kerby."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "leonard-douthitt-tarrant"
+    ],
+    "spouses": [
+      "david-kirby"
+    ],
+    "children": [
+      "solomon-kerby"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "john-leech",
+    "name": "John Leech",
+    "shortTitle": "John Leech",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 6x Great-Grandfather",
+    "generation": -8,
+    "x": 6200,
+    "y": 1420,
+    "w": 260,
+    "h": 136,
+    "birthDate": "c. 1694",
+    "birthPlace": "County Sligo / Mayo, Ireland",
+    "deathDate": "c. 1770",
+    "deathPlace": "Ireland",
+    "occupations": [
+      "Irish Gentry Householder"
+    ],
+    "addresses": [
+      "Killala Bay / Sligo\u2013Mayo Border, Ireland"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1694 \u2013 1770 \u00b7 Ireland",
+    "cardPlace": "Co. Mayo / Co. Sligo, Ireland",
+    "cardDetail": "Father of Robert Leech of Frankfort & Rinroe",
+    "bio": "John Leech (c. 1694\u20131770), son of George Leech and Elizabeth Nicholson of Ballina and Kilglass, married Mary Orme of County Mayo. Together they became parents of Robert Leech of Frankfort and Rinroe, County Sligo.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Leech-1047 & Burke's Landed Gentry of Ireland",
+        "detail": "Connects George Leech (1668\u20131741) \u2192 John Leech \u2192 Robert Leech."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "george-leech",
+      "elizabeth-nicholson"
+    ],
+    "spouses": [
+      "mary-orme"
+    ],
+    "children": [
+      "robert-leech"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "mary-orme",
+    "name": "Mary (Orme) Leech",
+    "shortTitle": "Mary Orme",
+    "maidenName": "Orme",
+    "nicknames": [],
+    "role": "Maternal 6x Great-Grandmother",
+    "generation": -8,
+    "x": 6580,
+    "y": 1420,
+    "w": 260,
+    "h": 136,
+    "birthDate": "c. 1715 \u2013 1716",
+    "birthPlace": "County Mayo, Ireland",
+    "deathDate": "December 10, 1796",
+    "deathPlace": "Frankford, Ballyboy, County Offaly, Ireland",
+    "occupations": [],
+    "addresses": [
+      "County Mayo \u2192 Frankford, Ballyboy, Co. Offaly, Ireland"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1716 \u2013 1796 \u00b7 Mayo \u2192 Offaly",
+    "cardPlace": "Frankford, County Offaly, Ireland",
+    "cardDetail": "Daughter of Robert Orme & Elizabeth Johnston",
+    "bio": "Mary Orme (c. 1716\u20131796), daughter of Robert Orme and Elizabeth Johnston of County Mayo, married John Leech and died on December 10, 1796 at Frankford, Ballyboy, County Offaly (formerly King's County), Ireland.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Orme-570",
+        "detail": "Records Co. Mayo origin, marriage to John Leech, and Dec 10, 1796 death in Frankford, Co. Offaly."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "robert-orme",
+      "elizabeth-johnston"
+    ],
+    "spouses": [
+      "john-leech"
+    ],
+    "children": [
+      "robert-leech"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "solomon-kerby",
+    "name": "Solomon Kerby (Kirby)",
+    "shortTitle": "Solomon Kerby",
+    "maidenName": "",
+    "nicknames": [
+      "Kirby"
+    ],
+    "role": "Maternal 5x Great-Grandfather",
+    "generation": -7,
+    "x": 3940,
+    "y": 1800,
+    "w": 265,
+    "h": 138,
+    "birthDate": "1762 \u2013 1763",
+    "birthPlace": "Pittsylvania County, Colony of Virginia",
+    "deathDate": "May 16, 1816",
+    "deathPlace": "Alvaton, Warren County, Kentucky",
+    "occupations": [
+      "Kentucky Frontier Farmer (Warren County 1792 Tax List & 1810 Census)"
+    ],
+    "addresses": [
+      "Pittsylvania Co., VA \u2192 Alvaton, Warren Co., KY (1792\u20131816)"
+    ],
+    "lineageGroup": "direct-maternal-frontier",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1763 \u2013 1816 \u00b7 VA \u2192 Alvaton, KY",
+    "cardPlace": "Warren County, Kentucky",
+    "cardDetail": "1810 KY Census \u00b7 Warren Will Book A",
+    "bio": "Born c. 1763 in Pittsylvania County, Virginia to David Kirby and Elizabeth Tarrant, Solomon Kerby settled in Warren County, Kentucky by 1792\u2014the year Kentucky achieved statehood\u2014and married Frances Ellison in Alvaton in 1794. Enumerated in the 1810 U.S. Census for Warren County and bequeathed a share of his father's estate on April 26, 1811 (Will Book A, p. 236), Solomon left eight documented children (recorded by granddaughter Martha Elizabeth 'Mat' Kerby in 1934), including Agnes (b. 1808).",
+    "stories": [
+      "Family Memory Keeper: Solomon's granddaughter Martha Elizabeth 'Mat' Kerby preserved their eight children's names and birth years in 'Aunt Mat's Family Tree' (published 1934)."
+    ],
+    "sources": [
+      {
+        "label": "1810 U.S. Census (Warren Co., KY, p. 257) & Warren Will Book A p. 236",
+        "detail": "Confirms Solomon Kerby as heir of David Kirby and head of household in 1810."
+      },
+      {
+        "label": "Janet Galford Alexander, 'Aunt Mat's Family Tree' (1934) & WikiTree Kerby-148",
+        "detail": "Documents marriage to Frances Ellison (1794) and daughter Agnes Kirby (b. 1808)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "david-kirby",
+      "elizabeth-tarrant"
+    ],
+    "spouses": [
+      "frances-ellison"
+    ],
+    "children": [
+      "agnes-kirby"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "frances-ellison",
+    "name": "Frances (Ellison) Kerby",
+    "shortTitle": "Frances Ellison",
+    "maidenName": "Ellison",
+    "nicknames": [],
+    "role": "Maternal 5x Great-Grandmother",
+    "generation": -7,
+    "x": 4320,
+    "y": 1800,
+    "w": 260,
+    "h": 136,
+    "birthDate": "c. 1774 (est.)",
+    "birthPlace": "Virginia / Kentucky Frontier",
+    "deathDate": "1815",
+    "deathPlace": "Alvaton, Warren County, Kentucky",
+    "occupations": [],
+    "addresses": [
+      "Alvaton, Warren County, Kentucky"
+    ],
+    "lineageGroup": "direct-maternal-frontier",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "d. 1815 \u00b7 Alvaton, KY",
+    "cardPlace": "Warren County, Kentucky",
+    "cardDetail": "m. Solomon Kerby 1794 \u00b7 Mother of 8",
+    "bio": "Frances Ellison married Solomon Kerby in 1794 in Alvaton, Warren County, Kentucky. Together they raised eight children (David Robert, Nancy Polly, Asa R., William, Solomon II, Agnes, Wade Hampton, and Ann) before she died in 1815.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Ellison-31 & Kerby-148",
+        "detail": "Records 1794 Warren County marriage and 1815 death in Alvaton, KY."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "solomon-kerby"
+    ],
+    "children": [
+      "agnes-kirby"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "robert-leech",
+    "name": "Robert Leech of Rinroe",
+    "shortTitle": "Robert Leech",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 5x Great-Grandfather",
+    "generation": -7,
+    "x": 6200,
+    "y": 1800,
+    "w": 260,
+    "h": 136,
+    "birthDate": "1748",
+    "birthPlace": "Frankfort, County Sligo, Ireland",
+    "deathDate": "1823",
+    "deathPlace": "Rinroe, County Sligo, Ireland",
+    "occupations": [
+      "County Sligo Gentleman Farmer (Rinroe Townland)"
+    ],
+    "addresses": [
+      "Frankfort & Rinroe, County Sligo, Ireland"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "1748 \u2013 1823 \u00b7 Co. Sligo",
+    "cardPlace": "Frankfort & Rinroe, Sligo, Ireland",
+    "cardDetail": "Father of Anne Leech Atkinson",
+    "bio": "Born in 1748 in Frankfort, County Sligo, Ireland to John Leech and Mary Orme, Robert Leech lived at Rinroe townland near Killala Bay along the Sligo\u2013Mayo border, where he died in 1823. With his wife Julia Burke, he was the father of Anne Leech (who married Phillip Atkinson Sr. in 1811).",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Leech-375 & Leech-374",
+        "detail": "Records birth (1748, Frankfort), Rinroe residence, and 1823 death in County Sligo."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "john-leech",
+      "mary-orme"
+    ],
+    "spouses": [
+      "julia-burke"
+    ],
+    "children": [
+      "anne-leech"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "julia-burke",
+    "name": "Julia (Burke) Leech",
+    "shortTitle": "Julia Burke",
+    "maidenName": "Burke",
+    "nicknames": [
+      "Juila"
+    ],
+    "role": "Maternal 5x Great-Grandmother",
+    "generation": -7,
+    "x": 6580,
+    "y": 1800,
+    "w": 255,
+    "h": 134,
+    "birthDate": "c. 1753",
+    "birthPlace": "Ireland (County Sligo / Mayo)",
+    "deathDate": "Unrecorded",
+    "deathPlace": "County Sligo, Ireland (est.)",
+    "occupations": [],
+    "addresses": [
+      "Rinroe, County Sligo, Ireland"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "b. c. 1753 \u00b7 Co. Sligo",
+    "cardPlace": "Rinroe, Sligo, Ireland",
+    "cardDetail": "Mother of Anne Leech Atkinson",
+    "bio": "Julia Burke (b. c. 1753 in Ireland) married Robert Leech of Frankfort and Rinroe, County Sligo, and became the mother of Anne Leech (b. c. 1782).",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Burke-9058",
+        "detail": "Documents marriage to Robert Leech (1748\u20131823) in County Sligo."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "robert-leech"
+    ],
+    "children": [
+      "anne-leech"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "obediah-hudson",
+    "name": "Obediah H. Hudson",
+    "shortTitle": "Obediah H. Hudson",
+    "maidenName": "",
+    "nicknames": [
+      "Obadiah"
+    ],
+    "role": "Maternal 4x Great-Grandfather",
+    "generation": -6,
+    "x": 3760,
+    "y": 2180,
+    "w": 265,
+    "h": 138,
+    "birthDate": "March 18, 1782",
+    "birthPlace": "Tennessee (then western North Carolina frontier)",
+    "deathDate": "May 18, 1857 (Age 75)",
+    "deathPlace": "Livonia, Putnam County, Missouri (Mitchell Cemetery)",
+    "occupations": [
+      "Frontier Farmer & Pioneer (TN \u2192 KY/MO)"
+    ],
+    "addresses": [
+      "Tennessee \u2192 Missouri (Putnam County)"
+    ],
+    "lineageGroup": "direct-maternal-frontier",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1782 \u2013 1857 \u00b7 TN \u2192 Putnam Co., MO",
+    "cardPlace": "Livonia, Putnam Co., Missouri",
+    "cardDetail": "Bur. Mitchell Cemetery \u00b7 Father of Louisa Jane",
+    "bio": "Born March 18, 1782, in Tennessee, Obediah H. Hudson married Agnes Kirby in 1822 and settled along Missouri's northern border in Putnam County. Father of Louisa Jane Hudson Ewing and Dillion Burch 'Dellia' Prince (1830\u20131910), Obediah died May 18, 1857, and rests at Mitchell Cemetery in Livonia, Putnam County, Missouri (near the Iowa line where his daughter Louisa and Jonathan Nathan Ewing lived in 1850).",
+    "stories": [
+      "Namesake Trail: Louisa Jane Hudson named her second son Obediah Hudson Ewing (b. 1852) after her father\u2014a classic 19th-century generational anchor across Appanoose Co., Iowa and Putnam Co., Missouri."
+    ],
+    "sources": [
+      {
+        "label": "Find a Grave (Mitchell Cemetery, Livonia, MO) & WikiTree Hudson-10726",
+        "detail": "Confirms exact birth (18 Mar 1782, TN), marriage to Agnes Kirby (1822), and death (18 May 1857)."
+      }
+    ],
+    "researchLeads": [
+      "Inspect Putnam County, MO probate packets & 1850 Census to document Louisa Jane alongside her siblings directly."
+    ],
+    "parents": [],
+    "spouses": [
+      "agnes-kirby"
+    ],
+    "children": [
+      "louisa-jane-hudson"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "agnes-kirby",
+    "name": "Agnes (Kirby) Hudson",
+    "shortTitle": "Agnes Kirby",
+    "maidenName": "Kirby",
+    "nicknames": [
+      "Kerby"
+    ],
+    "role": "Maternal 4x Great-Grandmother",
+    "generation": -6,
+    "x": 4140,
+    "y": 2180,
+    "w": 265,
+    "h": 138,
+    "birthDate": "May 19, 1808",
+    "birthPlace": "Warren County, Kentucky",
+    "deathDate": "May 26, 1878 (Age 70)",
+    "deathPlace": "Putnam County, Missouri (Mitchell Cemetery)",
+    "occupations": [
+      "Missouri Frontier Pioneer Mother"
+    ],
+    "addresses": [
+      "Alvaton, Warren Co., KY \u2192 Putnam Co., Missouri"
+    ],
+    "lineageGroup": "direct-maternal-frontier",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "1808 \u2013 1878 \u00b7 KY \u2192 Putnam Co., MO",
+    "cardPlace": "Putnam County, Missouri",
+    "cardDetail": "Daughter of Solomon Kerby & Frances Ellison",
+    "bio": "Born May 19, 1808, in Warren County, Kentucky to Solomon Kerby and Frances Ellison, Agnes Kirby lost both parents by age eight. She married Obediah H. Hudson in 1822, settled in Putnam County, Missouri, raised Louisa Jane (b. 1829) and Dillion Burch 'Dellia' (b. 1830), and died May 26, 1878.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Find a Grave & WikiTree Kirby-6063",
+        "detail": "Confirms Warren Co., KY birth (19 May 1808) and Putnam Co., MO burial (May 1878)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "solomon-kerby",
+      "frances-ellison"
+    ],
+    "spouses": [
+      "obediah-hudson"
+    ],
+    "children": [
+      "louisa-jane-hudson"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "phillip-atkinson-sr",
+    "name": "Phillip Atkinson (Sr.)",
+    "shortTitle": "Phillip Atkinson Sr.",
+    "maidenName": "",
+    "nicknames": [
+      "Philip"
+    ],
+    "role": "Maternal 4x Great-Grandfather",
+    "generation": -6,
+    "x": 5780,
+    "y": 2180,
+    "w": 265,
+    "h": 138,
+    "birthDate": "c. 1783",
+    "birthPlace": "County Sligo, Ireland",
+    "deathDate": "October 21, 1849",
+    "deathPlace": "Brimfield Township, Peoria County, Illinois",
+    "occupations": [
+      "Irish 'Gentleman' Emigrant (1834 NY Ship List)",
+      "Illinois Pioneer Landowner (80 Acres, Peoria Co., 1840)"
+    ],
+    "addresses": [
+      "Easky / Rathlee, Co. Sligo, Ireland \u2192 Brimfield, Peoria Co., IL"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1783 \u2013 1849 \u00b7 Sligo \u2192 Peoria, IL",
+    "cardPlace": "Easky, Sligo \u2192 Brimfield, IL",
+    "cardDetail": "1834 Ship 'Howard' \u00b7 80-ac IL homestead",
+    "bio": "Born c. 1783 in Easky, County Sligo, Ireland (son of Lewis Atkinson [b. c. 1755] and a mother believed to be Burke), Phillip Atkinson married Anne Leech on May 15, 1811 under a Killala & Achonry Diocese marriage bond. After raising six sons in County Sligo, Phillip emigrated on the ship Howard from Liverpool, arriving in New York on March 4, 1834 (listed on NARA M237 as age 50, 'Gentleman'). On October 10, 1840, he and sons Lewis and Charles acquired 80 acres in Harkness/Brimfield Precinct, Peoria County, Illinois, where he died October 21, 1849.",
+    "stories": [
+      "Ship Howard Passenger Record (Mar 4, 1834): While later Chicago grandson Edwin's California migration went west by rail and telegraph, the Atkinson journey began aboard sailing vessels out of Liverpool and Halifax into 1834 New York Harbor."
+    ],
+    "sources": [
+      {
+        "label": "NARA M237 New York Passenger Lists (4 Mar 1834, Ship Howard) & 1840 Census Peoria IL",
+        "detail": "Confirms arrival age 50 ('Gentleman') and Harkness Precinct homestead."
+      },
+      {
+        "label": "Ireland Diocesan Marriage License Bonds (Killala & Achonry, 15 May 1811) & WikiTree Atkinson-3577",
+        "detail": "Documents marriage to Anne Leech and Oct 21, 1849 Illinois death."
+      }
+    ],
+    "researchLeads": [
+      "Trace Lewis Atkinson (b. c. 1755, Ireland/Scotland) in 18th-century Sligo/Mayo leases & Hearth Money Rolls."
+    ],
+    "parents": [],
+    "spouses": [
+      "anne-leech"
+    ],
+    "children": [
+      "dr-philip-atkinson"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "anne-leech",
+    "name": "Anne (Leech) Atkinson",
+    "shortTitle": "Anne Leech",
+    "maidenName": "Leech",
+    "nicknames": [
+      "Ann"
+    ],
+    "role": "Maternal 4x Great-Grandmother",
+    "generation": -6,
+    "x": 6160,
+    "y": 2180,
+    "w": 265,
+    "h": 138,
+    "birthDate": "c. 1782",
+    "birthPlace": "Rinroe, County Sligo, Ireland",
+    "deathDate": "1839",
+    "deathPlace": "Brimfield, Peoria County, Illinois",
+    "occupations": [
+      "Irish Pioneer Mother of Six Sons"
+    ],
+    "addresses": [
+      "Rinroe & Easky, Co. Sligo \u2192 Brimfield, Peoria Co., IL"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1782 \u2013 1839 \u00b7 Sligo \u2192 Brimfield, IL",
+    "cardPlace": "Brimfield, Peoria County, Illinois",
+    "cardDetail": "1811 Killala Marriage Bond \u00b7 6 sons",
+    "bio": "Anne Leech (b. c. 1782 at Rinroe, County Sligo, daughter of Robert Leech and Julia Burke) married Phillip Atkinson in the Killala & Achonry Diocese on May 15, 1811. She raised six sons in County Sligo\u2014John, Robert, Lewis, Charles, and young Philip\u2014before joining her family on the Illinois prairie in Peoria County, where she died in 1839.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Ireland Diocesan & Prerogative Marriage Bonds (1811) & WikiTree Leech-374",
+        "detail": "Confirms Killala & Achonry marriage bond (15 May 1811) and Brimfield, IL passing (1839)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "robert-leech",
+      "julia-burke"
+    ],
+    "spouses": [
+      "phillip-atkinson-sr"
+    ],
+    "children": [
+      "dr-philip-atkinson"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "henry-francis-campbell",
+    "name": "Henry Francis Campbell",
+    "shortTitle": "Henry Francis Campbell",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal 4x Great-Grandfather",
+    "generation": -6,
+    "x": 6760,
+    "y": 2180,
+    "w": 265,
+    "h": 138,
+    "birthDate": "1794",
+    "birthPlace": "Kilglass, County Sligo, Ireland",
+    "deathDate": "July 30, 1877 (Age 83)",
+    "deathPlace": "Bradford, Simcoe County, Ontario, Canada",
+    "occupations": [
+      "Irish Emigrant to Upper Canada (Ontario)"
+    ],
+    "addresses": [
+      "Kilglass, Co. Sligo \u2192 Bradford, Simcoe Co., Ontario, Canada"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1794 \u2013 1877 \u00b7 Sligo \u2192 Ontario",
+    "cardPlace": "Bradford, Simcoe Co., Ontario",
+    "cardDetail": "Ontario Death Reg. \u00b7 Father of Lucy Campbell",
+    "bio": "Henry Francis Campbell was born in 1794 in Kilglass, County Sligo, Ireland, and married English-born Lucinda Leach in County Sligo in 1824. After raising daughter Lucy (b. 1827) in Kilglass, Henry emigrated to North America, settling in Bradford, Simcoe County, Ontario, Canada, where he passed away on July 30, 1877.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Ontario Deaths 1869\u20131937 (FHL #1853222) & Find a Grave (WikiTree Campbell-35094)",
+        "detail": "Confirms 1794 birth, Kilglass roots, and July 30, 1877 death in Bradford, Ontario."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "lucinda-leach"
+    ],
+    "children": [
+      "lucy-campbell"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "lucinda-leach",
+    "name": "Lucinda (Leach) Campbell",
+    "shortTitle": "Lucinda Leach",
+    "maidenName": "Leach",
+    "nicknames": [],
+    "role": "Maternal 4x Great-Grandmother",
+    "generation": -6,
+    "x": 7140,
+    "y": 2180,
+    "w": 265,
+    "h": 138,
+    "birthDate": "Christened May 11, 1806",
+    "birthPlace": "Campton, Bedfordshire, England",
+    "deathDate": "August 27, 1874 (Age 68)",
+    "deathPlace": "Traverse City, Grand Traverse County, Michigan",
+    "occupations": [
+      "English-Born Emigrant (England \u2192 Ireland \u2192 North America)"
+    ],
+    "addresses": [
+      "Campton, Bedfordshire \u2192 Co. Sligo \u2192 Ontario \u2192 Traverse City, MI"
+    ],
+    "lineageGroup": "direct-maternal-ireland",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1806 \u2013 1874 \u00b7 England \u2192 Michigan",
+    "cardPlace": "Bedfordshire \u2192 Traverse City, MI",
+    "cardDetail": "1806 Campton Christening \u00b7 m. Henry Campbell",
+    "bio": "Lucinda Leach was christened May 11, 1806, in Campton, Bedfordshire, England (England Births & Christenings). She married Henry Francis Campbell in County Sligo, Ireland in 1824, crossed the Atlantic with family, and died August 27, 1874, in Traverse City, Grand Traverse County, Michigan.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "England Births & Christenings (1538\u20131975) & Find a Grave (WikiTree Leach-5453)",
+        "detail": "Confirms May 11, 1806 Campton, Bedfordshire christening and 1874 Traverse City burial."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "henry-francis-campbell"
+    ],
+    "children": [
+      "lucy-campbell"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "jonathan-nathan-ewing",
+    "name": "Jonathan Nathan \"John\" Ewing",
+    "shortTitle": "Jonathan \"John\" Ewing",
+    "maidenName": "",
+    "nicknames": [
+      "John",
+      "Jonathan L.",
+      "Jno W."
+    ],
+    "role": "Maternal 3x Great-Grandfather",
+    "generation": -5,
+    "x": 3580,
+    "y": 2560,
+    "w": 275,
+    "h": 140,
+    "birthDate": "February 22, 1822",
+    "birthPlace": "Virginia (now West Virginia)",
+    "deathDate": "October 5, 1912 (Age 90)",
+    "deathPlace": "Lake County, California (Buried Upper Lake Cemetery)",
+    "occupations": [
+      "Western Pioneer Farmer (WV \u2192 IA \u2192 MO \u2192 OK \u2192 Lake Co., CA)"
+    ],
+    "addresses": [
+      "Caldwell, Appanoose Co., Iowa (1850 Census)",
+      "Jackson County, Missouri (1870 Census)",
+      "Kickapoo, Lincoln Co., Oklahoma (1900 Census)",
+      "Upper Lake, Lake County, CA (burial)"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1822 \u2013 1912 \u00b7 WV \u2192 Upper Lake",
+    "cardPlace": "WV \u2192 IA \u2192 MO \u2192 Upper Lake, CA",
+    "cardDetail": "Pioneer father of 11 \u00b7 Bur. Upper Lake",
+    "bio": "Born February 22, 1822 in western Virginia (present West Virginia), Jonathan Nathan 'John' Ewing married Louisa Jane Hudson in 1848. Federal censuses chart an epic 19th-century westward odyssey across the American heartland: 1850 in Caldwell, Appanoose County, Iowa (bordering Putnam Co., MO), 1870 in Jackson County, Missouri, and 1900 with son Beza Leel in Kickapoo, Oklahoma\u2014finally joining daughters in Lake County, California, where he passed on October 5, 1912, at age 90, buried at Upper Lake Cemetery.",
+    "stories": [
+      "Five States in Ninety Years: Jonathan and Louisa raised eleven children along the Iowa\u2013Missouri\u2013Oklahoma frontier before resting beside Lake County pioneers at Upper Lake."
+    ],
+    "sources": [
+      {
+        "label": "1850/1870/1900 U.S. Federal Censuses & Upper Lake Cemetery / WikiTree Ewing-5123",
+        "detail": "Documents exact Feb 22, 1822 \u2013 Oct 5, 1912 lifespan, 11 children, and census household progression."
+      }
+    ],
+    "researchLeads": [
+      "Pull Oct 1912 Lake County CA death certificate to uncover Jonathan Nathan Ewing's parents in Virginia/West Virginia."
+    ],
+    "parents": [],
+    "spouses": [
+      "louisa-jane-hudson"
+    ],
+    "children": [
+      "mary-delilah-ewing"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "louisa-jane-hudson",
+    "name": "Louisa Jane (Hudson) Ewing",
+    "shortTitle": "Louisa Jane Hudson",
+    "maidenName": "Hudson",
+    "nicknames": [
+      "Jane"
+    ],
+    "role": "Maternal 3x Great-Grandmother",
+    "generation": -5,
+    "x": 3960,
+    "y": 2560,
+    "w": 270,
+    "h": 140,
+    "birthDate": "November 1829",
+    "birthPlace": "Missouri (Putnam County frontier)",
+    "deathDate": "1905",
+    "deathPlace": "Lake County, California (Buried Upper Lake Cemetery)",
+    "occupations": [
+      "Pioneer Homemaker & Mother of Eleven"
+    ],
+    "addresses": [
+      "Appanoose Co., IA (1850) \u2192 Jackson Co., MO (1870) \u2192 Upper Lake, CA"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "1829 \u2013 1905 \u00b7 MO \u2192 Upper Lake",
+    "cardPlace": "Missouri \u2192 Upper Lake, CA",
+    "cardDetail": "Find a Grave #229912737 \u00b7 Mother of 11",
+    "bio": "Born November 1829 in Missouri and connected in compiled genealogies to Obediah H. Hudson and Agnes Kirby of adjacent Putnam County, Missouri, Louisa Jane Hudson married Jonathan Nathan Ewing in 1848. Together they raised eleven children\u2014Mary Delilah, Allen Ralph, Obediah Hudson, Jane, Lucretia, Beza Leel, George Franklin, Jonathan, Nancy Ellen, Joanna, and William\u2014and migrated west to California, where she died in 1905 and was buried in Upper Lake Cemetery.",
+    "stories": [
+      "Archival Verification Note: Geography (bordering Putnam MO / Appanoose IA), exact dates, and naming her second son Obediah Hudson Ewing align strongly; locating a Putnam County MO probate record remains an open confirmatory step."
+    ],
+    "sources": [
+      {
+        "label": "Find a Grave #229912737 (Upper Lake) & 1850/1870 U.S. Censuses (WikiTree Hudson-17197)",
+        "detail": "Confirms Nov 1829 Missouri birth, 1850 Iowa & 1870 Missouri households, and 1905 Upper Lake burial."
+      }
+    ],
+    "researchLeads": [
+      "Check Putnam County MO probate files for Obediah H. Hudson (1857) naming heir Louisa Jane Ewing."
+    ],
+    "parents": [
+      "obediah-hudson",
+      "agnes-kirby"
+    ],
+    "spouses": [
+      "jonathan-nathan-ewing"
+    ],
+    "children": [
+      "mary-delilah-ewing"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "dr-philip-atkinson",
+    "name": "Dr. Philip Atkinson, Ph.D.",
+    "shortTitle": "Dr. Philip Atkinson",
+    "maidenName": "",
+    "nicknames": [
+      "Phillip"
+    ],
+    "role": "Maternal 3x Great-Grandfather \u00b7 Author & Physicist",
+    "generation": -5,
+    "x": 6160,
+    "y": 2560,
+    "w": 290,
+    "h": 144,
+    "birthDate": "June 15, 1826",
+    "birthPlace": "Rathlee House, Easky, County Sligo, Ireland",
+    "deathDate": "October 13, 1898 (Age 72)",
+    "deathPlace": "Chicago, Cook County, Illinois",
+    "occupations": [
+      "Ph.D., Knox College, Galesburg, IL (A.B. 1853, Ph.D. June 27, 1884)",
+      "Published Author & Electrical Scientist (Chicago)",
+      "Educator & Natural Philosophy Lecturer"
+    ],
+    "addresses": [
+      "Rathlee, Co. Sligo \u2192 Peoria & Galesburg, IL \u2192 Chicago, IL"
+    ],
+    "lineageGroup": "direct-maternal-midwest",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1826 \u2013 1898 \u00b7 Ireland \u2192 Chicago",
+    "cardPlace": "Knox College \u2192 Chicago, Illinois",
+    "cardDetail": "Ph.D. \u00b7 Author of 19th-c. Electricity Books",
+    "bio": "Born June 15, 1826 at Rathlee, County Sligo, Ireland to Phillip Atkinson Sr. and Anne Leech, young Philip sailed from Halifax, Nova Scotia aboard the Brig Henrietta, arriving in New York on June 14, 1834\u2014the eve of his eighth birthday. Growing up on the Illinois prairie, he declared U.S. citizenship in Knox County in April 1853, graduated from Knox College in June 1853, married fellow Sligo native Lucy Campbell on August 25, 1853 in Peoria County (License #2506), and earned his Doctor of Philosophy from Knox College on June 27, 1884. Settling in Chicago with three sons and three daughters, Dr. Atkinson authored widely read textbooks introducing Gilded-Age Americans to modern electricity\u2014including 'Elements of Static Electricity' (1887), 'Elements of Electric Lighting,' 'Dynamic Electricity and Magnetism,' and 'Electricity for Everybody' (1895).",
+    "stories": [
+      "An Irish Immigrant Boy Who Mapped Electricity: One day before turning eight in 1834 he stepped off the Brig Henrietta onto Manhattan's piers; fifty years later, the Chicago Tribune celebrated his Knox College Ph.D. and pioneering textbooks on electric lighting and dynamos.",
+      "California Connection: His son Edwin Victor Atkinson brought the family name west to the San Francisco Chronicle by 1887!"
+    ],
+    "sources": [
+      {
+        "label": "Chicago Tribune (27 Jun 1884) & The Pantagraph, Bloomington IL (9 Nov 1898, via WikiTree Atkinson-3587)",
+        "detail": "Confirms Knox College Ph.D. and career; Cook County Death Record #96 (13 Oct 1898, FHL #1033053)."
+      },
+      {
+        "label": "Open Library & Google Books \u2014 Works by Philip Atkinson (1887\u20131895)",
+        "detail": "Verifies authored volumes including 'Elements of Static Electricity' (1887) and 'Electricity for Everybody' (1895)."
+      },
+      {
+        "label": "Illinois Statewide Marriage Index (Peoria Co. Vol. I p. 290, Lic. #2506) & Brig Henrietta List (1834)",
+        "detail": "Documents marriage to Lucy Campbell (25 Aug 1853) and 1834 NY arrival."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "phillip-atkinson-sr",
+      "anne-leech"
+    ],
+    "spouses": [
+      "lucy-campbell"
+    ],
+    "children": [
+      "edwin-victor-atkinson"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "lucy-campbell",
+    "name": "Lucy (Campbell) Atkinson",
+    "shortTitle": "Lucy Campbell",
+    "maidenName": "Campbell",
+    "nicknames": [],
+    "role": "Maternal 3x Great-Grandmother",
+    "generation": -5,
+    "x": 6560,
+    "y": 2560,
+    "w": 270,
+    "h": 140,
+    "birthDate": "April 23, 1827",
+    "birthPlace": "Kilglass, County Sligo, Ireland",
+    "deathDate": "September 8, 1911 (Age 84)",
+    "deathPlace": "Chicago, Cook County, Illinois (Rosehill Cemetery)",
+    "occupations": [
+      "Matriarch of Six Children (Chicago, IL)"
+    ],
+    "addresses": [
+      "Pekin, Tazewell Co. (1850) \u2192 Worth Twp (1860) \u2192 15th Ward, Chicago (1870+)"
+    ],
+    "lineageGroup": "direct-maternal-midwest",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1827 \u2013 1911 \u00b7 Sligo \u2192 Chicago",
+    "cardPlace": "Kilglass \u2192 Rosehill, Chicago",
+    "cardDetail": "Find a Grave #188028156 \u00b7 m. Dr. Philip Atkinson",
+    "bio": "Born April 23, 1827 in Kilglass, County Sligo, Ireland (the parish right beside Easky/Rathlee!) to Henry Francis Campbell and Lucinda Leach, Lucy Campbell appeared in Pekin, Illinois by 1850 and married Dr. Philip Atkinson in Peoria County on August 25, 1853. Censuses track their household in Worth Township (1860) and Chicago (1870+), where they raised six children including Edwin Victor. She died September 8, 1911 in Chicago and rests at Rosehill Cemetery.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Cook County Deaths (FHL #1287611), 1850\u20131870 IL Censuses & Find a Grave #188028156 (WikiTree Campbell-13394)",
+        "detail": "Confirms Kilglass birth, 1853 Peoria marriage, and 1911 Rosehill Cemetery burial."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "henry-francis-campbell",
+      "lucinda-leach"
+    ],
+    "spouses": [
+      "dr-philip-atkinson"
+    ],
+    "children": [
+      "edwin-victor-atkinson"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "house-marota",
+    "isHouse": true,
+    "name": "House of Marota",
+    "shortTitle": "House of Marota",
+    "maidenName": "",
+    "nicknames": [
+      "Calabrian Roots"
+    ],
+    "role": "Ancestral Origin \u00b7 Marota Lineage",
+    "generation": -4,
+    "x": 880,
+    "y": 2980,
+    "w": 310,
+    "h": 144,
+    "birthDate": "19th Century \u2013 Early 20th c.",
+    "birthPlace": "Calabria, Southern Italy",
+    "deathDate": "",
+    "deathPlace": "North Beach & Russian Hill, San Francisco",
+    "occupations": [
+      "Immigrant Pioneers",
+      "San Francisco Trades"
+    ],
+    "addresses": [
+      "Kearny & Green Sts, North Beach, SF",
+      "2035 Larkin St, Russian Hill, SF"
+    ],
+    "lineageGroup": "horizon-italy",
+    "isDirectLine": false,
+    "confidence": "surname-heritage",
+    "cardDates": "19th \u2013 20th c. \u00b7 Calabria \u2192 SF",
+    "cardPlace": "Calabria, Italy",
+    "cardDetail": "Calabrian grandparents of Cecilia Marota Cadelago",
+    "bio": "The Marota branch connected to the Cadelago family traces its Italian roots to Calabria. In her 2026 obituary, Cecilia Marota Cadelago recalled growing up in a bustling, multi-generational Italian-American household on Larkin Street in San Francisco alongside her beloved mother and Calabrian grandparents. Her parents, Ferdinando and Theresa Marota, first settled at Kearny and Green Streets in North Beach before establishing the longtime Marota family home at 2035 Larkin Street.",
+    "stories": [
+      "Cecilia remembered an era when three generations filled the flat on Larkin Street and Italian hospitality anchored every Sunday table.",
+      "Her brother Nicholas V. Marota was born right in the heart of North Beach at Kearny and Green in January 1923."
+    ],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Cecilia Marota Cadelago Obituary (2026)",
+        "detail": "Explicitly cites her upbringing with her mother and \"Calabrasi grandparents\" and the large family flat on Larkin Street."
+      },
+      {
+        "label": "Dignity Memorial \u2014 Nicholas V. Marota Obituary (2018)",
+        "detail": "Confirms birth at Kearny & Green Streets in North Beach to Ferdinando and Theresa Marota."
+      }
+    ],
+    "researchLeads": [
+      "Search 1920 & 1930 U.S. Federal Censuses for Ferdinando/Fred Marota on Larkin or Green Streets to identify the exact Calabrian comune.",
+      "Check San Francisco passenger arrival manifests and WWII draft registrations for Ferdinando Marota."
+    ],
+    "parents": [],
+    "spouses": [],
+    "children": [
+      "fernando-marota",
+      "theresa-marota"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "house-cadelago",
+    "isHouse": true,
+    "name": "House of Cadelago",
+    "shortTitle": "House of Cadelago",
+    "maidenName": "",
+    "nicknames": [
+      "C\u00e0 del Lago",
+      "Ligurian Line"
+    ],
+    "role": "Patrilineal Ancestral Horizon",
+    "generation": -4,
+    "x": 1600,
+    "y": 2980,
+    "w": 320,
+    "h": 146,
+    "birthDate": "Documented by 1747",
+    "birthPlace": "Genova & Levanto (Lizza), Liguria, Italy",
+    "deathDate": "",
+    "deathPlace": "Liguria \u2192 California & Argentina",
+    "occupations": [
+      "Genoese Burghers & Writers",
+      "Ligurian Villagers",
+      "Resistance Partisans"
+    ],
+    "addresses": [
+      "Vico Largo di Pr\u00e8 / Fondaco n. 317 (Parish of Santa Fede), Genova (1798 Catasto)",
+      "Lizza & Groppo di Levanto, Liguria",
+      "Cimitero di Staglieno, Genova (1892)"
+    ],
+    "lineageGroup": "horizon-italy",
+    "isDirectLine": true,
+    "confidence": "surname-heritage",
+    "cardDates": "1747 \u2013 1945 \u00b7 Genova & Levanto",
+    "cardPlace": "Liguria, Italy",
+    "cardDetail": "Morphological etymology: \"C\u00e0 del Lago\"",
+    "bio": "Cadelago is an exceptionally rare Northern Italian surname recorded chiefly between Genoa and the eastern Ligurian Riviera (especially Levanto and the hillside hamlet of Lizza), with only ~16 households remaining across Italy (Cognomix). Onomastically, it follows a classic Northern Italian morphological reading\u2014from \"C\u00e0\" (Ligurian/Northern Italian for casa, house) + \"del lago\" (\"of the lake\"), alongside real Northern Italian place-names called C\u00e0 del Lago in Brallo di Pregola (Pavia) and Cerea (Verona)\u2014though no medieval Ligurian frazione of that exact name or authenticated noble family crest is attested. In primary Genoese archives, FamilySearch records Francesco Cadelago and daughter Maria Cadelago (b. c. 1747, Genova, m. Giovanni Battista Peluffo c. 1765); the 1798 Catasto of Genoa (Comune di Genova / Ligure) documents Francesco (\"Franco\") Cadelago q. Pellegrino (quondam = son of the late Pellegrino Cadelago) owning properties at Vico Largo di Pr\u00e8 / Fondaco n. 317 (Parish of Santa Fede) plus nos. 318 and 348; the Archivio di Stato di Genova (Magistrato di Sanit\u00e0) preserves 19th-century Ligurian departures (e.g., Domenico Cadelago & Seraffina Demarchi); in 1843 Dottore Francesco Cadelago published \"Lucrezia e Atreo\"; in 1892 Giuseppe commemorated Carlo at Staglieno; and in Levanto, Resistance partisan Manrico Cadelago (1915\u20131945) earned the Bronze Medal of Military Valor.",
+    "stories": [
+      "Etymological Clarification: Unlike territorial noble houses, \"C\u00e0 del Lago\" is a linguistic/morphological reading (\"house by the lake\") rather than an attested medieval crest\u2014making the red-and-gold shield on this parchment a respectful artistic emblem while anchoring history strictly in the 1747 Genoa parish acts and 1798 Catasto.",
+      "Cognomix distribution maps confirm only ~16 Cadelago households remain in Italy, clustered overwhelmingly in Liguria\u2014making California and Argentine branches closely linked around a shared Ligurian origin."
+    ],
+    "sources": [
+      {
+        "label": "Comune di Genova \u2014 Catasto Ligure (1798)",
+        "detail": "Documents Francesco ('Franco') Cadelago q. Pellegrino (son of the late Pellegrino Cadelago) at Vico Largo di Pr\u00e8 / Fondaco n. 317 (Parish of Santa Fede) and nearby properties n. 318 & 348."
+      },
+      {
+        "label": "Archivio di Stato di Genova (Magistrato di Sanit\u00e0) & FamilySearch Genova",
+        "detail": "Records Maria Cadelago (b. c. 1747, daughter of Francesco Cadelago) and 19th-century Ligurian passenger departures."
+      },
+      {
+        "label": "Internet Archive (1843) & Memorie Digitali Liguri \u2014 Staglieno (1892)",
+        "detail": "Dott. Francesco Cadelago tragedies ('Lucrezia e Atreo'); Staglieno monument by Giuseppe for Carlo Cadelago."
+      },
+      {
+        "label": "Istituto Storico della Resistenza (ISR La Spezia) & Cognomix",
+        "detail": "Partisan Manrico Cadelago (1915\u20131945, Lizza di Levanto); ~16 Cadelago households in modern Italy; toponym comparison to C\u00e0 del Lago (Brallo di Pregola & Cerea)."
+      }
+    ],
+    "researchLeads": [
+      "Pull Alberto B. Cadelago's WWI/WWII U.S. Draft Registration Card and NARA California Naturalization Petition to confirm his exact birth comune (Genova, Levanto, or nearby Liguria) and arrival ship.",
+      "Search FamilySearch \"California, San Mateo County, Colma, Italian Cemetery Records, 1899\u20132011\" for Alberto B. & Jennie Cadelago.",
+      "Browse Archivio di Stato di Genova & La Spezia civil records (1866\u20131910) and Portale Antenati once interactive access is opened."
+    ],
+    "parents": [],
+    "spouses": [],
+    "children": [
+      "alberto-cadelago"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "house-deri",
+    "isHouse": true,
+    "name": "House of Deri",
+    "shortTitle": "House of Deri",
+    "maidenName": "",
+    "nicknames": [
+      "Gli Deri",
+      "Desiderio"
+    ],
+    "role": "Ancestral Origin \u00b7 Deri Lineage",
+    "generation": -4,
+    "x": 2080,
+    "y": 2980,
+    "w": 310,
+    "h": 144,
+    "birthDate": "Attested 13th Century+",
+    "birthPlace": "Tuscany (Florence, Pisa, Lucca) \u2192 Liguria",
+    "deathDate": "",
+    "deathPlace": "Northern Italy \u2192 California",
+    "occupations": [
+      "Tuscan Merchants & Notables",
+      "Poets",
+      "Maritime Traders"
+    ],
+    "addresses": [
+      "Florence & Siena (13th c.+)",
+      "Lucca (18th c.)",
+      "Pisa & Ligurian Coast"
+    ],
+    "lineageGroup": "horizon-italy",
+    "isDirectLine": true,
+    "confidence": "surname-heritage",
+    "cardDates": "13th c.+ \u00b7 Tuscany & Liguria",
+    "cardPlace": "Tuscany \u2192 Liguria",
+    "cardDetail": "Tuscan patronymic from Derio / Desiderio",
+    "bio": "The surname Deri is an ancient Central-Northern Italian patronymic rooted primarily in Tuscany (Florence, Pisa, Lucca, and Siena) with historical coastal spillover into neighboring Liguria. In medieval Italian naming conventions, the \"-i\" ending denoted the genitive plural (\"the sons/family of Dero or Derio\")\u2014a shortened hypocoristic form of Desiderio (from the Latin Desiderius, \"the desired one\") or compressed noble prefixes (\"De'\"). Archives record Deri families in Florence and Siena as early as the 13th century, including late-15th-century poet Matteo Deri and 18th-century Lucca merchant households.",
+    "stories": [
+      "Maritime commerce between Pisa, Lucca, and Genoa carried Tuscan families northward along the Riviera di Levante into Liguria, where Jennie Deri's path likely intersected with Alberto Cadelago's.",
+      "California's Sacramento Valley\u2014particularly Folsom, Perkins, and Stockton\u2014hosted tight-knit Tuscan and Ligurian agricultural communities in the 1910s."
+    ],
+    "sources": [
+      {
+        "label": "Italian Onomastic & Archival Surveys (NameCensus / IAGI / Ministero della Cultura)",
+        "detail": "Documents medieval Tuscan origins in Florence and Siena (13th c.), Lucca merchants (18th c.), and distribution across Pisa, Pistoia, and Liguria."
+      },
+      {
+        "label": "Tulocay Cemetery Obituary \u2014 Virginia Garibaldi (2013)",
+        "detail": "Confirms Jennie Deri and Albert Cadelago were both Italian immigrants living in Perkins, CA by 1917."
+      }
+    ],
+    "researchLeads": [
+      "Search 1920 & 1930 U.S. Census records for Alberto & Jennie (Deri) Cadelago to recover Jennie's birth year, arrival year, and native province in Italy.",
+      "Cross-check Sacramento County marriage indexes (c. 1910\u20131916) for Albert Cadelago and Jennie Deri."
+    ],
+    "parents": [],
+    "spouses": [],
+    "children": [
+      "jennie-deri"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "house-granelli",
+    "isHouse": true,
+    "name": "House of Granelli",
+    "shortTitle": "House of Granelli",
+    "maidenName": "",
+    "nicknames": [
+      "Granellus",
+      "Val di Taro"
+    ],
+    "role": "Ancestral Origin \u00b7 Granelli Lineage",
+    "generation": -4,
+    "x": 2720,
+    "y": 2980,
+    "w": 310,
+    "h": 144,
+    "birthDate": "Attested 1171 / Parish 1613+",
+    "birthPlace": "Bedonia & Val di Taro, Parma, Emilia-Romagna",
+    "deathDate": "",
+    "deathPlace": "Apennines \u2192 Potrero Hill, SF",
+    "occupations": [
+      "Grain Merchants & Millers",
+      "Apennine Farmers",
+      "Emigrants to California"
+    ],
+    "addresses": [
+      "Verona (1171) & Modena (1190)",
+      "Parishes of Sant'Antonino, Alpe, Tasola & Montarsiccio, Bedonia"
+    ],
+    "lineageGroup": "horizon-italy",
+    "isDirectLine": true,
+    "confidence": "surname-heritage",
+    "cardDates": "1171 / 1613+ \u00b7 Bedonia, Parma",
+    "cardPlace": "Bedonia, Emilia-Romagna",
+    "cardDetail": "Val di Taro parish archives & grain etymology",
+    "bio": "The Granelli surname is deeply rooted in Northern Italy across the Parma and Piacenza Apennines, Lombardy, and neighboring Liguria. Etymologically derived from Latin granum (\"grain\" or \"seed\") with the diminutive/patronymic suffix \"-elli,\" it denoted either grain merchants/millers or descendants of a medieval forebear named Granellus\u2014attested in Verona as early as 1171 and Modena in 1190. In the upper Taro River valley around Bedonia, Parma (from which Giuseppe Granelli emigrated), FamilySearch preserves ecclesiastical records for Sant'Antonino parish back to 1613 and Alpe (Santa Maria Assunta) to 1743, alongside neighboring hamlets Tasola, Montarsiccio, Porcigatone, and Tornolo.",
+    "stories": [
+      "Bedonia sits astride the historic Apennine passes linking Parma to the Ligurian coast and Genoa\u2014explaining how mountain families from Bedonia forged enduring marriages and neighborhoods with Ligurian families in San Francisco's Potrero District.",
+      "At least half a dozen Granelli branches from the Parma Apennines settled in San Francisco by the 1920s\u20131950s."
+    ],
+    "sources": [
+      {
+        "label": "FamilySearch Catalog \u2014 Italy, Parma, Bedonia",
+        "detail": "Holdings include Sant'Antonino church records (1613\u20131916), Alpe church records (1743\u20131941), and Stato Civile civil registration (1806\u20131910)."
+      },
+      {
+        "label": "Italian Genealogical & Onomastic Records (Verona 1171 / Modena 1190)",
+        "detail": "Traces medieval personal name Granellus and Upper Taro Valley clusters in Bedonia, Tornolo, and Porcigatone."
+      },
+      {
+        "label": "Geneanet Tree (vchiesa / Vitt Chiesa)",
+        "detail": "Links Giuseppe Granelli directly to Bedonia, Province of Parma, Italy."
+      }
+    ],
+    "researchLeads": [
+      "Inspect the Bedonia civil registries (Stato Civile, 1806\u20131910) on FamilySearch for the 1896 birth act of Giuseppe Granelli to reveal his parents' and four grandparents' names.",
+      "Access the full vchiesa tree on Geneanet to trace Giuseppe Granelli's Bedonia ancestors back through the 1700s."
+    ],
+    "parents": [],
+    "spouses": [],
+    "children": [
+      "giuseppe-granelli"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "house-bonardi",
+    "isHouse": true,
+    "name": "House of Bonardi",
+    "shortTitle": "House of Bonardi",
+    "maidenName": "",
+    "nicknames": [
+      "Bonardo",
+      "Bedonia Chain Migration"
+    ],
+    "role": "Ancestral Origin \u00b7 Bonardi Lineage",
+    "generation": -4,
+    "x": 3200,
+    "y": 2980,
+    "w": 310,
+    "h": 144,
+    "birthDate": "Medieval Roots \u2013 1900",
+    "birthPlace": "Bedonia (Parma) & Lombardy, Italy",
+    "deathDate": "",
+    "deathPlace": "Bedonia \u2192 San Francisco",
+    "occupations": [
+      "Apennine Families",
+      "Bay Area Chain Pioneers"
+    ],
+    "addresses": [
+      "Bedonia, Val di Taro, Parma",
+      "Potrero & Mission Districts, SF"
+    ],
+    "lineageGroup": "horizon-italy",
+    "isDirectLine": true,
+    "confidence": "surname-heritage",
+    "cardDates": "Medieval \u2013 1900 \u00b7 Bedonia",
+    "cardPlace": "Bedonia & Lombardy",
+    "cardDetail": "Bonardo (\"Good & Brave\") \u00b7 Bedonia \u2192 SF",
+    "bio": "Bonardi is a classic Northern Italian patronymic reflecting the early-medieval fusion of Latin and Lombard cultures in the Po Valley and Northern Apennines: it derives from the personal name Bonardo, uniting Italian buono (\"good\") with Germanic hard (\"brave, hardy, strong\"). Concentrated historically in Lombardy and Piedmont and established in the mountain valleys of Parma, the Bonardi family of Bedonia participated in remarkable transatlantic chain migration to San Francisco\u2014captured in Bedoniese local histories (such as Esvaso.it) describing sister Albina calling relatives over from Bedonia because \"here there is plenty of work, and Italian craftsmanship is prized.\"",
+    "stories": [
+      "Local Bedonia chronicles recount how the Bonardi sisters settled permanently in California, married, and raised families while keeping memories alive through photographs and letters mailed back to the Apennines."
+    ],
+    "sources": [
+      {
+        "label": "Geneanet Tree (vchiesa / Vitt Chiesa)",
+        "detail": "Records Clementina Albina Bonardi in Bedonia, Parma, Italy, married to Giuseppe Granelli."
+      },
+      {
+        "label": "Esvaso.it \u2014 \"Io sono quella del puntino\" (Bedonia Emigration Chronicle)",
+        "detail": "Documents the Bonardi family's 20th-century chain migration from Bedonia to San Francisco."
+      },
+      {
+        "label": "Italian Surname Etymology Dictionaries",
+        "detail": "Confirms derivation from medieval Germanic-Latin compound personal name Bonardo (buono + hard)."
+      }
+    ],
+    "researchLeads": [
+      "Pull Clementina Albina Bonardi's c. 1896 birth record in Bedonia Stato Civile on FamilySearch to uncover her Bonardi parents and maternal line.",
+      "Check New York / Ellis Island passenger lists for Clementina Albina Bonardi arriving c. 1913\u20131925."
+    ],
+    "parents": [],
+    "spouses": [],
+    "children": [
+      "albina-bonardi"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "luther-rose-phillips",
+    "name": "Luther Rose Phillips",
+    "shortTitle": "Luther Rose Phillips",
+    "maidenName": "",
+    "nicknames": [
+      "L. R. Phillips"
+    ],
+    "role": "Maternal 2x Great-Grandfather",
+    "generation": -4,
+    "x": 4420,
+    "y": 2980,
+    "w": 275,
+    "h": 140,
+    "birthDate": "August 2, 1833",
+    "birthPlace": "United States (Virginia / Ohio pioneer Phillips cluster)",
+    "deathDate": "September 6, 1894 (Age 61)",
+    "deathPlace": "Upper Lake, Lake County, California (Upper Lake Cemetery)",
+    "occupations": [
+      "Pioneer Rancher & Settler, Lake County, CA"
+    ],
+    "addresses": [
+      "Saratoga Springs & Upper Lake, Lake County, California"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1833 \u2013 1894 \u00b7 Upper Lake, CA",
+    "cardPlace": "Upper Lake Cemetery, Lake Co., CA",
+    "cardDetail": "Find a Grave #110888515 \u00b7 Father of Walter L.",
+    "bio": "Born August 2, 1833, Luther Rose Phillips was the first husband of Mary Delilah Ewing and father of Walter Leonidas Phillips alongside siblings Almery Jane ('Alma'), Ann Viela ('Annie'), Xerxes Alexander, Alice Emma, and Loretta S. ('Laura', b. May 29, 1877 at Saratoga Springs, Lake County). He died September 6, 1894 (age 61 years, 1 month, 4 days) and is buried beneath a Phillips family obelisk in Upper Lake Cemetery (Block 8, Lot 1). Browser Research Lead: Upper Lake Cemetery (CAGenWeb Block 8 / Find a Grave) also memorializes James Phillips (b. c. 1824, OH \u2013 d. 1889) & Jane (Shelton) Phillips / Eliza (Douglas) Phillips alongside America (Phillips) Mendenhall (b. 1840, IA) and Mary Delilah's 1902 second husband Schuyler Douglas Phillips (1850\u20131915); interactive census lookup is needed to verify Luther's exact birth state and parental placement within that Phillips pioneer cluster.",
+    "stories": [
+      "Avoiding Conflation: Notice carefully that Mary Delilah Ewing married Luther Rose Phillips (d. 1894) first\u2014raising all six children including Walter\u2014and married Schuyler Douglas Phillips second on November 5, 1902."
+    ],
+    "sources": [
+      {
+        "label": "Find a Grave #110888515, CAGenWeb Upper Lake Cemetery & WikiTree Phillips-63188",
+        "detail": "Confirms Aug 2, 1833 \u2013 Sep 6, 1894 dates, Upper Lake Block 8 burial, and marriage to Mary Delilah Ewing."
+      }
+    ],
+    "researchLeads": [
+      "Use browser on FamilySearch 1850\u20131880 US Censuses (Saratoga Springs/Upper Lake & Iowa/Ohio) to confirm Luther Rose Phillips's birth state and exact relationship to James, Eliza, Jane, and Schuyler Douglas Phillips."
+    ],
+    "parents": [],
+    "spouses": [
+      "mary-delilah-ewing"
+    ],
+    "children": [
+      "walter-leonidas-phillips"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "mary-delilah-ewing",
+    "name": "Mary Delilah (Ewing) Phillips",
+    "shortTitle": "Mary Delilah Ewing",
+    "maidenName": "Ewing",
+    "nicknames": [
+      "Delilah",
+      "Mary D."
+    ],
+    "role": "Maternal 2x Great-Grandmother",
+    "generation": -4,
+    "x": 4820,
+    "y": 2980,
+    "w": 275,
+    "h": 140,
+    "birthDate": "January 14, 1849",
+    "birthPlace": "Iowa or Missouri (1850 Census Appanoose Co., IA)",
+    "deathDate": "June 20, 1929 (Age 80)",
+    "deathPlace": "Lake County, California (Buried Upper Lake Cemetery)",
+    "occupations": [
+      "Lake County Pioneer Matriarch"
+    ],
+    "addresses": [
+      "Caldwell, Appanoose Co., IA (1850)",
+      "Jackson Co., MO (1870)",
+      "Upper Lake & Saratoga Springs, Lake Co., CA"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1849 \u2013 1929 \u00b7 IA \u2192 Upper Lake",
+    "cardPlace": "Upper Lake, Lake County, CA",
+    "cardDetail": "Find a Grave #110888344 \u00b7 Mother of Walter L.",
+    "bio": "Born January 14, 1849 (listed at age 1 in Caldwell, Appanoose County, Iowa in 1850), Mary Delilah Ewing was the eldest child of Jonathan Nathan Ewing and Louisa Jane Hudson. She moved to Lake County, California, marrying Luther Rose Phillips (having Almery Jane, Ann Viela, Xerxes Alexander, Walter Leonidas, Alice Emma, and Loretta S. Phillips). Eight years after Luther's 1894 passing, she married Schuyler Douglas Phillips on November 5, 1902 in Lake County. She died June 20, 1929 and rests at Upper Lake Cemetery.",
+    "stories": [
+      "Three Generations in Upper Lake: Upper Lake Cemetery holds Jonathan & Louisa Ewing, Mary Delilah Ewing Phillips & Luther Rose Phillips\u2014and generations later, great-grandson Robert James Phillips (d. 2011)!"
+    ],
+    "sources": [
+      {
+        "label": "Find a Grave #110888344, 1850 Appanoose IA Census & WikiTree Ewing-7404",
+        "detail": "Verifies Jan 14, 1849 \u2013 Jun 20, 1929 dates, Ewing parentage, all 6 Phillips children, and 1902 Lake County remarriage."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "jonathan-nathan-ewing",
+      "louisa-jane-hudson"
+    ],
+    "spouses": [
+      "luther-rose-phillips"
+    ],
+    "children": [
+      "walter-leonidas-phillips"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "edwin-victor-atkinson",
+    "name": "Edwin Victor Atkinson",
+    "shortTitle": "Edwin Victor Atkinson",
+    "maidenName": "",
+    "nicknames": [
+      "Edwin V."
+    ],
+    "role": "Maternal 2x Great-Grandfather",
+    "generation": -4,
+    "x": 6000,
+    "y": 2980,
+    "w": 280,
+    "h": 140,
+    "birthDate": "February 1858",
+    "birthPlace": "Worth Township, Cook County, Illinois",
+    "deathDate": "c. 1910 (post-1907 est.)",
+    "deathPlace": "San Francisco, California",
+    "occupations": [
+      "Newspaper Man \u2014 Worked for the San Francisco Chronicle (c. 1887)"
+    ],
+    "addresses": [
+      "Chicago & Geneva, Kane Co., IL (1880)",
+      "San Francisco, CA (c. 1887, 1904\u20131907)"
+    ],
+    "lineageGroup": "direct-maternal-midwest",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "1858 \u2013 c. 1910 \u00b7 IL \u2192 SF",
+    "cardPlace": "Chicago \u2192 San Francisco, CA",
+    "cardDetail": "Worked at SF Chronicle (1887) \u00b7 Vesta's father",
+    "bio": "Born February 1858 in Worth Township, Cook County, Illinois to Dr. Philip Atkinson, Ph.D. and Lucy Campbell, Edwin Victor Atkinson grew up in Chicago, lived in Geneva, Illinois in 1880, and came west to California\u2014working for the San Francisco Chronicle around 1887 (the year daughter Vesta was born!) and appearing in San Francisco directories through 1904\u20131907.",
+    "stories": [
+      "A Newspaper Echo Across Centuries: Over a century before San Francisco Bay journalism touched modern branches of the family, Michael's maternal 2x great-grandfather Edwin Victor Atkinson worked at the San Francisco Chronicle in 1887!"
+    ],
+    "sources": [
+      {
+        "label": "WikiTree Atkinson-3601 & 1860\u20131880 IL Censuses / SF Voter Lists (1904, 1907)",
+        "detail": "Documents parents Philip & Lucy Atkinson, Feb 1858 Worth IL birth, 1887 SF Chronicle employment, and 1904\u201307 SF residence."
+      }
+    ],
+    "researchLeads": [
+      "Search San Francisco City Directories (1886\u20131910) on Internet Archive & California Death Index for Edwin Victor Atkinson's exact San Francisco death date."
+    ],
+    "parents": [
+      "dr-philip-atkinson",
+      "lucy-campbell"
+    ],
+    "spouses": [
+      "mathilde-mueller"
+    ],
+    "children": [
+      "vesta-atkinson"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "mathilde-mueller",
+    "name": "Mathilde (Mueller) Atkinson",
+    "shortTitle": "Mathilde Mueller",
+    "maidenName": "Mueller",
+    "nicknames": [
+      "Matilda",
+      "Mathilda Hite"
+    ],
+    "role": "Maternal 2x Great-Grandmother",
+    "generation": -4,
+    "x": 6400,
+    "y": 2980,
+    "w": 270,
+    "h": 140,
+    "birthDate": "November 1868",
+    "birthPlace": "Illinois (German/Prussian heritage notes)",
+    "deathDate": "June 15, 1958 (Age 89)",
+    "deathPlace": "Santa Clara County, California",
+    "occupations": [],
+    "addresses": [
+      "Illinois \u2192 San Francisco (1900) \u2192 Oakland (1910) \u2192 Santa Clara Co., CA"
+    ],
+    "lineageGroup": "direct-maternal-midwest",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "1868 \u2013 1958 \u00b7 IL \u2192 CA",
+    "cardPlace": "SF \u2192 Oakland \u2192 Santa Clara, CA",
+    "cardDetail": "German-Illinois Roots \u00b7 Vesta's mother",
+    "bio": "Mathilde Mueller (b. November 1868 in Illinois, with German/Prussian family origins noted in census citations) married Edwin Victor Atkinson and raised daughter Vesta A. Atkinson in San Francisco and Oakland before passing on June 15, 1958 in Santa Clara County, California.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "WikiTree Mueller-1923 & 1900/1910 U.S. Censuses",
+        "detail": "Confirms Nov 1868 birth, 1900 SF & 1910 Oakland residence with Vesta, and June 15, 1958 Santa Clara death."
+      }
+    ],
+    "researchLeads": [
+      "Inspect California Death Index (1958) for Mathilde's parents' exact German/Illinois names."
+    ],
+    "parents": [],
+    "spouses": [
+      "edwin-victor-atkinson"
+    ],
+    "children": [
+      "vesta-atkinson"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "fernando-marota",
+    "name": "Ferdinando \"Fernando / Fred\" C. Marota",
+    "shortTitle": "Ferdinando Marota",
+    "maidenName": "",
+    "nicknames": [
+      "Fernando",
+      "Fred"
+    ],
+    "role": "Uncle-in-Law Patriarch (Marota Line)",
+    "generation": -3,
+    "x": 800,
+    "y": 3460,
+    "w": 250,
+    "h": 134,
+    "birthDate": "Late 19th Century",
+    "birthPlace": "Italy (Calabrian family roots)",
+    "deathDate": "Post-1963",
+    "deathPlace": "San Francisco, California",
+    "occupations": [
+      "Co-Proprietor, Marota & Silvestri Shoe Shiners (44 & 48 Leidesdorff St, SF)"
+    ],
+    "addresses": [
+      "Kearny & Green Sts, North Beach, SF (1923)",
+      "2035 Larkin St, Russian Hill, SF (1940\u20131963)"
+    ],
+    "lineageGroup": "collateral-marota",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "fl. 1920 \u2013 1963 \u00b7 SF",
+    "cardPlace": "North Beach & 2035 Larkin St",
+    "cardDetail": "Partner, Marota & Silvestri \u00b7 Father of Cecilia",
+    "bio": "Ferdinando (often recorded as Fernando or Fred C.) Marota and his wife Theresa established their family in San Francisco's North Beach neighborhood\u2014living near Kearny and Green Streets in 1923\u2014before moving to 2035 Larkin Street on Russian Hill. For decades (verified in Polk's San Francisco City Directories from 1935 through 1963), he was co-proprietor of \"Marota & Silvestri\" with Saml Silvestri at 48 and 44 Leidesdorff Street in downtown San Francisco.",
+    "stories": [
+      "Polk's 1940, 1942, 1955, and 1963 San Francisco City Directories trace Ferdinando's multi-decade constancy at 44 Leidesdorff Street and 2035 Larkin Street, where two of his sons (Salvatore and Nicholas) and daughter Cecilia launched their lives."
+    ],
+    "sources": [
+      {
+        "label": "Polk's Crocker-Langley San Francisco City Directories (1935, 1940, 1942, 1955, 1963)",
+        "detail": "Lists Fred / Fred C. (Theresa) Marota, shoe shiner (Marota & Silvestri), 44\u201348 Leidesdorff St, residence 2035 Larkin St."
+      },
+      {
+        "label": "Dignity Memorial \u2014 Nicholas V. Marota Obituary (2018)",
+        "detail": "Names parents Ferdinando and Theresa Marota of North Beach (Kearny & Green)."
+      }
+    ],
+    "researchLeads": [
+      "Check 1920\u20131950 U.S. Federal Censuses for 2035 Larkin St and Kearny/Green to find Ferdinando's exact birth year and Italian birthplace."
+    ],
+    "parents": [
+      "house-marota"
+    ],
+    "spouses": [
+      "theresa-marota"
+    ],
+    "children": [
+      "fred-marota-jr",
+      "sal-marota",
+      "nick-marota",
+      "cecilia-marota"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "theresa-marota",
+    "name": "Theresa Marota",
+    "shortTitle": "Theresa Marota",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Matriarch of 2035 Larkin St (Marota Line)",
+    "generation": -3,
+    "x": 1140,
+    "y": 3460,
+    "w": 250,
+    "h": 134,
+    "birthDate": "Late 19th / Early 20th c.",
+    "birthPlace": "Italian-Calabrian Heritage",
+    "deathDate": "20th Century",
+    "deathPlace": "San Francisco, California",
+    "occupations": [
+      "Matriarch of the Larkin Street Household"
+    ],
+    "addresses": [
+      "Kearny & Green Sts, North Beach, SF",
+      "2035 Larkin St, Russian Hill, SF"
+    ],
+    "lineageGroup": "collateral-marota",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "fl. 1920 \u2013 1963+ \u00b7 SF",
+    "cardPlace": "2035 Larkin St, San Francisco",
+    "cardDetail": "Mother of Cecilia, Nick, Sal & Fred",
+    "bio": "Theresa Marota was the wife of Ferdinando (\"Fred\") Marota and mother of Cecilia, Nicholas V., Salvatore F., and Fred Marota. Together with her husband, she anchored the multi-generational Italian-American home at 2035 Larkin Street in San Francisco\u2014commemorated decades later in property records under the \"Cecelia M. Cadelago and Theresa M. Marota Trust.\"",
+    "stories": [
+      "When daughter Cecilia reached 106 years of age in 2026, her obituary fondly remembered the packed family flat on Larkin Street led by her mother and Calabrian grandparents."
+    ],
+    "sources": [
+      {
+        "label": "Polk's San Francisco City Directories (1935\u20131963)",
+        "detail": "Listed alongside husband Fred Marota at 2035 Larkin St."
+      },
+      {
+        "label": "San Francisco Property Records & Nicholas V. Marota Obituary (2018)",
+        "detail": "Confirms Theresa Marota as mother and co-namesake of the Cecelia M. Cadelago & Theresa M. Marota Trust for 2035 Larkin St."
+      }
+    ],
+    "researchLeads": [
+      "Locate Theresa Marota's maiden surname via California birth/marriage indices for Cecilia (May 16, 1920) or Nicholas (Jan 19, 1923)."
+    ],
+    "parents": [
+      "house-marota"
+    ],
+    "spouses": [
+      "fernando-marota"
+    ],
+    "children": [
+      "fred-marota-jr",
+      "sal-marota",
+      "nick-marota",
+      "cecilia-marota"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "alberto-cadelago",
+    "name": "Alberto B. \"Albert\" Cadelago",
+    "shortTitle": "Alberto B. Cadelago",
+    "maidenName": "",
+    "nicknames": [
+      "Albert",
+      "Albt B."
+    ],
+    "role": "Paternal Great-Grandfather",
+    "generation": -3,
+    "x": 1780,
+    "y": 3460,
+    "w": 275,
+    "h": 142,
+    "birthDate": "Late 19th Century (pre-1897 est.)",
+    "birthPlace": "Italy (Liguria region origin)",
+    "deathDate": "Post-1942",
+    "deathPlace": "California",
+    "occupations": [
+      "Laborer (1930, 1931, 1935 SF Directories)",
+      "Watchman (1936\u20131942 SF Directories)",
+      "Watchman, Fruit Industries (1939 SF Directory)"
+    ],
+    "addresses": [
+      "Perkins, Sacramento County, CA (1917)",
+      "930 Texas St, Potrero Hill, San Francisco (1930\u20131942+)"
+    ],
+    "lineageGroup": "direct-cadelago",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "fl. 1917 \u2013 1942+ \u00b7 Italy \u2192 CA",
+    "cardPlace": "Perkins \u2192 930 Texas St, SF",
+    "cardDetail": "Watchman \u00b7 Father of Harry A., Ernie, Virginia & Angelo",
+    "bio": "Alberto B. (\"Albert\") Cadelago is Michael's earliest individually documented Cadelago ancestor in California. An Italian immigrant married to fellow Italian immigrant Jennie Deri, Alberto first appears in family records in Perkins, California (a rural agricultural community near Folsom and Sacramento), where their eldest daughter Virginia was born in January 1917. Sometime between 1923 and 1930 (not yet listed in 1920 or 1923 directories), the family relocated to San Francisco's Potrero Hill, settling permanently at 930 Texas Street. Across Polk's San Francisco City Directories from 1930 through 1942, Alberto worked first as a laborer and later as a watchman\u2014specifically recorded in 1939 as a watchman for Fruit Industries.",
+    "stories": [
+      "The 1939 Potrero Hill Fire Rescue (Oakland Tribune, Feb 1939): During an early-morning residential fire at 930 Texas Street, the family dog's frantic barking woke 13-year-old Harry Cadelago, who roused his father Alberto. Together, father and son alerted the neighboring Valverdi family and nearby tenants in the endangered flats, preventing tragedy."
+    ],
+    "sources": [
+      {
+        "label": "Tulocay Cemetery Obituary \u2014 Virginia Garibaldi (2013)",
+        "detail": "Confirms Virginia was born Jan 25, 1917 in Perkins, CA, \"the first child of Italian immigrants Albert Cadelago and Jennie Deri,\" moving as a young girl to San Francisco."
+      },
+      {
+        "label": "Polk's Crocker-Langley San Francisco City Directories (1930, 1931, 1935, 1936, 1939, 1940, 1942)",
+        "detail": "1930: \"Cadelago Albt (Jennie) lab h930 Texas\" | 1935: \"Cadelago Alberto (Geni) lab r930 Texas\" | 1939: \"Cadelago Albt B wtchmn Fruit Industries\" | 1940\u201342: \"Cadelago Albt B wtchmn h930 Texas\"."
+      },
+      {
+        "label": "Oakland Tribune (February 1939, via NewspaperArchive)",
+        "detail": "News dispatch detailing Alberto Cadelago and 13-year-old son Harry escaping and rescuing neighbors during a night fire at 930 Texas St."
+      }
+    ],
+    "researchLeads": [
+      "Retrieve the 1920 & 1930 U.S. Federal Censuses (Sacramento County / San Francisco Potrero Hill) and the newly opened 1950 Census for 930 Texas St to determine Alberto's exact birth year, arrival ship, and Ligurian hometown.",
+      "Check NARA Northern District of California Naturalization Index and WWI/WWII Draft Cards for \"Alberto Cadelago\"."
+    ],
+    "parents": [
+      "house-cadelago"
+    ],
+    "spouses": [
+      "jennie-deri"
+    ],
+    "children": [
+      "virginia-cadelago",
+      "ernest-cadelago",
+      "harry-a-cadelago",
+      "angelo-cadelago",
+      "alfred-cadelago"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "jennie-deri",
+    "name": "Jennie (\"Geni\") Deri",
+    "shortTitle": "Jennie Deri",
+    "maidenName": "Deri",
+    "nicknames": [
+      "Geni"
+    ],
+    "role": "Paternal Great-Grandmother",
+    "generation": -3,
+    "x": 2170,
+    "y": 3460,
+    "w": 275,
+    "h": 142,
+    "birthDate": "Late 19th Century",
+    "birthPlace": "Italy (Tuscan/Ligurian Deri lineage)",
+    "deathDate": "Post-1936",
+    "deathPlace": "California",
+    "occupations": [
+      "Homemaker & Pioneer Mother"
+    ],
+    "addresses": [
+      "Perkins, Sacramento County, CA (1917)",
+      "930 Texas St, Potrero Hill, San Francisco (1930\u20131936+)"
+    ],
+    "lineageGroup": "direct-deri",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "fl. 1917 \u2013 1936+ \u00b7 Italy \u2192 CA",
+    "cardPlace": "Perkins \u2192 930 Texas St, SF",
+    "cardDetail": "Wife of Alberto B. Cadelago \u00b7 Mother of 4",
+    "bio": "Jennie Deri (recorded phonetically as \"Geni\" in the 1935 San Francisco City Directory) was an Italian immigrant who married Alberto B. Cadelago. Beginning their California life in Perkins near Folsom and Sacramento\u2014where daughter Virginia was born in January 1917\u2014Jennie and Alberto moved to 930 Texas Street in San Francisco's Potrero Hill by 1930, raising Virginia, Ernest, Harry A., and Angelo.",
+    "stories": [
+      "The 1935 Polk's Directory spelling \"Alberto (Geni)\" preserves how San Francisco clerks transcribed Jennie's Italian pronunciation of her name."
+    ],
+    "sources": [
+      {
+        "label": "Tulocay Cemetery Obituary \u2014 Virginia Garibaldi (2013)",
+        "detail": "Identifies Italian immigrant parents Albert Cadelago and Jennie Deri."
+      },
+      {
+        "label": "Polk's Crocker-Langley San Francisco City Directories (1930, 1931, 1935, 1936)",
+        "detail": "Recorded as spouse \"(Jennie)\" in 1930, 1931, 1936 and \"(Geni)\" in 1935 at 930 Texas St."
+      }
+    ],
+    "researchLeads": [
+      "Search FamilySearch Italian Cemetery (Colma) records (1899\u20132011) and California Death Index for Jennie Cadelago.",
+      "Check whether San Francisco residents listed under \"Deri\" in 1930\u20131940 directories (e.g., Michael Deri, fisherman at 2631 Hyde) were cousins or brothers."
+    ],
+    "parents": [
+      "house-deri"
+    ],
+    "spouses": [
+      "alberto-cadelago"
+    ],
+    "children": [
+      "virginia-cadelago",
+      "ernest-cadelago",
+      "harry-a-cadelago",
+      "angelo-cadelago",
+      "alfred-cadelago"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "giuseppe-granelli",
+    "name": "Giuseppe \"Joseph\" Granelli",
+    "shortTitle": "Giuseppe Granelli",
+    "maidenName": "",
+    "nicknames": [
+      "Giussepi",
+      "Giuseppi",
+      "Joseph"
+    ],
+    "role": "Paternal-Maternal Great-Grandfather",
+    "generation": -3,
+    "x": 2820,
+    "y": 3460,
+    "w": 275,
+    "h": 142,
+    "birthDate": "c. May 5, 1896 (per Geneanet)",
+    "birthPlace": "Bedonia, Province of Parma, Emilia-Romagna, Italy",
+    "deathDate": "c. Dec 29, 1972 (per Geneanet)",
+    "deathPlace": "San Francisco, California",
+    "occupations": [
+      "Mattress Maker & Upholsterer (1928\u20131942 SF Directories)",
+      "Factory Worker (1940) & Machinist (1943 SF Directory)",
+      "Janitor, SF Public Library (1955 SF Directory)",
+      "Bright Building Maintenance (1963 SF Directory)"
+    ],
+    "addresses": [
+      "Bedonia, Parma, Italy",
+      "534 Utah St, Potrero District, SF (1928\u20131930)",
+      "468 Utah St, Potrero District, SF (1940\u20131963+, homeowner \u00a9, Tel. KL 2-2055)"
+    ],
+    "lineageGroup": "direct-granelli",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1896 \u2013 c. 1972 \u00b7 Bedonia \u2192 SF",
+    "cardPlace": "534 & 468 Utah St, Potrero Hill",
+    "cardDetail": "Mattress maker \u00b7 SF Public Library \u00b7 Father of Helen",
+    "bio": "Giuseppe (\"Joseph\") Granelli emigrated from Bedonia in the mountains of Parma, Italy, to San Francisco's Potrero District, where he and his wife Clementina Albina Bonardi raised their daughter Helen Margaret (born April 22, 1926). Primary Polk's San Francisco City Directories trace Giuseppe step-by-step across four decades on Utah Street\u2014literally just three blocks west of the Cadelagos on Texas Street! In 1928\u20131930 he lived at 534 Utah St working as a mattress maker and upholsterer; by 1940 he had moved to 468 Utah St, purchasing the home by 1942 (marked with the homeowner symbol \u00a9). During WWII (1943) he worked as a machinist, later serving as janitor at the San Francisco Public Library (1955) and in maintenance for the Bright Building (1963).",
+    "stories": [
+      "Potrero Neighbors Before Marriage: In 1930\u20131942, Giuseppe Granelli's home at 468/534 Utah Street and Alberto Cadelago's home at 930 Texas Street stood less than a ten-minute walk apart on Potrero Hill\u2014where young Harry A. Cadelago and Helen Granelli grew up blocks from one another!",
+      "Archival Note on Geneanet Dates: The Geneanet user tree \"vchiesa\" indexes both Giuseppe Granelli and spouse Clementina Albina Bonardi under May 5, 1896 \u2013 Dec 29, 1972 in public snippet previews; cross-checking Bedonia civil records and California Death Index will verify whether one date pair was mirrored across the couple's linked entries."
+    ],
+    "sources": [
+      {
+        "label": "Polk's Crocker-Langley San Francisco City Directories (1928\u20131963)",
+        "detail": "1928\u201330: \"Granelli Jos (Albina) / Giuseppi (Elbina) mattress mkr h534 Utah\" | 1940\u201363: \"Granelli Jos (Clementina) h468 Utah \u00a9\" (machinist 1943; janitor SF Pub Lib 1955; Bright Bldg Mtce 1963)."
+      },
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Names parents \"the late Giussepi and Albina Granelli\" of San Francisco's Potrero District."
+      },
+      {
+        "label": "Geneanet Family Tree (vchiesa)",
+        "detail": "Identifies Giuseppe Granelli (Bedonia, Parma, Italy \u2192 San Francisco, CA) and spouse Clementina Albina Bonardi."
+      }
+    ],
+    "researchLeads": [
+      "Verify Giuseppe Granelli's exact Bedonia birth record and California Death Index entry (1972 vs. 1963\u20131985) to confirm his individual vital dates apart from Albina's.",
+      "Search FamilySearch Italian Cemetery (Colma) records for Giuseppe and Clementina Albina Granelli."
+    ],
+    "parents": [
+      "house-granelli"
+    ],
+    "spouses": [
+      "albina-bonardi"
+    ],
+    "children": [
+      "helen-granelli"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "albina-bonardi",
+    "name": "Clementina Albina \"Albina\" (Bonardi) Granelli",
+    "shortTitle": "Albina Bonardi Granelli",
+    "maidenName": "Bonardi",
+    "nicknames": [
+      "Albina",
+      "Elbina",
+      "Clementina"
+    ],
+    "role": "Paternal-Maternal Great-Grandmother",
+    "generation": -3,
+    "x": 3210,
+    "y": 3460,
+    "w": 275,
+    "h": 142,
+    "birthDate": "May 5, 1896 (per Geneanet)",
+    "birthPlace": "Bedonia, Province of Parma, Emilia-Romagna, Italy",
+    "deathDate": "December 29, 1972 (per Geneanet)",
+    "deathPlace": "San Francisco, California",
+    "occupations": [
+      "Seamstress (1928 SF Directory)",
+      "Homemaker"
+    ],
+    "addresses": [
+      "Bedonia, Parma, Italy",
+      "538 / 534 Utah St, Potrero District, SF (1928\u20131930)",
+      "468 Utah St, Potrero District, SF (1940\u20131963+)"
+    ],
+    "lineageGroup": "direct-bonardi",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1896 \u2013 1972 \u00b7 Bedonia \u2192 SF",
+    "cardPlace": "534 & 468 Utah St, Potrero Hill",
+    "cardDetail": "Seamstress \u00b7 Maiden name Bonardi \u00b7 Mother of Helen",
+    "bio": "Clementina Albina Bonardi was born in Bedonia, Province of Parma, Italy, and married fellow Bedoniese Giuseppe Granelli. An extraordinary primary-source confirmation bridges Italian and American archives: Geneanet (vchiesa) names Giuseppe Granelli's wife \"Clementina Albina Bonardi,\" while Helen Cadelago's obituary names her mother \"Albina Granelli\"\u2014and Polk's San Francisco City Directories record her as \"Albina\" (1928\u201329, including \"Granelli Albina Mrs smstrs r538 Utah\"), \"Elbina\" (1930), and \"Clementina\" (1940\u20131963) living at 534 and 468 Utah Street with Giuseppe and daughter Helen! She passed away in San Francisco on December 29, 1972.",
+    "stories": [
+      "Triangulating Three Archives: Without reading the 1928, 1930, and 1940\u201363 San Francisco City Directories side-by-side, a researcher might never realize that \"Albina Granelli\" of Helen's obituary and \"Clementina Albina Bonardi\" of the Bedonia parish records were the exact same seamstress on Utah Street."
+    ],
+    "sources": [
+      {
+        "label": "Geneanet Family Tree (vchiesa)",
+        "detail": "Records Clementina Albina Bonardi (b. May 5, 1896, Bedonia, Parma, Italy; d. Dec 29, 1972, San Francisco, CA), spouse of Giuseppe Granelli."
+      },
+      {
+        "label": "Polk's San Francisco City Directories (1928, 1929, 1930, 1940, 1942, 1943, 1955, 1963)",
+        "detail": "1928: \"Granelli Albina Mrs smstrs r538 Utah\" & \"Jos (Albina)\" at 534 Utah | 1930: \"(Elbina)\" | 1940\u201363: \"Jos (Clementina)\" at 468 Utah."
+      },
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Names mother Albina Granelli."
+      }
+    ],
+    "researchLeads": [
+      "Confirm whether Albina Bonardi of Esvaso.it's Bedonia chronicle (\"who left in 1933\") is a cousin/namesake or relative of Clementina Albina Bonardi (already in SF by 1926)."
+    ],
+    "parents": [
+      "house-bonardi"
+    ],
+    "spouses": [
+      "giuseppe-granelli"
+    ],
+    "children": [
+      "helen-granelli"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "walter-leonidas-phillips",
+    "name": "Walter Leonidas \"Leondus\" Phillips",
+    "shortTitle": "Walter Leonidas Phillips",
+    "maidenName": "",
+    "nicknames": [
+      "Leondus",
+      "Walter L. Philips"
+    ],
+    "role": "Maternal Great-Grandfather",
+    "generation": -3,
+    "x": 4860,
+    "y": 3460,
+    "w": 285,
+    "h": 142,
+    "birthDate": "c. 1877 \u2013 1878",
+    "birthPlace": "Lake County (Saratoga Springs area), California",
+    "deathDate": "Post-May 1920",
+    "deathPlace": "Northern California",
+    "occupations": [
+      "Northern California Resident (Lake Co. & Oakland)"
+    ],
+    "addresses": [
+      "Lake County, CA",
+      "Oakland, Alameda County, CA (c. 1920)"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "c. 1877 \u2013 post-1920 \u00b7 Lake Co. \u2192 Oakland",
+    "cardPlace": "Lake County & Oakland, CA",
+    "cardDetail": "Son of Luther & Mary Delilah \u00b7 Father of Robert James",
+    "bio": "Walter Leonidas (indexed in California records as Walter Leondus) Phillips was born around 1877\u20131878 in Lake County, California, son of Luther Rose Phillips and Mary Delilah Ewing (alongside siblings Almery Jane, Ann Viela, Xerxes Alexander, Alice Emma, and Loretta S. Phillips). His first marriage to Ida May Kleebauer produced daughter Ruby Alice Phillips (b. 1910, Lake Co., CA). He subsequently married Vesta A. Atkinson (attested age ~42 in 1920), welcoming their son Robert James Phillips in Oakland on May 23, 1920. Note: Distinct from an unrelated/namesake Walter L. Phillips (1864\u20131904) buried in Upper Lake.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "FamilySearch Tree & WikiTree Ewing-7404",
+        "detail": "Identifies Walter Leonidas/Leondus Phillips as son of Luther Rose Phillips & Mary Delilah Ewing, spouse of Vesta Atkinson, and father of Robert James Phillips (b. May 23, 1920)."
+      }
+    ],
+    "researchLeads": [
+      "Use browser on FamilySearch 1920/1930 US Censuses (Alameda/Lake Counties) and Oakland City Directories to locate Walter Leonidas Phillips's occupation and exact death date."
+    ],
+    "parents": [
+      "luther-rose-phillips",
+      "mary-delilah-ewing"
+    ],
+    "spouses": [
+      "vesta-atkinson"
+    ],
+    "children": [
+      "robert-james-phillips"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "vesta-atkinson",
+    "name": "Vesta A. (Atkinson) Phillips Rice",
+    "shortTitle": "Vesta A. Atkinson",
+    "maidenName": "Atkinson",
+    "nicknames": [
+      "Vesta Rice"
+    ],
+    "role": "Maternal Great-Grandmother",
+    "generation": -3,
+    "x": 5360,
+    "y": 3460,
+    "w": 285,
+    "h": 142,
+    "birthDate": "February 12, 1887",
+    "birthPlace": "California (San Francisco Bay Area)",
+    "deathDate": "June 26, 1965 (Age 78)",
+    "deathPlace": "Napa, Napa County, California",
+    "occupations": [],
+    "addresses": [
+      "San Francisco, CA (1900 Census)",
+      "Oakland, Alameda Co., CA (1910, 1920)",
+      "Santa Maria, Santa Barbara Co. (1930)",
+      "Sonoma County (Graton) & Napa, CA (to 1965)"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1887 \u2013 1965 \u00b7 Oakland \u2192 Napa",
+    "cardPlace": "SF \u2192 Oakland \u2192 Sonoma \u2192 Napa",
+    "cardDetail": "WikiTree Atkinson-3645 \u00b7 Mother of Robert James",
+    "bio": "Born February 12, 1887 in California to Edwin Victor Atkinson and Mathilde Mueller, Vesta A. Atkinson grew up in San Francisco (1900 Census) and Oakland (listed under family surname 'Hite' in 1910 and living there in 1920 when son Robert James Phillips was born with Walter Leondus Phillips). Later census and family records show Vesta in Santa Maria (1930), Graton/Analy Township in Sonoma County, and later married to Robert Riley Rice before settling in Napa\u2014where she passed away on June 26, 1965. Granddaughter Margery V. Phillips's middle initial 'V.' preserves Grandmother Vesta's legacy in Napa!",
+    "stories": [
+      "First Root in Napa Valley: Decades before Harry Cadelago Jr. led Napa High bands, Michael's maternal great-grandmother Vesta A. Atkinson lived out her final years in Napa (d. 1965) just as granddaughter Margery V. Phillips attended Napa High School!"
+    ],
+    "sources": [
+      {
+        "label": "WikiTree Atkinson-3645 & FamilySearch (1900/1910/1920/1930 Censuses, CA Death Index 1965)",
+        "detail": "Confirms Feb 12, 1887 \u2013 Jun 26, 1965 (Napa, CA), Atkinson/Mueller parentage, and son Robert James Phillips."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "edwin-victor-atkinson",
+      "mathilde-mueller"
+    ],
+    "spouses": [
+      "walter-leonidas-phillips"
+    ],
+    "children": [
+      "robert-james-phillips"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "fred-marota-jr",
+    "name": "Fred Marota (Jr.)",
+    "shortTitle": "Fred Marota",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Sibling of Cecilia Marota Cadelago",
+    "generation": -2,
+    "x": 600,
+    "y": 3960,
+    "w": 215,
+    "h": 128,
+    "birthDate": "20th Century",
+    "birthPlace": "San Francisco, California",
+    "deathDate": "Living as of June 2026",
+    "deathPlace": "",
+    "occupations": [
+      "Produce Worker (1955 SF Directory)"
+    ],
+    "addresses": [
+      "2035 Larkin St, SF",
+      "2811 Polk St, SF (1955)"
+    ],
+    "lineageGroup": "collateral-marota",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "fl. 1955 \u2013 2026 \u00b7 SF",
+    "cardPlace": "2811 Polk St, San Francisco",
+    "cardDetail": "Brother of Cecilia, Nick & Sal Marota",
+    "bio": "Fred Marota was the son of Ferdinando and Theresa Marota and brother of Cecilia Marota Cadelago, Nicholas V. Marota, and Salvatore F. Marota. In the 1955 San Francisco City Directory, he was listed as a produce worker living at 2811 Polk Street with his wife Elizabeth. He survived both his brother Nick (2018) and his 106-year-old sister Cecilia (2026).",
+    "stories": [
+      "Longevity ran deep in the Marota family of Larkin Street: Nicholas lived to 95, Cecilia to 106, and brothers Fred and Sal both survived into 2026."
+    ],
+    "sources": [
+      {
+        "label": "Polk's San Francisco City Directory (1955)",
+        "detail": "Lists \"Marota Fred (Eliz) produce wkr h2811 Polk\" right above father Fred's entry at 2035 Larkin."
+      },
+      {
+        "label": "Obituaries of Nicholas V. Marota (2018) & Cecilia Marota Cadelago (2026)",
+        "detail": "Named as surviving brother Fred Marota."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "fernando-marota",
+      "theresa-marota"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "sal-marota",
+      "nick-marota",
+      "cecilia-marota"
+    ]
+  },
+  {
+    "id": "sal-marota",
+    "name": "Salvatore F. \"Sal\" Marota",
+    "shortTitle": "Salvatore \"Sal\" Marota",
+    "maidenName": "",
+    "nicknames": [
+      "Sal"
+    ],
+    "role": "Sibling of Cecilia Marota Cadelago",
+    "generation": -2,
+    "x": 850,
+    "y": 3960,
+    "w": 215,
+    "h": 128,
+    "birthDate": "20th Century",
+    "birthPlace": "San Francisco, California",
+    "deathDate": "Living as of June 2026",
+    "deathPlace": "",
+    "occupations": [
+      "San Francisco Police Officer (SFPD, 1955\u20131963+ Directories)"
+    ],
+    "addresses": [
+      "2035 Larkin St, SF (1963)",
+      "464 43rd Ave, Apt 306, SF (1955)"
+    ],
+    "lineageGroup": "collateral-marota",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "fl. 1955 \u2013 2026 \u00b7 SF",
+    "cardPlace": "San Francisco, CA",
+    "cardDetail": "SFPD Police Officer \u00b7 Brother of Cecilia",
+    "bio": "Salvatore F. (\"Sal\") Marota served alongside his brother Nicholas as a San Francisco Police Department officer, appearing as a city policeman in both the 1955 and 1963 Polk's San Francisco City Directories. He later participated in property trust transfers for the longtime Marota family residence at 2035 Larkin Street and survived his sister Cecilia in June 2026.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Polk's San Francisco City Directories (1955 & 1963)",
+        "detail": "1955: \"Marota Salvatore city police r464 43d av apt 306\" | 1963: \"Marota Salvatore city policemn r2035 Larkin\"."
+      },
+      {
+        "label": "Obituaries of Nicholas V. Marota (2018) & Cecilia Marota Cadelago (2026)",
+        "detail": "Named as surviving brother Salvatore / Sal Marota."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "fernando-marota",
+      "theresa-marota"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "fred-marota-jr",
+      "nick-marota",
+      "cecilia-marota"
+    ]
+  },
+  {
+    "id": "nick-marota",
+    "name": "Nicholas V. \"Nick\" Marota",
+    "shortTitle": "Nicholas V. Marota",
+    "maidenName": "",
+    "nicknames": [
+      "Nick"
+    ],
+    "role": "Sibling of Cecilia Marota Cadelago",
+    "generation": -2,
+    "x": 1105,
+    "y": 3960,
+    "w": 225,
+    "h": 128,
+    "birthDate": "January 19, 1923",
+    "birthPlace": "North Beach (Kearny & Green), San Francisco, CA",
+    "deathDate": "May 22, 2018 (Age 95)",
+    "deathPlace": "Santa Rosa, CA (Entombed Holy Cross Cemetery, Colma)",
+    "occupations": [
+      "Usher, Alhambra Theatre (1940 SF Directory)",
+      "U.S. Coast Guard Veteran (WWII, USS Cambria)",
+      "Co-Proprietor, Nick & Toots Fountain (1955 SF Directory)",
+      "San Francisco Police Officer (25-year SFPD Veteran)"
+    ],
+    "addresses": [
+      "2035 Larkin St, SF (1940\u201342)",
+      "77 Cervantes Blvd, SF (1955)",
+      "Daly City, CA (1963)"
+    ],
+    "lineageGroup": "collateral-marota",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1923 \u2013 2018 \u00b7 Age 95",
+    "cardPlace": "North Beach SF \u2192 Santa Rosa",
+    "cardDetail": "USS Cambria (WWII) \u00b7 25-yr SFPD Veteran",
+    "bio": "Nicholas V. (\"Nick\") Marota was born in North Beach at Kearny and Green Streets on January 19, 1923, graduated from Galileo High School in 1941, and started as an usher at San Francisco's Alhambra Theatre (1940 Directory). During WWII he served in the U.S. Coast Guard aboard the attack transport USS Cambria. After operating \"Nick & Toots Fountain\" in the Marina with his beloved wife of 58 years, Doris Mae \"Dody\" Marota (d. 2005), Nick served 25 years as a San Francisco Police Officer.",
+    "stories": [
+      "Married to Doris Mae \"Dody\" for 58 years; survived by daughters Valerie Marota and Nicole (Jerry) Walker (preceded by daughter Barbara Rommel)."
+    ],
+    "sources": [
+      {
+        "label": "Dignity Memorial & SFPD Widows and Orphans \u2014 Nicholas V. Marota Obituary (2018)",
+        "detail": "Full biography: Jan 19, 1923 \u2013 May 22, 2018; parents Ferdinando & Theresa; Galileo HS '41; USS Cambria; 25-year SFPD; Holy Cross Cemetery, Colma."
+      },
+      {
+        "label": "Polk's San Francisco City Directories (1940, 1942, 1955, 1963)",
+        "detail": "1940: Alhambra Theatre usher at 2035 Larkin | 1955: Nick & Toots Fountain | 1963: city policeman, Daly City."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "fernando-marota",
+      "theresa-marota"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "fred-marota-jr",
+      "sal-marota",
+      "cecilia-marota"
+    ]
+  },
+  {
+    "id": "cecilia-marota",
+    "name": "Cecilia \"Cecile\" (Marota) Cadelago",
+    "shortTitle": "Cecilia Marota Cadelago",
+    "maidenName": "Marota",
+    "nicknames": [
+      "Arcelia Manuela Marota",
+      "Cecile",
+      "Celia",
+      "Ce",
+      "Kai",
+      "Auntie Cece"
+    ],
+    "role": "Paternal Great-Aunt (by Marriage)",
+    "generation": -2,
+    "x": 1385,
+    "y": 3960,
+    "w": 245,
+    "h": 136,
+    "birthDate": "May 16, 1920",
+    "birthPlace": "San Francisco, California",
+    "deathDate": "June 21, 2026 (Age 106)",
+    "deathPlace": "San Francisco, California",
+    "occupations": [
+      "Stenographer & Bookkeeper, Bear Photo Service (1942\u201343 SF Directories)",
+      "Co-Owner & Business Partner, Cadelago Downtown SF Photo Studios & AAA Photos"
+    ],
+    "addresses": [
+      "2035 Larkin St, Russian Hill, SF",
+      "34 Rossi Ave, Lone Mountain, SF (1955\u20131963+)",
+      "Clear Lake (Glenhaven), Lake County, CA"
+    ],
+    "lineageGroup": "collateral-marota",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1920 \u2013 2026 \u00b7 Age 106!",
+    "cardPlace": "San Francisco & Clear Lake",
+    "cardDetail": "Centenarian \u00b7 72 yrs wed to Ernie \u00b7 Photo studios",
+    "bio": "Born Arcelia Manuela Marota on May 16, 1920, in San Francisco, \"Auntie Cece\" (named Cecile by her husband Ernie) lived an extraordinary 106 years, passing on June 21, 2026\u2014remarkably the same calendar day (June 21) as her sister-in-law Helen Cadelago nine years earlier! She attended St. Bridget's, worked as a stenographer and bookkeeper for Bear Photo Service (already listed under her married name Cecilia M. Cadelago in 1942\u201343 SF City Directories), and shared 72 years of marriage and business partnership with Ernie Cadelago running their downtown San Francisco photography studios.",
+    "stories": [
+      "Bear Photo Service Romance: By 1942\u201343, Cecilia was already keeping the books for Bear Photo Service at 2035 Larkin St\u2014the photographic world that soon grew into her and Ernie's own downtown studio at First & Market Streets.",
+      "At 106, Cecilia remained the cherished matriarch bridging Michael's generation back to 1920s North Beach and Russian Hill."
+    ],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Cecilia Marota Cadelago Obituary (June 2026)",
+        "detail": "May 16, 1920 \u2013 June 21, 2026 (age 106); born Arcelia Manuela Marota; 72-yr marriage to Ernie; children Christopher, Terry, Paul, Jean; Evergreen Mortuary of McAvoy O'Hara."
+      },
+      {
+        "label": "Polk's San Francisco City Directories (1942, 1943, 1955, 1963)",
+        "detail": "1942: \"Marota Cecilia M sten Bear Photo Serv r2035 Larkin\" | 1943: \"Cadelago Cecilia M bkpr Bear Photo Serv r2035 Larkin\" | 1955\u201363: \"(Cecilia M)\" at 34 Rossi Ave."
+      },
+      {
+        "label": "Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Named as surviving sister-in-law Cecile Cadelago."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "fernando-marota",
+      "theresa-marota"
+    ],
+    "spouses": [
+      "ernest-cadelago"
+    ],
+    "children": [
+      "christopher-cadelago",
+      "teresa-cadelago",
+      "paul-cadelago",
+      "jean-cadelago"
+    ],
+    "siblings": [
+      "fred-marota-jr",
+      "sal-marota",
+      "nick-marota"
+    ]
+  },
+  {
+    "id": "ernest-cadelago",
+    "name": "Ernest C. \"Ernie\" Cadelago",
+    "shortTitle": "Ernest \"Ernie\" Cadelago",
+    "maidenName": "",
+    "nicknames": [
+      "Ernie"
+    ],
+    "role": "Paternal Great-Uncle",
+    "generation": -2,
+    "x": 1710,
+    "y": 3960,
+    "w": 245,
+    "h": 136,
+    "birthDate": "Prior to 1925 (c. 1918\u20131924 est.)",
+    "birthPlace": "California",
+    "deathDate": "September 24, 2015",
+    "deathPlace": "San Francisco, California",
+    "occupations": [
+      "WWII U.S. Navy Reconnaissance Photographer",
+      "Photographer & Proprietor, AAA Photos / AAA Blueprint & Photographic Studio (15 1st St & 833 Market St R410, SF)"
+    ],
+    "addresses": [
+      "930 Texas St, Potrero Hill, SF (1944 SF Directory)",
+      "34 Rossi Ave, Lone Mountain, SF (1955\u20132015, Tel. SK 2-3696)",
+      "Clear Lake (Glenhaven), CA"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "pre-1925 \u2013 2015 \u00b7 SF",
+    "cardPlace": "930 Texas St \u2192 34 Rossi Ave",
+    "cardDetail": "WWII Navy Photo \u00b7 AAA Photos (1st & Market)",
+    "bio": "Ernest C. (\"Ernie\") Cadelago was the son of Alberto B. Cadelago and Jennie Deri, and older brother of Harry A. Cadelago. During World War II, he served as a U.S. Navy reconnaissance photographer. Returning to San Francisco after living at 930 Texas Street (recorded in the 1944 City Directory), Ernie and his wife of 72 years, Cecilia (\"Cecile\"), built AAA Photos\u2014a beloved San Francisco Financial District fixture at 15 First Street and 833 Market Street. Away from the darkroom, Ernie piloted small private airplanes, captained his motorboat with family at Clear Lake (Glenhaven), and was a gifted self-taught tradesman.",
+    "stories": [
+      "Ernie and Cecile lived at 34 Rossi Avenue near USF for over sixty years\u2014a house still listed in the 1955 and 1963 directories right alongside their daughter Teresa Ann's 1968 USF Sociology graduation."
+    ],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Ernest \"Ernie\" Cadelago Obituary (2015)",
+        "detail": "Died Sept 24, 2015 in SF; WWII Navy reconnaissance photographer; downtown SF photo studios at 1st & Market; Clear Lake motorboating & private pilot; survived by Cecile & 4 children."
+      },
+      {
+        "label": "Polk's San Francisco City Directories (1944, 1955, 1963)",
+        "detail": "1944: \"Cadelage Ernest h930 Texas\" | 1955: \"Cadelago Ernest C (Cecilia) photog h34 Rossi av\" | 1963: \"AAA Photos (Ernest C Cadelago) photog 15 1st / 833 Market R410\"."
+      },
+      {
+        "label": "Tulocay Cemetery Obituary \u2014 Virginia Garibaldi (2013)",
+        "detail": "Names surviving brother Ernest Cadelago (and wife Cecile)."
+      }
+    ],
+    "researchLeads": [
+      "Check 1930 & 1940 U.S. Federal Censuses for 930 Texas St to determine Ernie's exact birth year."
+    ],
+    "parents": [
+      "alberto-cadelago",
+      "jennie-deri"
+    ],
+    "spouses": [
+      "cecilia-marota"
+    ],
+    "children": [
+      "christopher-cadelago",
+      "teresa-cadelago",
+      "paul-cadelago",
+      "jean-cadelago"
+    ],
+    "siblings": [
+      "virginia-cadelago",
+      "angelo-cadelago",
+      "harry-a-cadelago"
+    ]
+  },
+  {
+    "id": "virginia-cadelago",
+    "name": "Virginia (Cadelago) Ceresa Garibaldi",
+    "shortTitle": "Virginia Cadelago Garibaldi",
+    "maidenName": "Cadelago",
+    "nicknames": [],
+    "role": "Paternal Great-Aunt",
+    "generation": -2,
+    "x": 2050,
+    "y": 3960,
+    "w": 250,
+    "h": 136,
+    "birthDate": "January 25, 1917",
+    "birthPlace": "Perkins (near Folsom/Sacramento), CA",
+    "deathDate": "October 12, 2013 (Age 96)",
+    "deathPlace": "Napa, CA (Tulocay Cemetery / Carmelite Monastery Oakville)",
+    "occupations": [
+      "Community Leader \u00b7 St. John's Institute #26 (YLI)",
+      "St. Apollinaris Parish Member"
+    ],
+    "addresses": [
+      "Perkins, CA (1917)",
+      "San Francisco, CA (childhood through mid-life)",
+      "Saratoga, CA",
+      "Napa, CA (c. 1988\u20132013)"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1917 \u2013 2013 \u00b7 Age 96",
+    "cardPlace": "Perkins \u2192 SF \u2192 Saratoga \u2192 Napa",
+    "cardDetail": "Eldest child of Alberto & Jennie \u00b7 Mother of Al Ceresa",
+    "bio": "Virginia Garibaldi (n\u00e9e Cadelago) was the eldest child of Italian immigrants Alberto B. Cadelago and Jennie Deri, born in Perkins, California on January 25, 1917. Moving to San Francisco as a young girl, she spent half her life in the city, later lived in Saratoga, and spent her final 25 years in Napa (overlapping closely with her nephew Harry Jr.'s family there!). She married into the Ceresa family (having son Al Ceresa) and later the Garibaldi family, and was deeply active in the Young Ladies' Institute (St. John's Institute #26) and St. Apollinaris Parish.",
+    "stories": [
+      "Virginia's 2013 Napa obituary is the keystone genealogical bridge connecting the Napa Cadelagos, San Francisco's Ernie & Cecile and Helen Cadelago, and the family's Italian immigrant founders Alberto Cadelago & Jennie Deri back to Perkins in 1917!"
+    ],
+    "sources": [
+      {
+        "label": "Tulocay Cemetery Funeral Home \u2014 Virginia Garibaldi Obituary (Oct 2013)",
+        "detail": "Born Jan 25, 1917, Perkins, CA; died Oct 12, 2013, Napa, CA (age 96); eldest child of Albert Cadelago & Jennie Deri; survived by son Al (Pat) Ceresa, brother Ernest (Cecile) Cadelago, sister-in-law Helen Cadelago."
+      }
+    ],
+    "researchLeads": [
+      "Check California Birth Index (1905\u20131995) under surname phonetic variants or Sacramento County birth records for Virginia Cadelago (Jan 25, 1917)."
+    ],
+    "parents": [
+      "alberto-cadelago",
+      "jennie-deri"
+    ],
+    "spouses": [],
+    "children": [
+      "al-ceresa"
+    ],
+    "siblings": [
+      "ernest-cadelago",
+      "angelo-cadelago",
+      "harry-a-cadelago"
+    ]
+  },
+  {
+    "id": "angelo-cadelago",
+    "name": "Angelo Thomas Cadelago",
+    "shortTitle": "Angelo T. Cadelago",
+    "maidenName": "",
+    "nicknames": [
+      "Angelo"
+    ],
+    "role": "Paternal Great-Uncle",
+    "generation": -2,
+    "x": 2350,
+    "y": 3960,
+    "w": 240,
+    "h": 134,
+    "birthDate": "November 8, 1931",
+    "birthPlace": "San Francisco, California (est.)",
+    "deathDate": "March 28, 2019 (Age 87)",
+    "deathPlace": "Redwood City, California",
+    "occupations": [
+      "Alumnus, Sacred Heart High School, San Francisco (1949 Yearbook)"
+    ],
+    "addresses": [
+      "930 Texas St, SF (childhood est.)",
+      "Redwood City, San Mateo County, CA"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "1931 \u2013 2019 \u00b7 Age 87",
+    "cardPlace": "San Francisco \u2192 Redwood City",
+    "cardDetail": "Sacred Heart HS '49 \u00b7 Youngest brother",
+    "bio": "Angelo Thomas Cadelago was born on November 8, 1931, and grew up in San Francisco, where he appears in the 1949 Sacred Heart High School yearbook (sophomore class). In June 2017, he was named among the surviving relatives (brother-in-law) in Helen Margaret Cadelago's obituary. He lived on the Peninsula in Redwood City and passed away on March 28, 2019, at age 87.",
+    "stories": [
+      "Appearing as a sophomore in Sacred Heart High School's 1949 San Francisco yearbook places Angelo right alongside his brother Harry A. and sister-in-law Helen's Potrero generation."
+    ],
+    "sources": [
+      {
+        "label": "Crippen & Flynn Chapels Memorial \u2014 Redwood City (2019)",
+        "detail": "Records Angelo Thomas Cadelago: November 8, 1931 \u2013 March 28, 2019 (age 87)."
+      },
+      {
+        "label": "SFgenealogy.org \u2014 Sacred Heart High School Yearbook (1949)",
+        "detail": "Lists Angelo Cadelago among the 1949 student body."
+      },
+      {
+        "label": "Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Names surviving brother-in-law Angelo Cadelago."
+      }
+    ],
+    "researchLeads": [
+      "Contact Crippen & Flynn (Redwood City) or inspect the 1940 & 1950 Censuses for 930 Texas St to verify Angelo's household and any descendants."
+    ],
+    "parents": [
+      "alberto-cadelago",
+      "jennie-deri"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "virginia-cadelago",
+      "ernest-cadelago",
+      "harry-a-cadelago"
+    ]
+  },
+  {
+    "id": "alfred-cadelago",
+    "name": "Alfred \"Alf\" Cadelago",
+    "shortTitle": "Alfred \"Alf\" Cadelago",
+    "maidenName": "",
+    "nicknames": [
+      "Alf"
+    ],
+    "role": "Archival Directory Record \u00b7 Kinship Unconfirmed",
+    "generation": -2,
+    "x": 2640,
+    "y": 3960,
+    "w": 235,
+    "h": 130,
+    "birthDate": "Early 20th Century (est.)",
+    "birthPlace": "Unknown",
+    "deathDate": "Unknown",
+    "deathPlace": "Unknown",
+    "occupations": [
+      "Listed in 1940 Polk's San Francisco City Directory"
+    ],
+    "addresses": [
+      "171 Fell St, San Francisco, CA (1940)"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "archival-unconfirmed",
+    "cardDates": "fl. 1940 \u00b7 SF Directory",
+    "cardPlace": "171 Fell St, San Francisco",
+    "cardDetail": "Unconfirmed kinship \u00b7 1940 SF Directory entry",
+    "bio": "In the 1940 Polk's San Francisco City Directory (p. 222), a single entry\u2014\"Cadelago Alf r171 Fell\"\u2014appears immediately beneath \"Cadelago Albt B wtchmn h930 Texas.\" Because Alfred is not named among surviving siblings in Virginia Garibaldi's 2013 obituary or Helen Cadelago's 2017 obituary, his exact kinship to Alberto B. Cadelago (possibly another son who predeceased them, a younger brother/cousin of Alberto, or an unrelated namesake) awaits verification in the 1940 U.S. Census.",
+    "stories": [
+      "Preserved on this parchment with a dashed archival-lead line so no authentic primary-source clue is lost while keeping confirmed bloodlines strictly distinct from unconfirmed leads."
+    ],
+    "sources": [
+      {
+        "label": "Polk's Crocker-Langley San Francisco City Directory (1940, p. 222)",
+        "detail": "Exact transcription: \"Cadelago Albt B wtchmn h930 Texas / \" Alf r171 Fell\"."
+      }
+    ],
+    "researchLeads": [
+      "Look up 171 Fell St in the 1940 U.S. Federal Census Enumeration District for San Francisco to check Alf Cadelago's age, birthplace, and household."
+    ],
+    "parents": [
+      "alberto-cadelago",
+      "jennie-deri"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": []
+  },
+  {
+    "id": "harry-a-cadelago",
+    "name": "Harry A. Cadelago (Sr.)",
+    "shortTitle": "Harry A. Cadelago Sr.",
+    "maidenName": "",
+    "nicknames": [
+      "Harry"
+    ],
+    "role": "Paternal Grandfather",
+    "generation": -2,
+    "x": 3030,
+    "y": 3960,
+    "w": 275,
+    "h": 142,
+    "birthDate": "c. 1925 (age 13 in Feb 1939)",
+    "birthPlace": "California (est.)",
+    "deathDate": "Prior to June 2017",
+    "deathPlace": "San Francisco / Colma, CA",
+    "occupations": [
+      "Gardener (1955 & 1963 Polk's SF City Directories)",
+      "Distance Runner (Napa Valley Marathon)"
+    ],
+    "addresses": [
+      "930 Texas St, Potrero Hill, SF (1939)",
+      "268 Somerset St, Portola District, SF (1955\u20131963+, homeowner \u00a9, Tel. JU 7-9564)"
+    ],
+    "lineageGroup": "direct-cadelago",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "c. 1925 \u2013 pre-2017 \u00b7 SF",
+    "cardPlace": "930 Texas St \u2192 268 Somerset St, SF",
+    "cardDetail": "Gardener \u00b7 1939 Fire Hero \u00b7 Marathoner \u00b7 Grandfather",
+    "bio": "Harry A. Cadelago Sr. was the son of Alberto B. Cadelago and Jennie Deri, and Michael's paternal grandfather. Growing up at 930 Texas Street on Potrero Hill, Harry first made headlines at age 13 in February 1939 when his barking dog alerted him to a midnight fire\u2014and he woke his father Alberto to help save their neighbors. He married Potrero neighbor Helen Margaret Granelli, settled down as a gardener and homeowner at 268 Somerset Street in San Francisco's Portola District (verified in the 1955 & 1963 Polk's Directories, near St. Elizabeth Church), and raised two children: Harry Jr. and Elaine. A passionate long-distance runner, Harry A. also ran the Napa Valley Marathon alongside his son Harry Jr.",
+    "stories": [
+      "The Boy and the Barking Dog (1939): According to the February 1939 Oakland Tribune, 13-year-old Harry Cadelago's dog barked furiously when flames broke out at 930 Texas Street, waking Harry and Alberto in time to rescue the Valverdi family and other tenants.",
+      "Passing the Torch of Running: Historical Napa Valley Marathon results list both Harry Cadelago of San Francisco and Harry Cadelago Jr. of Napa\u2014linking grandfather, father, and brother Joe across generations of Napa Valley miles!"
+    ],
+    "sources": [
+      {
+        "label": "Polk's San Francisco City Directories (1955 & 1963)",
+        "detail": "1955: \"Cadelago Harry A (Helen M) gdnr h268 Somerset\" (JU 7-9564, homeowner \u00a9) | 1963: \"Cadelago Harry A (Helen M) gdnr h268 Somerset\"."
+      },
+      {
+        "label": "Oakland Tribune (February 1939, via NewspaperArchive)",
+        "detail": "Identifies 13-year-old Harry Cadelago and father Alberto Cadelago at 930 Texas Street."
+      },
+      {
+        "label": "Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Names \"the late Harry A. Cadelago,\" children Harry (Rosanne) and Elaine (Jim) King, and grandchildren."
+      },
+      {
+        "label": "Napa Valley Marathon Historical Results",
+        "detail": "Documents both Harry Cadelago (San Francisco) and Harry Cadelago Jr. (Napa) in race records."
+      }
+    ],
+    "researchLeads": [
+      "Search FamilySearch Italian Cemetery (Colma) archives & Social Security Death Index / California Death Index for Harry A. Cadelago's exact birth & death dates.",
+      "Check 1930 & 1940 U.S. Federal Censuses at 930 Texas St."
+    ],
+    "parents": [
+      "alberto-cadelago",
+      "jennie-deri"
+    ],
+    "spouses": [
+      "helen-granelli"
+    ],
+    "children": [
+      "harry-cadelago-jr",
+      "elaine-cadelago-king"
+    ],
+    "siblings": [
+      "virginia-cadelago",
+      "ernest-cadelago",
+      "angelo-cadelago"
+    ]
+  },
+  {
+    "id": "helen-granelli",
+    "name": "Helen Margaret (Granelli) Cadelago",
+    "shortTitle": "Helen M. Granelli Cadelago",
+    "maidenName": "Granelli",
+    "nicknames": [],
+    "role": "Paternal Grandmother",
+    "generation": -2,
+    "x": 3430,
+    "y": 3960,
+    "w": 275,
+    "h": 142,
+    "birthDate": "April 22, 1926",
+    "birthPlace": "San Francisco, California (Potrero District)",
+    "deathDate": "June 21, 2017 (Age 91)",
+    "deathPlace": "San Francisco, CA (Buried The Italian Cemetery, Colma)",
+    "occupations": [
+      "Clerk, Wells Fargo Bank & Union Trust Co. (1944 SF Directory)",
+      "St. Elizabeth Over 50 Club Member \u00b7 Cook, Seamstress & Crafter"
+    ],
+    "addresses": [
+      "534 & 468 Utah St, Potrero District, SF (childhood\u20131944)",
+      "268 Somerset St, Portola District, SF (1955\u20132017)",
+      "466 Utah St (Helen M. Cadelago Trust)"
+    ],
+    "lineageGroup": "direct-granelli",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1926 \u2013 2017 \u00b7 Age 91",
+    "cardPlace": "Potrero \u2192 268 Somerset St, SF",
+    "cardDetail": "Wells Fargo Clerk '44 \u00b7 Colma Italian Cemetery",
+    "bio": "Born in San Francisco on April 22, 1926, to Bedonia immigrants Giuseppe and Clementina Albina (Bonardi) Granelli, Helen Margaret Granelli grew up in the Potrero District on Utah Street. She attended Daniel Webster Grammar School and graduated from Commerce High School in 1944\u2014listed that very year in Polk's San Francisco City Directory as a clerk at Wells Fargo Bank & Union Trust Co. She married Potrero neighbor Harry A. Cadelago, raising Harry Jr. and Elaine on Somerset Street in the Portola District. Devoted to St. Elizabeth Church (Somerset & Wayland Sts) and her Commerce HS alumni circle, Helen loved cooking, sewing, crafting, and travel, and was laid to rest at The Italian Cemetery in Colma in June 2017.",
+    "stories": [
+      "Commerce High '44 to Wells Fargo: The 1944 Polk's San Francisco Directory preserves a snapshot of 18-year-old Helen right at graduation: \"Granelli Helen M clk WFB&UTCo r468 Utah.\"",
+      "Her 2017 obituary explicitly celebrates all four of her grandchildren: Angela (Chad) Zullinger, Joseph (Amanda) Cadelago, Michael Cadelago, and Robert King."
+    ],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (June 2017)",
+        "detail": "Born April 22, 1926, SF; died June 21, 2017 (age 91); parents Giussepi & Albina Granelli; Daniel Webster & Commerce HS '44; St. Elizabeth Church; Italian Cemetery, Colma; names children, grandchildren, and great-grandchildren."
+      },
+      {
+        "label": "Polk's San Francisco City Directories (1942, 1943, 1944, 1955, 1963)",
+        "detail": "1942\u201343: \"Helen r468 Utah\" | 1944: \"Granelli Helen M clk WFB&UTCo r468 Utah\" | 1955\u201363: \"Cadelago Harry A (Helen M) gdnr h268 Somerset\"."
+      },
+      {
+        "label": "San Francisco Property Records \u2014 466 Utah St",
+        "detail": "Linked historically to the Helen M. Cadelago Trust adjacent to her parents' 468 Utah St property."
+      }
+    ],
+    "researchLeads": [
+      "Look up Helen's grave plot at The Italian Cemetery (540 F St, Colma) to check whether Harry A. Cadelago and Giuseppe & Albina Granelli share adjacent plots."
+    ],
+    "parents": [
+      "giuseppe-granelli",
+      "albina-bonardi"
+    ],
+    "spouses": [
+      "harry-a-cadelago"
+    ],
+    "children": [
+      "harry-cadelago-jr",
+      "elaine-cadelago-king"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "robert-james-phillips",
+    "name": "Robert James Phillips",
+    "shortTitle": "Robert James Phillips",
+    "maidenName": "",
+    "nicknames": [
+      "Bob"
+    ],
+    "role": "Maternal Grandfather",
+    "generation": -2,
+    "x": 5110,
+    "y": 3960,
+    "w": 285,
+    "h": 142,
+    "birthDate": "May 23, 1920",
+    "birthPlace": "Oakland, Alameda County, California",
+    "deathDate": "c. 2011 (Age ~91\u201392)",
+    "deathPlace": "Lake County, California (Buried Upper Lake, CA)",
+    "occupations": [
+      "WWII Draft Registrant",
+      "Northern California Resident"
+    ],
+    "addresses": [
+      "Oakland, CA (1920)",
+      "Analy Judicial Township (Sebastopol area), Sonoma Co., CA (1940)",
+      "Napa & Upper Lake, Lake Co., CA"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "1920 \u2013 c. 2011 \u00b7 Oakland \u2192 Upper Lake",
+    "cardPlace": "Oakland \u2192 Sonoma \u2192 Napa / Upper Lake",
+    "cardDetail": "1940 Sebastopol \u00b7 Husband of Sadie Wilks \u00b7 Bur. Upper Lake",
+    "bio": "Born May 23, 1920 in Oakland, Alameda County, California to Walter Leondus Phillips and Vesta A. Atkinson, Robert James Phillips grew up in Northern California\u2014appearing in the 1940 U.S. Federal Census in Analy Judicial Township (Sebastopol area, Sonoma County) and registering for WWII military service in California. He married Sadie Paddy Wilks, raising their daughter Margery V. Phillips in Napa before spending later years in Lake County and resting in Upper Lake beside three generations of Ewing and Phillips pioneers (c. 2011, age ~91\u201392).",
+    "stories": [
+      "Returning to Ancestral Soil: Nearly a century after his great-grandparents Jonathan & Louisa Ewing and grandparents Luther & Mary Delilah Phillips were laid to rest at Upper Lake Cemetery, Robert James Phillips returned home to Upper Lake."
+    ],
+    "sources": [
+      {
+        "label": "FamilySearch Records & 1940 U.S. Census / WWII Draft Registration",
+        "detail": "Confirms May 23, 1920 Oakland birth to Walter Leondus Phillips & Vesta Atkinson, 1940 Analy Twp Sonoma residence, spouse Sadie Paddy Wilks, and c. 2011 Upper Lake burial."
+      }
+    ],
+    "researchLeads": [
+      "Use browser on Lake County Record-Bee / Napa Valley Register (c. 2011) and Find a Grave Upper Lake Cemetery to capture exact 2011 death date and names of Margery's siblings/aunts/uncles."
+    ],
+    "parents": [
+      "walter-leonidas-phillips",
+      "vesta-atkinson"
+    ],
+    "spouses": [
+      "sadie-paddy-wilks"
+    ],
+    "children": [
+      "margery-phillips-cadelago"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "sadie-paddy-wilks",
+    "name": "Sadie Paddy (Wilks) Phillips",
+    "shortTitle": "Sadie Paddy Wilks",
+    "maidenName": "Wilks",
+    "nicknames": [
+      "Sadie Wilks",
+      "Sadie Phillips",
+      "Sadie Paddy"
+    ],
+    "role": "Maternal Grandmother",
+    "generation": -2,
+    "x": 5530,
+    "y": 3960,
+    "w": 285,
+    "h": 142,
+    "birthDate": "20th Century (awaiting primary vital index)",
+    "birthPlace": "Northern California (Upper Lake / Lake / Napa / Sonoma region)",
+    "deathDate": "Unindexed in open CLI APIs",
+    "deathPlace": "Northern California (est.)",
+    "occupations": [
+      "Matriarch of the Napa / Lake County Phillips Line"
+    ],
+    "addresses": [
+      "Lake County (Upper Lake) & Napa, CA"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-secondary",
+    "cardDates": "fl. Mid-20th c. \u00b7 Lake Co. & Napa",
+    "cardPlace": "Upper Lake / Napa, California",
+    "cardDetail": "Michael's Maternal Grandmother (#1 Research Priority)",
+    "bio": "Sadie Paddy Wilks (known in the family as Sadie Wilks and indexed in FamilySearch beside Robert James Phillips as Sadie Paddy Wilks) is Michael John Cadelago's maternal grandmother, spouse of Robert James Phillips (1920\u2013c. 2011), and mother of Margery V. (Phillips) Cadelago. #1 Browser-Agent Research Frontier: Both 'Paddy' (a historic Lake County surname documented in Upper Lake/Lake County archives alongside Indigenous Pomo/Wappo or local pioneer lineages) and 'Wilks'/'Wilkes' require interactive FamilySearch Census (1920\u20131940 Lake/Mendocino/Sonoma/Napa, including Indian Population Schedules) and Lake County Library Mauldin Notes inspection behind authenticated/browser portals.",
+    "stories": [
+      "Family Confirmation Meets Archival Index: User Michael Cadelago confirmed his maternal grandmother's name as Sadie Wilks, matching the FamilySearch linkage 'Sadie Paddy Wilks' tied to Robert James Phillips and Upper Lake."
+    ],
+    "sources": [
+      {
+        "label": "Family Confirmation (Michael John Cadelago) & FamilySearch Tree Profile Linkage",
+        "detail": "Independently confirms maternal grandmother Sadie (Paddy) Wilks paired with Robert James Phillips (1920\u20132011, Upper Lake, CA)."
+      }
+    ],
+    "researchLeads": [
+      "PRIORITY 1 (Browser): Log into FamilySearch.org to open Robert James Phillips's tree page and inspect Sadie Paddy Wilks's attached parents, 1920\u20131950 censuses, and California Marriage Index.",
+      "Check Lake County Special Collections / Mauldin Notes and CAGenWeb Upper Lake Cemetery via browser for 'Paddy', 'Wilks', and 'Wilkes'."
+    ],
+    "parents": [],
+    "spouses": [
+      "robert-james-phillips"
+    ],
+    "children": [
+      "margery-phillips-cadelago"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "christopher-cadelago",
+    "name": "Christopher Cadelago",
+    "shortTitle": "Christopher Cadelago",
+    "maidenName": "",
+    "nicknames": [
+      "Chris"
+    ],
+    "role": "First Cousin Once Removed",
+    "generation": -1,
+    "x": 1030,
+    "y": 4440,
+    "w": 225,
+    "h": 126,
+    "birthDate": "20th Century",
+    "birthPlace": "San Francisco, California",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "Son of Ernest & Cecilia Cadelago (Archival note on SF journalist namesake)"
+    ],
+    "addresses": [
+      "San Francisco, CA (childhood est.)"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "SF \u00b7 Son of Ernie & Cecile",
+    "cardPlace": "San Francisco, CA",
+    "cardDetail": "Named in 2015 & 2026 family obituaries",
+    "bio": "Christopher Cadelago is named as a child of Ernest \"Ernie\" and Cecilia \"Cecile\" Cadelago in both Ernie's 2015 obituary and Cecilia's 2026 obituary. Archival & Identity Note: Prominent San Francisco native and UC Berkeley alumnus Christopher (\"Chris\") Cadelago (California Bureau Chief / Executive Editor at POLITICO, formerly San Francisco Chronicle & Sacramento Bee) is a well-known public figure in California media; public obituaries identify Ernie & Cecile's son by name without explicitly confirming whether he is the journalist or a father/namesake across generations.",
+    "stories": [
+      "Consistent with our strict verification standards, both the verified obituary placement and the archival note on POLITICO's Chris Cadelago are recorded without assuming an unverified identity match."
+    ],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Obituaries of Ernest (2015) & Cecilia Cadelago (2026)",
+        "detail": "Lists Christopher among the four children of Ernest and Cecilia Cadelago."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "ernest-cadelago",
+      "cecilia-marota"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "teresa-cadelago",
+      "paul-cadelago",
+      "jean-cadelago"
+    ]
+  },
+  {
+    "id": "teresa-cadelago",
+    "name": "Teresa Ann \"Terry\" Cadelago",
+    "shortTitle": "Teresa Ann \"Terry\" Cadelago",
+    "maidenName": "Cadelago",
+    "nicknames": [
+      "Terry",
+      "Terri"
+    ],
+    "role": "First Cousin Once Removed",
+    "generation": -1,
+    "x": 1290,
+    "y": 4440,
+    "w": 225,
+    "h": 126,
+    "birthDate": "c. 1946 (est. from USF '68)",
+    "birthPlace": "San Francisco, California",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "Sociology Graduate, University of San Francisco (Class of 1968)"
+    ],
+    "addresses": [
+      "34 Rossi Ave, San Francisco (adjacent to USF campus)"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "USF Class of '68 \u00b7 SF",
+    "cardPlace": "San Francisco, CA",
+    "cardDetail": "B.A. Sociology, USF \u00b7 Daughter of Ernie & Cecile",
+    "bio": "Teresa Ann (\"Terry\" / \"Terri\") Cadelago is the daughter of Ernest and Cecilia Cadelago. Listed as a Sociology major from San Francisco in the University of San Francisco Class of 1968 roster (published on SFgenealogy.org), she grew up just blocks from USF's Lone Mountain campus on Rossi Avenue.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "SFgenealogy.org \u2014 University of San Francisco Class of 1968 Roster",
+        "detail": "Records \"Teresa Ann Cadelago, Sociology major from San Francisco.\""
+      },
+      {
+        "label": "Obituaries of Ernest (2015) & Cecilia Cadelago (2026)",
+        "detail": "Names daughter Terri / Terry."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "ernest-cadelago",
+      "cecilia-marota"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "christopher-cadelago",
+      "paul-cadelago",
+      "jean-cadelago"
+    ]
+  },
+  {
+    "id": "paul-cadelago",
+    "name": "Paul Cadelago",
+    "shortTitle": "Paul Cadelago",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "First Cousin Once Removed",
+    "generation": -1,
+    "x": 1550,
+    "y": 4440,
+    "w": 225,
+    "h": 126,
+    "birthDate": "20th Century",
+    "birthPlace": "San Francisco, California",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [],
+    "addresses": [
+      "San Francisco Bay Area"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "SF \u00b7 Son of Ernie & Cecile",
+    "cardPlace": "San Francisco, CA",
+    "cardDetail": "Named in 2015 & 2026 family obituaries",
+    "bio": "Paul Cadelago is the son of Ernest \"Ernie\" and Cecilia \"Cecile\" Cadelago, named among their four children in both the 2015 San Francisco Chronicle obituary for Ernest and the 2026 obituary for Cecilia.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Obituaries of Ernest (2015) & Cecilia Cadelago (2026)",
+        "detail": "Named among surviving children Christopher, Terry/Terri, Paul, and Jean."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "ernest-cadelago",
+      "cecilia-marota"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "christopher-cadelago",
+      "teresa-cadelago",
+      "jean-cadelago"
+    ]
+  },
+  {
+    "id": "jean-cadelago",
+    "name": "Jean Cadelago",
+    "shortTitle": "Jean Cadelago",
+    "maidenName": "Cadelago",
+    "nicknames": [],
+    "role": "First Cousin Once Removed",
+    "generation": -1,
+    "x": 1810,
+    "y": 4440,
+    "w": 225,
+    "h": 126,
+    "birthDate": "20th Century",
+    "birthPlace": "San Francisco, California",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [],
+    "addresses": [
+      "San Francisco Bay Area"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "SF \u00b7 Daughter of Ernie & Cecile",
+    "cardPlace": "San Francisco, CA",
+    "cardDetail": "Named in 2015 & 2026 family obituaries",
+    "bio": "Jean Cadelago is the daughter of Ernest \"Ernie\" and Cecilia \"Cecile\" Cadelago, named among their four children in both Ernie's 2015 obituary and Cecilia's 2026 obituary.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Obituaries of Ernest (2015) & Cecilia Cadelago (2026)",
+        "detail": "Named among surviving children Christopher, Terry/Terri, Paul, and Jean."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "ernest-cadelago",
+      "cecilia-marota"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "christopher-cadelago",
+      "teresa-cadelago",
+      "paul-cadelago"
+    ]
+  },
+  {
+    "id": "al-ceresa",
+    "name": "Al Ceresa",
+    "shortTitle": "Al Ceresa (& Pat)",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "First Cousin Once Removed",
+    "generation": -1,
+    "x": 2100,
+    "y": 4440,
+    "w": 235,
+    "h": 128,
+    "birthDate": "20th Century",
+    "birthPlace": "California",
+    "deathDate": "Living as of 2013",
+    "deathPlace": "",
+    "occupations": [],
+    "addresses": [
+      "Northern California"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "CA \u00b7 Son of Virginia",
+    "cardPlace": "California",
+    "cardDetail": "Married to Pat Ceresa \u00b7 Virginia's son",
+    "bio": "Al Ceresa is the son of Virginia (Cadelago) Ceresa Garibaldi and grandson of Italian immigrants Alberto B. Cadelago and Jennie Deri. He and his wife Pat Ceresa are named as Virginia's surviving son and daughter-in-law in her October 2013 Tulocay Cemetery obituary in Napa.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Tulocay Cemetery Obituary \u2014 Virginia Garibaldi (Oct 2013)",
+        "detail": "\"Survived by her son and daughter-in-law, Al and Pat Ceresa.\""
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "virginia-cadelago"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": []
+  },
+  {
+    "id": "elaine-cadelago-king",
+    "name": "Elaine (Cadelago) King",
+    "shortTitle": "Elaine Cadelago King",
+    "maidenName": "Cadelago",
+    "nicknames": [],
+    "role": "Paternal Aunt",
+    "generation": -1,
+    "x": 2700,
+    "y": 4440,
+    "w": 245,
+    "h": 132,
+    "birthDate": "Mid-20th Century",
+    "birthPlace": "San Francisco, California (est.)",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [],
+    "addresses": [
+      "268 Somerset St, San Francisco (youth est.)"
+    ],
+    "lineageGroup": "collateral-king",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "SF \u00b7 Living",
+    "cardPlace": "San Francisco Bay Area",
+    "cardDetail": "Daughter of Harry A. & Helen \u00b7 Mother of Robert King",
+    "bio": "Elaine (Cadelago) King is the daughter of Harry A. Cadelago Sr. and Helen Margaret Granelli, and sister of Harry Cadelago Jr. She married Jim King, and together they raised their son Robert King.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Lists \"loving mother of Harry (Rosanne) Cadelago and Elaine (Jim) King\" and grandson Robert King."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "harry-a-cadelago",
+      "helen-granelli"
+    ],
+    "spouses": [
+      "jim-king"
+    ],
+    "children": [
+      "robert-king"
+    ],
+    "siblings": [
+      "harry-cadelago-jr"
+    ]
+  },
+  {
+    "id": "jim-king",
+    "name": "Jim King",
+    "shortTitle": "Jim King",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Paternal Uncle (by Marriage)",
+    "generation": -1,
+    "x": 3030,
+    "y": 4440,
+    "w": 230,
+    "h": 130,
+    "birthDate": "Mid-20th Century",
+    "birthPlace": "",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [],
+    "addresses": [
+      "San Francisco Bay Area"
+    ],
+    "lineageGroup": "collateral-king",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Bay Area \u00b7 Living",
+    "cardPlace": "California",
+    "cardDetail": "Husband of Elaine Cadelago King",
+    "bio": "Jim King is the husband of Elaine (Cadelago) King and father of Robert King, named in Helen Margaret Cadelago's June 2017 San Francisco obituary.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Named as spouse of Elaine King."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "elaine-cadelago-king"
+    ],
+    "children": [
+      "robert-king"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "rosanne-cadelago",
+    "name": "Rosanne Cadelago",
+    "shortTitle": "Rosanne Cadelago",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Wife of Harry Cadelago Jr.",
+    "generation": -1,
+    "x": 3700,
+    "y": 4440,
+    "w": 240,
+    "h": 132,
+    "birthDate": "20th Century",
+    "birthPlace": "California (est.)",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "Member of the Napa Cadelago Family"
+    ],
+    "addresses": [
+      "Napa, California"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Napa, CA \u00b7 Living",
+    "cardPlace": "Napa, California",
+    "cardDetail": "Wife of Harry Cadelago Jr.",
+    "bio": "Rosanne Cadelago is named as the wife of Harry Cadelago Jr. (\"Harry (Rosanne) Cadelago\") in the June 2017 San Francisco obituary of Helen Margaret Cadelago. Following the addition of Michael's mother Margery V. (Phillips) Cadelago to the parchment, Rosanne is charted cleanly as Harry Jr.'s later spouse in Napa.",
+    "stories": [
+      "Scribe's Note: Both spouses in Harry Cadelago Jr.'s Napa family story are respectfully distinguished on this parchment\u2014Margery V. Phillips as mother of Angela, Michael, and Joe, and Rosanne as Harry Jr.'s wife named in 2017."
+    ],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Lists \"loving mother of Harry (Rosanne) Cadelago.\""
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "harry-cadelago-jr"
+    ],
+    "children": [],
+    "siblings": []
+  },
+  {
+    "id": "harry-cadelago-jr",
+    "name": "Harry Cadelago Jr.",
+    "shortTitle": "Harry Cadelago Jr.",
+    "maidenName": "",
+    "nicknames": [
+      "Harry"
+    ],
+    "role": "Father of Michael John Cadelago",
+    "generation": -1,
+    "x": 4100,
+    "y": 4440,
+    "w": 290,
+    "h": 146,
+    "birthDate": "Mid-20th Century",
+    "birthPlace": "San Francisco, California (est.)",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "Instrumental Music Director, Napa High School (retired 2008)",
+      "Conductor, Napa Valley College Orchestra & Wind Ensemble",
+      "Composer (Gantt Music: \"A Journey For Tomorrow\", \"A Moment In Time\")",
+      "Assistant Conductor & Tuba Player, Sonoma Hometown Band",
+      "Marathon Runner (Napa Valley Marathon Legacy Program)"
+    ],
+    "addresses": [
+      "268 Somerset St, San Francisco (youth est.)",
+      "Napa Valley, California"
+    ],
+    "lineageGroup": "direct-cadelago",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "SF \u2192 Napa, CA \u00b7 Living",
+    "cardPlace": "Napa Valley, California",
+    "cardDetail": "Music Director \u00b7 Composer \u00b7 Marathon Legacy",
+    "bio": "Harry Cadelago Jr.\u2014son of Harry A. Cadelago Sr. and Helen Margaret Granelli, and father of Angela, Michael John, and Joseph Cadelago (with Margery V. Phillips)\u2014is one of Northern California's most respected music educators and conductors. For decades, he served as Instrumental Music Director at Napa High School (retiring in 2008), leading marching bands, concert bands, jazz bands, and orchestras on memorable performances and tours from Hawaii to England. He also conducted the Napa Valley College Orchestra and Wind Ensemble (including a November 2019 concert with the Generation Gap Big Band), composed original band works published via Gantt Music, and continues performing on tuba and serving as Assistant Conductor of the Sonoma Hometown Band. Outside the concert hall, he is a celebrated long-distance runner honored in the Napa Valley Marathon Legacy Program. Later in life, he married Rosanne Cadelago (named in Helen's 2017 obituary).",
+    "stories": [
+      "A Family Symphony: Music and endurance athletics run hand-in-hand in Harry Jr.'s branch\u2014from Harry Sr.'s San Francisco marathon starts and Harry Jr.'s Napa High School podium to daughter Angela's San Francisco Opera career and son Joe & Michael's running and cycling pursuits."
+    ],
+    "sources": [
+      {
+        "label": "Napa High Band / NVUSD & North Bay Bohemian",
+        "detail": "Documents Harry Cadelago's decades as Napa High Instrumental Music Director through his 2008 retirement and international tours."
+      },
+      {
+        "label": "Sonoma Sun & Gantt Music",
+        "detail": "Profiles his work as Napa Valley College conductor, published composer (\"A Journey For Tomorrow\", \"A Moment In Time\"), and Sonoma Hometown Band assistant conductor & tuba player."
+      },
+      {
+        "label": "Napa Valley Marathon Legacy Program",
+        "detail": "Recognizes Harry Cadelago Jr. among multi-decade consecutive marathon finishers."
+      },
+      {
+        "label": "Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Names son Harry (Rosanne) Cadelago."
+      }
+    ],
+    "researchLeads": [
+      "Confirm marriage dates and Napa family milestones via local Napa Valley Register archives or family records."
+    ],
+    "parents": [
+      "harry-a-cadelago",
+      "helen-granelli"
+    ],
+    "spouses": [
+      "margery-phillips-cadelago",
+      "rosanne-cadelago"
+    ],
+    "children": [
+      "angela-cadelago-zullinger",
+      "michael-john-cadelago",
+      "joseph-cadelago"
+    ],
+    "siblings": [
+      "elaine-cadelago-king"
+    ]
+  },
+  {
+    "id": "margery-phillips-cadelago",
+    "name": "Margery V. (Phillips) Cadelago",
+    "shortTitle": "Margery V. Phillips",
+    "maidenName": "Phillips",
+    "nicknames": [
+      "Margery V. Phillips",
+      "Margery Cadelago"
+    ],
+    "role": "Mother of Michael John Cadelago",
+    "generation": -1,
+    "x": 4680,
+    "y": 4440,
+    "w": 290,
+    "h": 146,
+    "birthDate": "January 1948",
+    "birthPlace": "California (Upper Lake / Napa region)",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "Napa High School Alumna (Class of 1966)"
+    ],
+    "addresses": [
+      "Napa, California (Class of 1966 \u2013 Present)"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "confidence": "verified-primary",
+    "cardDates": "b. Jan 1948 \u00b7 Napa HS '66 \u00b7 Living",
+    "cardPlace": "Napa, California",
+    "cardDetail": "Mother of Angela, Michael & Joseph Cadelago",
+    "bio": "Born in January 1948, Margery V. (Phillips) Cadelago is Michael John Cadelago's mother, daughter of Robert James Phillips and Sadie Paddy Wilks, and a proud alumna of Napa High School (Class of 1966). Note her middle initial 'V.' honoring maternal great-grandmother Vesta A. Atkinson (who spent her late years in Napa through 1965). Married to Harry Cadelago Jr., Margery is the mother of Angela (Cadelago) Zullinger, Michael John Cadelago, and Joseph Cadelago.",
+    "stories": [
+      "Completing the Parchment: Tracing Margery's line unlocked ten verified generations on this chart\u2014connecting Napa Valley back through Upper Lake pioneers, 19th-century Chicago physicist Dr. Philip Atkinson, Revolutionary Patriots David Kirby and Leonard Douthitt Tarrant, 1668 County Mayo/Sligo, and 1626 Norman Huguenots in Virginia!"
+    ],
+    "sources": [
+      {
+        "label": "Napa High School Alumni Registry (ClassCreator, Class of 1966)",
+        "detail": "Records \"Margery V. Phillips (Cadelago)\", Napa High School Class of 1966."
+      },
+      {
+        "label": "Public Napa Biographical Indexes & Family Confirmation",
+        "detail": "Confirms Jan 1948 birth, Napa residence (city only kept for privacy), mother of Angela, Michael, and Joe, and parentage Robert James Phillips & Sadie Wilks."
+      }
+    ],
+    "researchLeads": [
+      "Optionally inspect Napa High School '66 Senior Annual & local Napa archives with a browser to verify any siblings (maternal aunts/uncles of Michael)."
+    ],
+    "parents": [
+      "robert-james-phillips",
+      "sadie-paddy-wilks"
+    ],
+    "spouses": [
+      "harry-cadelago-jr"
+    ],
+    "children": [
+      "angela-cadelago-zullinger",
+      "michael-john-cadelago",
+      "joseph-cadelago"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "robert-king",
+    "name": "Robert King",
+    "shortTitle": "Robert King",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "First Cousin of Michael John Cadelago",
+    "generation": 0,
+    "x": 2865,
+    "y": 4860,
+    "w": 230,
+    "h": 128,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "California (est.)",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [],
+    "addresses": [
+      "San Francisco Bay Area"
+    ],
+    "lineageGroup": "collateral-king",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Bay Area \u00b7 Living",
+    "cardPlace": "California",
+    "cardDetail": "Son of Elaine & Jim King \u00b7 Cousin of Michael",
+    "bio": "Robert King is Michael's first cousin, the son of Elaine (Cadelago) King and Jim King, and grandson of Harry A. and Helen Margaret Cadelago.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Named among Helen's four grandchildren alongside Angela, Joseph, and Michael."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "elaine-cadelago-king",
+      "jim-king"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": []
+  },
+  {
+    "id": "chad-zullinger",
+    "name": "Chad Zullinger",
+    "shortTitle": "Chad Zullinger",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Brother-in-Law",
+    "generation": 0,
+    "x": 3490,
+    "y": 4860,
+    "w": 235,
+    "h": 130,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [],
+    "addresses": [
+      "San Francisco Bay Area / Northern CA"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Bay Area \u00b7 Living",
+    "cardPlace": "California",
+    "cardDetail": "Husband of Angela \u00b7 Father of Ellen & Hannah",
+    "bio": "Chad Zullinger is the husband of Angela (Cadelago) Zullinger and father of Ellen and Hannah Zullinger, named in Helen Margaret Cadelago's June 2017 obituary.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Named as spouse of Angela Zullinger."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "angela-cadelago-zullinger"
+    ],
+    "children": [
+      "ellen-zullinger",
+      "hannah-zullinger"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "angela-cadelago-zullinger",
+    "name": "Angela (Cadelago) Zullinger",
+    "shortTitle": "Angela Cadelago Zullinger",
+    "maidenName": "Cadelago",
+    "nicknames": [],
+    "role": "Sister of Michael John Cadelago",
+    "generation": 0,
+    "x": 3850,
+    "y": 4860,
+    "w": 275,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "Napa, California",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "Director of Finance, Sacramento Philharmonic & Opera",
+      "Coloratura Soprano (20 Years, San Francisco Opera Chorus; Jarvis Conservatory; Music in the Vineyards)",
+      "Certified Public Accountant (CPA)"
+    ],
+    "addresses": [
+      "Napa & San Francisco Bay Area, CA"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Napa \u2192 SF \u00b7 Living",
+    "cardPlace": "Napa & San Francisco, CA",
+    "cardDetail": "Dir. of Finance, Sac Phil \u00b7 SF Opera Chorus",
+    "bio": "A native of Napa and daughter of Harry Cadelago Jr. and Margery V. (Phillips) Cadelago, Angela (Cadelago) Zullinger is an accomplished coloratura soprano, Certified Public Accountant, and arts executive serving as Director of Finance for the Sacramento Philharmonic & Opera. Trained locally in voice with Carolyn Bisel and piano with Marian Long, Angela sang for twenty years with the San Francisco Opera Chorus as well as regional symphony orchestras, Jarvis Conservatory, and Music in the Vineyards. She married Chad Zullinger, and they have two daughters, Ellen and Hannah.",
+    "stories": [
+      "Continuing the family's San Francisco-Napa bond, Angela returned from Napa to perform on the historic stage of the San Francisco Opera\u2014just across town from where her grandparents Helen and Harry A. built their family home."
+    ],
+    "sources": [
+      {
+        "label": "Jarvis Conservatory, Music in the Vineyards & AudienceAccess Biographies",
+        "detail": "Confirms Napa native Angela Cadelago, daughter of Napa HS Music Director Harry Cadelago, San Francisco Opera Chorus soprano & CPA."
+      },
+      {
+        "label": "Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Lists granddaughter Angela (Chad) Zullinger and great-granddaughters Ellen and Hannah Zullinger."
+      },
+      {
+        "label": "Sacramento Philharmonic & Opera \u2014 Staff Biography",
+        "detail": "Profiles Angela Zullinger as Director of Finance following a 20-year singing career in the San Francisco Opera Chorus."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "harry-cadelago-jr",
+      "margery-phillips-cadelago"
+    ],
+    "spouses": [
+      "chad-zullinger"
+    ],
+    "children": [
+      "ellen-zullinger",
+      "hannah-zullinger"
+    ],
+    "siblings": [
+      "michael-john-cadelago",
+      "joseph-cadelago"
+    ]
+  },
+  {
+    "id": "michael-john-cadelago",
+    "name": "Michael John Cadelago",
+    "shortTitle": "Michael John Cadelago",
+    "maidenName": "",
+    "nicknames": [
+      "Michael"
+    ],
+    "role": "Proband \u00b7 Subject of This Chart",
+    "generation": 0,
+    "x": 4390,
+    "y": 4860,
+    "w": 320,
+    "h": 154,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "California",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "Regional Cycling & Cyclocross Enthusiast"
+    ],
+    "addresses": [
+      "Napa Valley / Pacific Northwest"
+    ],
+    "lineageGroup": "direct-cadelago",
+    "isDirectLine": true,
+    "isProband": true,
+    "confidence": "verified-primary",
+    "cardDates": "Proband \u00b7 Living",
+    "cardPlace": "California \u2192 Pacific Northwest",
+    "cardDetail": "Son of Harry Jr. & Margery V. Phillips \u00b7 Proband",
+    "bio": "Michael John Cadelago is the subject (proband) of this hand-sketched genealogical chart\u2014uniting his father Harry Cadelago Jr.'s Northern Italian heritage (Alberto B. Cadelago of Liguria, Jennie Deri of Tuscany/Liguria, and Giuseppe Granelli & Clementina Albina Bonardi of Bedonia, Parma \u2192 Potrero Hill, San Francisco \u2192 Napa) with his mother Margery V. (Phillips) Cadelago's multi-century American, Anglo-Irish, and Huguenot ancestry (Phillips, Ewing, Atkinson, Wilks, Kirby, Tarrant, Hudson, Leech, Orme, Campbell, Owen, Brooke & Van Doveracke\u2014stretching from 1626 Normandy and 17th-century Colonial Virginia and County Sligo/Mayo through Revolutionary War Patriots, Knox College scholar Dr. Philip Atkinson, and pioneer Lake County homesteaders to Oakland, Upper Lake, and Napa). Public athletic logs note his participation in Northern California and Pacific Northwest cycling and cyclocross racing.",
+    "stories": [
+      "Two Hemispheres Converging in Napa: Through his parents Harry Jr. and Margery, Michael's verified ancestry spans both 18th\u201319th century Ligurian and Apennine Italy (1747 Genoa, 1171 Verona) and 17th-century Colonial Virginia, 1626 Huguenot Normandy, and western Ireland (1668 Ballina/Kilglass)."
+    ],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Named among surviving grandchildren: \"dear grandmother of Angela (Chad) Zullinger, Joseph (Amanda) Cadelago, Michael Cadelago, and Robert King.\""
+      },
+      {
+        "label": "Public Napa & Maternal Lineage Cross-References (Margery V. Phillips)",
+        "detail": "Connects Michael John Cadelago as son of Harry Cadelago Jr. and Margery V. (Phillips) Cadelago."
+      },
+      {
+        "label": "CrossResults.com",
+        "detail": "Records regional cycling/cyclocross event results for Michael Cadelago."
+      }
+    ],
+    "researchLeads": [
+      "Click \"Trace Lineage to Michael\" on any ancestor across all 12 tiers (including 17th-century Virginia & Ireland or 1920s Potrero Hill), or save personal family stories using local Scribe Margin Notes."
+    ],
+    "parents": [
+      "harry-cadelago-jr",
+      "margery-phillips-cadelago"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "angela-cadelago-zullinger",
+      "joseph-cadelago"
+    ]
+  },
+  {
+    "id": "joseph-cadelago",
+    "name": "Joseph \"Joe\" Cadelago",
+    "shortTitle": "Joseph \"Joe\" Cadelago",
+    "maidenName": "",
+    "nicknames": [
+      "Joe"
+    ],
+    "role": "Brother of Michael John Cadelago",
+    "generation": 0,
+    "x": 4890,
+    "y": 4860,
+    "w": 265,
+    "h": 138,
+    "birthDate": "c. 1979 (Vintage HS '97)",
+    "birthPlace": "Napa, California (est.)",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "Public Sector Manager, Waste Management (Sacramento & Yolo Counties)",
+      "Board Member, Davis & Woodland Chambers of Commerce; Rotary Club",
+      "2025 Volunteer of the Year (West Sacramento Chamber of Commerce)",
+      "Napa Valley Marathon Finisher"
+    ],
+    "addresses": [
+      "Napa, CA (Vintage HS '97)",
+      "Sacramento / Yolo Region, CA"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "VHS '97 \u00b7 Napa \u2192 Sac Valley",
+    "cardPlace": "Sacramento / Yolo, CA",
+    "cardDetail": "Civic Leader \u00b7 Marathoner \u00b7 Husband of Amanda",
+    "bio": "Joseph (\"Joe\") Cadelago is Michael's brother, son of Harry Cadelago Jr. and Margery V. (Phillips) Cadelago, and grandson of Harry A. & Helen Cadelago and Robert James & Sadie (Wilks) Phillips. A 1997 graduate of Vintage High School in Napa, Joe attended Chico State\u2014where he met his wife Amanda (Broderick) Cadelago\u2014and serves as Public Sector Manager at Waste Management for Sacramento and Yolo Counties. A dedicated civic volunteer serving on the Davis and Woodland Chambers of Commerce boards and Rotary Club, Joe was named 2025 Volunteer of the Year by the West Sacramento Chamber of Commerce and has run the Napa Valley Marathon alongside the family's multi-generation running tradition.",
+    "stories": [
+      "Full Circle to the Sacramento Valley: Working across Sacramento and Yolo Counties, Joe returned his career to the very valley where great-grandfather Alberto and great-grandmother Jennie first welcomed Virginia in 1917!"
+    ],
+    "sources": [
+      {
+        "label": "AllLeadersMustServe.org, Woodland Rotary & West Sacramento News-Ledger (2025)",
+        "detail": "Biographical profile: Waste Management Public Sector Manager, Chico State (met Amanda, married 20+ years), 2025 West Sacramento Volunteer of the Year."
+      },
+      {
+        "label": "Vintage High School Alumni (Class of 1997) & Napa Valley Marathon Records",
+        "detail": "Confirms Napa roots and marathon participation."
+      },
+      {
+        "label": "Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "Names grandson Joseph (Amanda) Cadelago."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "harry-cadelago-jr",
+      "margery-phillips-cadelago"
+    ],
+    "spouses": [
+      "amanda-cadelago"
+    ],
+    "children": [],
+    "siblings": [
+      "angela-cadelago-zullinger",
+      "michael-john-cadelago"
+    ]
+  },
+  {
+    "id": "amanda-cadelago",
+    "name": "Amanda (Broderick) Cadelago",
+    "shortTitle": "Amanda (Broderick) Cadelago",
+    "maidenName": "Broderick",
+    "nicknames": [],
+    "role": "Sister-in-Law",
+    "generation": 0,
+    "x": 5250,
+    "y": 4860,
+    "w": 255,
+    "h": 134,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "Chico State Alumna"
+    ],
+    "addresses": [
+      "Sacramento / Yolo Region, CA"
+    ],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Sac Valley \u00b7 Living",
+    "cardPlace": "Northern California",
+    "cardDetail": "Wife of Joseph Cadelago (m. 20+ yrs)",
+    "bio": "Amanda (Broderick) Cadelago met her husband Joseph (\"Joe\") Cadelago while both were attending California State University, Chico; they have been married for over two decades and are named together in Helen Margaret Cadelago's June 2017 obituary, with public Napa family directory records noting her maiden surname Broderick.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "AllLeadersMustServe.org & Legacy.com (2017)",
+        "detail": "Confirms marriage of 20+ years after meeting at Chico State and listing in Helen Cadelago's obituary."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "joseph-cadelago"
+    ],
+    "children": [],
+    "siblings": []
+  },
+  {
+    "id": "ellen-zullinger",
+    "name": "Ellen Zullinger",
+    "shortTitle": "Ellen Zullinger",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Niece of Michael John Cadelago",
+    "generation": 1,
+    "x": 3500,
+    "y": 5200,
+    "w": 230,
+    "h": 124,
+    "birthDate": "Early 21st Century",
+    "birthPlace": "California (est.)",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Present Generation",
+    "cardPlace": "California",
+    "cardDetail": "Daughter of Angela & Chad \u00b7 Great-granddaughter",
+    "bio": "Ellen Zullinger is the daughter of Angela (Cadelago) and Chad Zullinger, niece of Michael John Cadelago, and one of the two great-granddaughters celebrated in Helen Margaret Cadelago's June 2017 San Francisco obituary.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "\"Proud great-grandmother of Ellen and Hannah Zullinger.\""
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "angela-cadelago-zullinger",
+      "chad-zullinger"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "hannah-zullinger"
+    ]
+  },
+  {
+    "id": "hannah-zullinger",
+    "name": "Hannah Zullinger",
+    "shortTitle": "Hannah Zullinger",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Niece of Michael John Cadelago",
+    "generation": 1,
+    "x": 3840,
+    "y": 5200,
+    "w": 230,
+    "h": 124,
+    "birthDate": "Early 21st Century",
+    "birthPlace": "California (est.)",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-cadelago",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Present Generation",
+    "cardPlace": "California",
+    "cardDetail": "Daughter of Angela & Chad \u00b7 Great-granddaughter",
+    "bio": "Hannah Zullinger is the daughter of Angela (Cadelago) and Chad Zullinger, niece of Michael John Cadelago, and great-granddaughter of Harry A. and Helen Margaret (Granelli) Cadelago.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "San Francisco Chronicle / Legacy.com \u2014 Helen Cadelago Obituary (2017)",
+        "detail": "\"Proud great-grandmother of Ellen and Hannah Zullinger.\""
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "angela-cadelago-zullinger",
+      "chad-zullinger"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "ellen-zullinger"
+    ]
+  }
+];
 
   var UNIONS = [
-    {
-      id: 'u-marota',
-      p1: 'fernando-marota',
-      p2: 'theresa-marota',
-      label: 'm. pre-1920 · SF',
-      date: 'pre-1920',
-      place: 'San Francisco, CA',
-      isDirectLine: false,
-      children: ['fred-marota-jr', 'sal-marota', 'nick-marota', 'cecilia-marota']
-    },
-    {
-      id: 'u-alberto-jennie',
-      p1: 'alberto-cadelago',
-      p2: 'jennie-deri',
-      label: 'm. pre-1917 · CA/Italy',
-      date: 'pre-1917',
-      place: 'Italy or California',
-      isDirectLine: true,
-      children: ['ernest-cadelago', 'virginia-cadelago', 'angelo-cadelago', 'harry-a-cadelago']
-    },
-    {
-      id: 'u-giuseppe-albina',
-      p1: 'giuseppe-granelli',
-      p2: 'albina-bonardi',
-      label: 'Bedonia → SF',
-      date: 'c. 1920s',
-      place: 'Bedonia / San Francisco',
-      isDirectLine: true,
-      children: ['helen-granelli']
-    },
-    {
-      id: 'u-ernest-cecilia',
-      p1: 'ernest-cadelago',
-      p2: 'cecilia-marota',
-      label: 'm. c. 1942–43 · 72 yrs',
-      date: 'c. 1942–43',
-      place: 'San Francisco, CA',
-      isDirectLine: false,
-      children: ['christopher-cadelago', 'teresa-cadelago', 'paul-cadelago', 'jean-cadelago']
-    },
-    {
-      id: 'u-harry-helen',
-      p1: 'harry-a-cadelago',
-      p2: 'helen-granelli',
-      label: 'Potrero → Portola, SF',
-      date: 'c. 1940s–50s',
-      place: 'San Francisco, CA',
-      isDirectLine: true,
-      children: ['harry-cadelago-jr', 'elaine-cadelago-king']
-    },
-    {
-      id: 'u-harryjr-rosanne',
-      p1: 'harry-cadelago-jr',
-      p2: 'rosanne-cadelago',
-      label: 'Napa Valley, CA',
-      date: '',
-      place: 'Napa, CA',
-      isDirectLine: false,
-      children: []
-    },
-    {
-      id: 'u-elaine-jim',
-      p1: 'elaine-cadelago-king',
-      p2: 'jim-king',
-      label: 'Bay Area',
-      date: '',
-      place: 'California',
-      isDirectLine: false,
-      children: ['robert-king']
-    },
-    {
-      id: 'u-angela-chad',
-      p1: 'angela-cadelago-zullinger',
-      p2: 'chad-zullinger',
-      label: 'Napa / SF',
-      date: '',
-      place: 'California',
-      isDirectLine: false,
-      children: ['ellen-zullinger', 'hannah-zullinger']
-    },
-    {
-      id: 'u-joe-amanda',
-      p1: 'joseph-cadelago',
-      p2: 'amanda-cadelago',
-      label: 'm. 20+ yrs · Chico St.',
-      date: 'c. 2000s',
-      place: 'California',
-      isDirectLine: false,
-      children: []
-    }
-  ];
+  {
+    "id": "u-robert-catherine",
+    "p1": "robert-kerby",
+    "p2": "catherine-clarke",
+    "label": "m. by Jan 1690 \u00b7 York Co., VA",
+    "date": "by Jan 1690",
+    "place": "Charles Parish, VA",
+    "isDirectLine": true,
+    "children": [
+      "john-kerby"
+    ]
+  },
+  {
+    "id": "u-william-lydia",
+    "p1": "william-owen",
+    "p2": "lydia-lansford",
+    "label": "m. pre-1713 \u00b7 Virginia",
+    "date": "pre-1713",
+    "place": "Colony of Virginia",
+    "isDirectLine": true,
+    "children": [
+      "joanna-owen"
+    ]
+  },
+  {
+    "id": "u-leonard-mary",
+    "p1": "leonard-tarrant-sr",
+    "p2": "mary-brooke",
+    "label": "m. c. 1713 \u00b7 Essex Co., VA",
+    "date": "c. 1713",
+    "place": "Essex County, VA",
+    "isDirectLine": true,
+    "children": [
+      "leonard-douthitt-tarrant"
+    ]
+  },
+  {
+    "id": "u-john-joanna",
+    "p1": "john-kerby",
+    "p2": "joanna-owen",
+    "label": "m. 1729 \u00b7 Goochland, VA",
+    "date": "1729",
+    "place": "Goochland Co., VA",
+    "isDirectLine": true,
+    "children": [
+      "david-kirby"
+    ]
+  },
+  {
+    "id": "u-george-elizabeth",
+    "p1": "george-leech",
+    "p2": "elizabeth-nicholson",
+    "label": "Ballina / Kilglass, Ireland",
+    "date": "c. 1690s",
+    "place": "Mayo / Sligo, Ireland",
+    "isDirectLine": true,
+    "children": [
+      "john-leech"
+    ]
+  },
+  {
+    "id": "u-robert-elizabeth",
+    "p1": "robert-orme",
+    "p2": "elizabeth-johnston",
+    "label": "County Mayo, Ireland",
+    "date": "c. 1710s",
+    "place": "County Mayo, Ireland",
+    "isDirectLine": true,
+    "children": [
+      "mary-orme"
+    ]
+  },
+  {
+    "id": "u-david-elizabeth",
+    "p1": "david-kirby",
+    "p2": "elizabeth-tarrant",
+    "label": "m. 1756 \u00b7 Henry Co., VA",
+    "date": "1756",
+    "place": "Henry Co., VA",
+    "isDirectLine": true,
+    "children": [
+      "solomon-kerby"
+    ]
+  },
+  {
+    "id": "u-john-mary-orme",
+    "p1": "john-leech",
+    "p2": "mary-orme",
+    "label": "Co. Sligo / Offaly, Ireland",
+    "date": "1740s",
+    "place": "Ireland",
+    "isDirectLine": true,
+    "children": [
+      "robert-leech"
+    ]
+  },
+  {
+    "id": "u-solomon-frances",
+    "p1": "solomon-kerby",
+    "p2": "frances-ellison",
+    "label": "m. 1794 \u00b7 Alvaton, KY",
+    "date": "1794",
+    "place": "Warren Co., KY",
+    "isDirectLine": true,
+    "children": [
+      "agnes-kirby"
+    ]
+  },
+  {
+    "id": "u-robert-julia",
+    "p1": "robert-leech",
+    "p2": "julia-burke",
+    "label": "Rinroe, Sligo, Ireland",
+    "date": "c. 1780s",
+    "place": "County Sligo, Ireland",
+    "isDirectLine": true,
+    "children": [
+      "anne-leech"
+    ]
+  },
+  {
+    "id": "u-obediah-agnes",
+    "p1": "obediah-hudson",
+    "p2": "agnes-kirby",
+    "label": "m. 1822 \u00b7 Frontier MO",
+    "date": "1822",
+    "place": "Missouri",
+    "isDirectLine": true,
+    "children": [
+      "louisa-jane-hudson"
+    ]
+  },
+  {
+    "id": "u-phillip-anne",
+    "p1": "phillip-atkinson-sr",
+    "p2": "anne-leech",
+    "label": "m. May 15, 1811 \u00b7 Killala",
+    "date": "1811-05-15",
+    "place": "Killala & Achonry, Ireland",
+    "isDirectLine": true,
+    "children": [
+      "dr-philip-atkinson"
+    ]
+  },
+  {
+    "id": "u-henry-lucinda",
+    "p1": "henry-francis-campbell",
+    "p2": "lucinda-leach",
+    "label": "m. 1824 \u00b7 Co. Sligo",
+    "date": "1824",
+    "place": "County Sligo, Ireland",
+    "isDirectLine": true,
+    "children": [
+      "lucy-campbell"
+    ]
+  },
+  {
+    "id": "u-jonathan-louisa",
+    "p1": "jonathan-nathan-ewing",
+    "p2": "louisa-jane-hudson",
+    "label": "m. 1848 \u00b7 IA \u2192 Upper Lake",
+    "date": "1848",
+    "place": "Iowa / Missouri",
+    "isDirectLine": true,
+    "children": [
+      "mary-delilah-ewing"
+    ]
+  },
+  {
+    "id": "u-philip-lucy",
+    "p1": "dr-philip-atkinson",
+    "p2": "lucy-campbell",
+    "label": "m. Aug 25, 1853 \u00b7 Peoria IL",
+    "date": "1853-08-25",
+    "place": "Peoria Co., IL",
+    "isDirectLine": true,
+    "children": [
+      "edwin-victor-atkinson"
+    ]
+  },
+  {
+    "id": "u-luther-mary",
+    "p1": "luther-rose-phillips",
+    "p2": "mary-delilah-ewing",
+    "label": "Upper Lake, Lake Co., CA",
+    "date": "c. 1870s",
+    "place": "Lake Co., CA",
+    "isDirectLine": true,
+    "children": [
+      "walter-leonidas-phillips"
+    ]
+  },
+  {
+    "id": "u-edwin-mathilde",
+    "p1": "edwin-victor-atkinson",
+    "p2": "mathilde-mueller",
+    "label": "c. 1886 \u00b7 California",
+    "date": "c. 1886",
+    "place": "California",
+    "isDirectLine": true,
+    "children": [
+      "vesta-atkinson"
+    ]
+  },
+  {
+    "id": "u-walter-vesta",
+    "p1": "walter-leonidas-phillips",
+    "p2": "vesta-atkinson",
+    "label": "c. 1919 \u00b7 Oakland, CA",
+    "date": "c. 1919",
+    "place": "Oakland, CA",
+    "isDirectLine": true,
+    "children": [
+      "robert-james-phillips"
+    ]
+  },
+  {
+    "id": "u-robert-sadie",
+    "p1": "robert-james-phillips",
+    "p2": "sadie-paddy-wilks",
+    "label": "Lake Co. & Napa, CA",
+    "date": "1940s",
+    "place": "California",
+    "isDirectLine": true,
+    "children": [
+      "margery-phillips-cadelago"
+    ]
+  },
+  {
+    "id": "u-marota",
+    "p1": "fernando-marota",
+    "p2": "theresa-marota",
+    "label": "m. pre-1920 \u00b7 SF",
+    "date": "pre-1920",
+    "place": "San Francisco, CA",
+    "isDirectLine": false,
+    "children": [
+      "fred-marota-jr",
+      "sal-marota",
+      "nick-marota",
+      "cecilia-marota"
+    ]
+  },
+  {
+    "id": "u-alberto-jennie",
+    "p1": "alberto-cadelago",
+    "p2": "jennie-deri",
+    "label": "m. pre-1917 \u00b7 CA/Italy",
+    "date": "pre-1917",
+    "place": "Italy or California",
+    "isDirectLine": true,
+    "children": [
+      "ernest-cadelago",
+      "virginia-cadelago",
+      "angelo-cadelago",
+      "harry-a-cadelago"
+    ]
+  },
+  {
+    "id": "u-giuseppe-albina",
+    "p1": "giuseppe-granelli",
+    "p2": "albina-bonardi",
+    "label": "Bedonia \u2192 SF",
+    "date": "c. 1920s",
+    "place": "Bedonia / San Francisco",
+    "isDirectLine": true,
+    "children": [
+      "helen-granelli"
+    ]
+  },
+  {
+    "id": "u-ernest-cecilia",
+    "p1": "ernest-cadelago",
+    "p2": "cecilia-marota",
+    "label": "m. c. 1942\u201343 \u00b7 72 yrs",
+    "date": "c. 1942\u201343",
+    "place": "San Francisco, CA",
+    "isDirectLine": false,
+    "children": [
+      "christopher-cadelago",
+      "teresa-cadelago",
+      "paul-cadelago",
+      "jean-cadelago"
+    ]
+  },
+  {
+    "id": "u-harry-helen",
+    "p1": "harry-a-cadelago",
+    "p2": "helen-granelli",
+    "label": "Potrero \u2192 Portola, SF",
+    "date": "c. 1940s\u201350s",
+    "place": "San Francisco, CA",
+    "isDirectLine": true,
+    "children": [
+      "harry-cadelago-jr",
+      "elaine-cadelago-king"
+    ]
+  },
+  {
+    "id": "u-harryjr-rosanne",
+    "p1": "harry-cadelago-jr",
+    "p2": "rosanne-cadelago",
+    "label": "Later Spouse \u00b7 Napa",
+    "date": "",
+    "place": "Napa, CA",
+    "isDirectLine": false,
+    "children": []
+  },
+  {
+    "id": "u-harryjr-margery",
+    "p1": "harry-cadelago-jr",
+    "p2": "margery-phillips-cadelago",
+    "label": "Parents \u00b7 Napa Valley",
+    "date": "",
+    "place": "Napa, CA",
+    "isDirectLine": true,
+    "children": [
+      "angela-cadelago-zullinger",
+      "michael-john-cadelago",
+      "joseph-cadelago"
+    ]
+  },
+  {
+    "id": "u-elaine-jim",
+    "p1": "elaine-cadelago-king",
+    "p2": "jim-king",
+    "label": "Bay Area",
+    "date": "",
+    "place": "California",
+    "isDirectLine": false,
+    "children": [
+      "robert-king"
+    ]
+  },
+  {
+    "id": "u-angela-chad",
+    "p1": "angela-cadelago-zullinger",
+    "p2": "chad-zullinger",
+    "label": "Napa / SF",
+    "date": "",
+    "place": "California",
+    "isDirectLine": false,
+    "children": [
+      "ellen-zullinger",
+      "hannah-zullinger"
+    ]
+  },
+  {
+    "id": "u-joe-amanda",
+    "p1": "joseph-cadelago",
+    "p2": "amanda-cadelago",
+    "label": "m. 20+ yrs \u00b7 Chico St.",
+    "date": "c. 2000s",
+    "place": "California",
+    "isDirectLine": false,
+    "children": []
+  }
+];
 
   var EDGES = [
-    /* Old-world horizon ocean-crossing edges */
-    { fromType: 'person', from: 'house-marota', to: 'fernando-marota', kind: 'horizon', isDirectLine: false },
-    { fromType: 'person', from: 'house-marota', to: 'theresa-marota', kind: 'horizon', isDirectLine: false },
-    { fromType: 'person', from: 'house-cadelago', to: 'alberto-cadelago', kind: 'horizon', isDirectLine: true },
-    { fromType: 'person', from: 'house-deri', to: 'jennie-deri', kind: 'horizon', isDirectLine: true },
-    { fromType: 'person', from: 'house-granelli', to: 'giuseppe-granelli', kind: 'horizon', isDirectLine: true },
-    { fromType: 'person', from: 'house-bonardi', to: 'albina-bonardi', kind: 'horizon', isDirectLine: true },
-
-    /* Tier 2 -> Tier 3 */
-    { fromType: 'union', from: 'u-marota', to: 'fred-marota-jr', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-marota', to: 'sal-marota', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-marota', to: 'nick-marota', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-marota', to: 'cecilia-marota', kind: 'parent-child', isDirectLine: false },
-
-    { fromType: 'union', from: 'u-alberto-jennie', to: 'ernest-cadelago', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-alberto-jennie', to: 'virginia-cadelago', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-alberto-jennie', to: 'angelo-cadelago', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-alberto-jennie', to: 'harry-a-cadelago', kind: 'parent-child', isDirectLine: true },
-    { fromType: 'union', from: 'u-alberto-jennie', to: 'alfred-cadelago', kind: 'unconfirmed', isDirectLine: false },
-
-    { fromType: 'union', from: 'u-giuseppe-albina', to: 'helen-granelli', kind: 'parent-child', isDirectLine: true },
-
-    /* Tier 3 -> Tier 4 */
-    { fromType: 'union', from: 'u-ernest-cecilia', to: 'christopher-cadelago', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-ernest-cecilia', to: 'teresa-cadelago', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-ernest-cecilia', to: 'paul-cadelago', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-ernest-cecilia', to: 'jean-cadelago', kind: 'parent-child', isDirectLine: false },
-
-    { fromType: 'person', from: 'virginia-cadelago', to: 'al-ceresa', kind: 'single-parent', isDirectLine: false, note: 'Ceresa marriage' },
-
-    { fromType: 'union', from: 'u-harry-helen', to: 'harry-cadelago-jr', kind: 'parent-child', isDirectLine: true },
-    { fromType: 'union', from: 'u-harry-helen', to: 'elaine-cadelago-king', kind: 'parent-child', isDirectLine: false },
-
-    /* Tier 4 -> Tier 5 */
-    { fromType: 'person', from: 'harry-cadelago-jr', to: 'angela-cadelago-zullinger', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'person', from: 'harry-cadelago-jr', to: 'michael-john-cadelago', kind: 'parent-child', isDirectLine: true },
-    { fromType: 'person', from: 'harry-cadelago-jr', to: 'joseph-cadelago', kind: 'parent-child', isDirectLine: false },
-
-    { fromType: 'union', from: 'u-elaine-jim', to: 'robert-king', kind: 'parent-child', isDirectLine: false },
-
-    /* Tier 5 -> Tier 6 */
-    { fromType: 'union', from: 'u-angela-chad', to: 'ellen-zullinger', kind: 'parent-child', isDirectLine: false },
-    { fromType: 'union', from: 'u-angela-chad', to: 'hannah-zullinger', kind: 'parent-child', isDirectLine: false }
-  ];
+  {
+    "fromType": "union",
+    "from": "u-robert-catherine",
+    "to": "john-kerby",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-william-lydia",
+    "to": "joanna-owen",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-leonard-mary",
+    "to": "leonard-douthitt-tarrant",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-john-joanna",
+    "to": "david-kirby",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "person",
+    "from": "leonard-douthitt-tarrant",
+    "to": "elizabeth-tarrant",
+    "kind": "single-parent",
+    "isDirectLine": true,
+    "note": "First wife Mary"
+  },
+  {
+    "fromType": "union",
+    "from": "u-george-elizabeth",
+    "to": "john-leech",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-robert-elizabeth",
+    "to": "mary-orme",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-david-elizabeth",
+    "to": "solomon-kerby",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-john-mary-orme",
+    "to": "robert-leech",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-solomon-frances",
+    "to": "agnes-kirby",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-robert-julia",
+    "to": "anne-leech",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-obediah-agnes",
+    "to": "louisa-jane-hudson",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-phillip-anne",
+    "to": "dr-philip-atkinson",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-henry-lucinda",
+    "to": "lucy-campbell",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-jonathan-louisa",
+    "to": "mary-delilah-ewing",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-philip-lucy",
+    "to": "edwin-victor-atkinson",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-luther-mary",
+    "to": "walter-leonidas-phillips",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-edwin-mathilde",
+    "to": "vesta-atkinson",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-walter-vesta",
+    "to": "robert-james-phillips",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-robert-sadie",
+    "to": "margery-phillips-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "person",
+    "from": "house-marota",
+    "to": "fernando-marota",
+    "kind": "horizon",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "person",
+    "from": "house-marota",
+    "to": "theresa-marota",
+    "kind": "horizon",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "person",
+    "from": "house-cadelago",
+    "to": "alberto-cadelago",
+    "kind": "horizon",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "person",
+    "from": "house-deri",
+    "to": "jennie-deri",
+    "kind": "horizon",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "person",
+    "from": "house-granelli",
+    "to": "giuseppe-granelli",
+    "kind": "horizon",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "person",
+    "from": "house-bonardi",
+    "to": "albina-bonardi",
+    "kind": "horizon",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-marota",
+    "to": "fred-marota-jr",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-marota",
+    "to": "sal-marota",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-marota",
+    "to": "nick-marota",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-marota",
+    "to": "cecilia-marota",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-alberto-jennie",
+    "to": "ernest-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-alberto-jennie",
+    "to": "virginia-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-alberto-jennie",
+    "to": "angelo-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-alberto-jennie",
+    "to": "harry-a-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-alberto-jennie",
+    "to": "alfred-cadelago",
+    "kind": "unconfirmed",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-giuseppe-albina",
+    "to": "helen-granelli",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-ernest-cecilia",
+    "to": "christopher-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-ernest-cecilia",
+    "to": "teresa-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-ernest-cecilia",
+    "to": "paul-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-ernest-cecilia",
+    "to": "jean-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "person",
+    "from": "virginia-cadelago",
+    "to": "al-ceresa",
+    "kind": "single-parent",
+    "isDirectLine": false,
+    "note": "Ceresa marriage"
+  },
+  {
+    "fromType": "union",
+    "from": "u-harry-helen",
+    "to": "harry-cadelago-jr",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-harry-helen",
+    "to": "elaine-cadelago-king",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-harryjr-margery",
+    "to": "angela-cadelago-zullinger",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-harryjr-margery",
+    "to": "michael-john-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "union",
+    "from": "u-harryjr-margery",
+    "to": "joseph-cadelago",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-elaine-jim",
+    "to": "robert-king",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-angela-chad",
+    "to": "ellen-zullinger",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-angela-chad",
+    "to": "hannah-zullinger",
+    "kind": "parent-child",
+    "isDirectLine": false
+  }
+];
 
   var CHRONICLE = [
-    {
-      step: 1,
-      year: '1171 – 1798',
-      title: 'Deep Roots in Italy',
-      caption: 'From medieval Granellus (Verona, 1171) and 13th-century Tuscan Deris to Maria Cadelago (b. c. 1747, Genova) and Franco Cadelago in the 1798 Ligurian Catasto.',
-      targetId: 'house-cadelago',
-      x: 2580,
-      y: 790,
-      scale: 0.62
-    },
-    {
-      step: 2,
-      year: '1843 – 1945',
-      title: 'Liguria: Ink, Stone & Valor',
-      caption: 'Dott. Francesco Cadelago publishes tragedies in 1843; Giuseppe commemorates Carlo at Staglieno (1892); Manrico Cadelago of Lizza di Levanto gives his life in the 1945 Resistance.',
-      targetId: 'house-cadelago',
-      x: 1920,
-      y: 820,
-      scale: 0.88
-    },
-    {
-      step: 3,
-      year: 'May 5, 1896',
-      title: 'Bedonia in the Parma Apennines',
-      caption: 'Clementina Albina Bonardi & Giuseppe Granelli trace their roots to Bedonia, Val di Taro, Parma—sending a thriving chain of emigrants across the Atlantic to San Francisco.',
-      targetId: 'giuseppe-granelli',
-      x: 3510,
-      y: 1200,
-      scale: 0.78
-    },
-    {
-      step: 4,
-      year: 'Jan 25, 1917',
-      title: 'First Arrival in Perkins, California',
-      caption: 'Italian pioneers Alberto B. Cadelago and Jennie Deri welcome their eldest daughter Virginia in Perkins near Folsom and Sacramento before moving west to San Francisco.',
-      targetId: 'alberto-cadelago',
-      x: 2240,
-      y: 1450,
-      scale: 0.82
-    },
-    {
-      step: 5,
-      year: '1926 – 1930',
-      title: 'Neighbors on Potrero Hill',
-      caption: 'Alberto & Jennie settle at 930 Texas St while Giuseppe & Albina Granelli raise young Helen (b. April 22, 1926) just three blocks away at 534 & 468 Utah St.',
-      targetId: 'helen-granelli',
-      x: 2880,
-      y: 1500,
-      scale: 0.72
-    },
-    {
-      step: 6,
-      year: 'February 1939',
-      title: 'The Barking Dog on Texas Street',
-      caption: 'A faithful dog wakes 13-year-old Harry A. Cadelago during a midnight blaze at 930 Texas St; Harry rouses father Alberto to rescue the neighboring Valverdi family.',
-      targetId: 'harry-a-cadelago',
-      x: 2480,
-      y: 1560,
-      scale: 0.84
-    },
-    {
-      step: 7,
-      year: '1942 – 1955',
-      title: 'WWII Service & San Francisco Trades',
-      caption: 'Ernie serves as a Navy reconnaissance photographer and marries Cecilia Marota (72 years); Harry A. tends gardens from 268 Somerset St; Nick & Sal Marota join the SFPD.',
-      targetId: 'ernest-cadelago',
-      x: 1880,
-      y: 1830,
-      scale: 0.75
-    },
-    {
-      step: 8,
-      year: 'Mid–Late 20th c.',
-      title: 'The Baton Passes to Napa Valley',
-      caption: 'Harry Cadelago Jr. leads Napa High School\'s bands and orchestras on tours to Hawaii and England, conducts at Napa Valley College, and runs Napa Valley Marathons alongside Harry Sr.',
-      targetId: 'harry-cadelago-jr',
-      x: 2940,
-      y: 2280,
-      scale: 0.86
-    },
-    {
-      step: 9,
-      year: '1997 – 2025',
-      title: 'Opera Stages, Civic Halls & Cyclocross',
-      caption: 'Angela sings with the San Francisco Opera Chorus, Joe earns 2025 Volunteer of the Year back in the Sacramento Valley, and Michael John Cadelago carries the line forward.',
-      targetId: 'michael-john-cadelago',
-      x: 2860,
-      y: 2800,
-      scale: 0.82
-    },
-    {
-      step: 10,
-      year: '2013 – 2017',
-      title: 'Remembering the San Francisco Elders',
-      caption: 'Virginia (age 96, Napa), Ernie (2015, SF), and Helen Margaret Granelli Cadelago (age 91, June 21, 2017, laid to rest at Colma\'s Italian Cemetery) leave a deeply documented legacy.',
-      targetId: 'helen-granelli',
-      x: 3120,
-      y: 1920,
-      scale: 0.85
-    },
-    {
-      step: 11,
-      year: 'June 21, 2026',
-      title: 'A 106-Year Centenary',
-      caption: 'Cecilia Marota Cadelago passes peacefully in San Francisco at age 106—marking over a century of memory connecting North Beach\'s Larkin Street flat to the present generation.',
-      targetId: 'cecilia-marota',
-      x: 1340,
-      y: 1860,
-      scale: 0.92
-    },
-    {
-      step: 12,
-      year: 'Present Day',
-      title: 'Michael John Cadelago — Your Place on the Parchment',
-      caption: 'Navigate freely, highlight your direct bloodline from 1747 Liguria and 1171 Verona, inspect primary directory citations, and add private family margin notes.',
-      targetId: 'michael-john-cadelago',
-      x: 2860,
-      y: 2830,
-      scale: 1.05
-    }
-  ];
+  {
+    "step": 1,
+    "year": "1171 \u2013 1652",
+    "title": "Italian Roots & Norman Huguenots",
+    "caption": "From medieval Granellus (1171 Verona) and 13th-century Tuscan Deris to Huguenot cooper Henry Fayson Van Doveracke (b. 1626, Normandy) and Thomas Kirby's 1639 arrival in Virginia.",
+    "targetId": "catherine-clarke",
+    "x": 3480,
+    "y": 660,
+    "scale": 0.62
+  },
+  {
+    "step": 2,
+    "year": "1662 \u2013 1748",
+    "title": "Colonial Virginia Parishes",
+    "caption": "Robert Kerby & Catherine Clarke in Charles Parish (York Co.), William Owen in Surry, and Leonard Tarrant & Mary Brooke of Farmers Hall (Essex Co., VA).",
+    "targetId": "john-kerby",
+    "x": 3880,
+    "y": 860,
+    "scale": 0.54
+  },
+  {
+    "step": 3,
+    "year": "1668 \u2013 1796",
+    "title": "Sligo & Mayo Across Killala Bay",
+    "caption": "George Leech (b. c. 1668, Ballina) & Elizabeth Nicholson (Castleconor), and Robert Orme & Elizabeth Johnston anchor the Irish line along County Sligo & Mayo.",
+    "targetId": "george-leech",
+    "x": 6350,
+    "y": 1150,
+    "scale": 0.58
+  },
+  {
+    "step": 4,
+    "year": "1777 \u2013 1783",
+    "title": "Patriots of the American Revolution",
+    "caption": "Maternal ancestors Leonard Douthitt Tarrant (DAR #A212262, supplying 375 lbs beef for Guilford Courthouse) and David Kirby (DAR #A065495, 1777 Oath of Allegiance).",
+    "targetId": "david-kirby",
+    "x": 4200,
+    "y": 1350,
+    "scale": 0.68
+  },
+  {
+    "step": 5,
+    "year": "1747 \u2013 1798",
+    "title": "Genova Catasto & Levanto",
+    "caption": "Maria Cadelago (b. c. 1747, Genova) and Franco Cadelago q. Pellegrino in the 1798 Genoa Catasto (Vico Largo di Pr\u00e8 n. 317), followed by Dott. Francesco (1843) and partisan Manrico (1945).",
+    "targetId": "house-cadelago",
+    "x": 1680,
+    "y": 2980,
+    "scale": 0.66
+  },
+  {
+    "step": 6,
+    "year": "1834 \u2013 1898",
+    "title": "Brig Henrietta to Knox College & Electricity",
+    "caption": "Phillip Atkinson Sr. sails to NY (1834) with 8-year-old son Philip\u2014who earns a Knox College Ph.D. (1884) and writes foundational textbooks on static and dynamic electricity in Chicago.",
+    "targetId": "dr-philip-atkinson",
+    "x": 6160,
+    "y": 2560,
+    "scale": 0.72
+  },
+  {
+    "step": 7,
+    "year": "1848 \u2013 1912",
+    "title": "Overland to Upper Lake, California",
+    "caption": "Jonathan Nathan Ewing & Louisa Jane Hudson migrate from Appanoose Co. (IA), Missouri & Oklahoma to Upper Lake, where daughter Mary Delilah Ewing marries Luther Rose Phillips.",
+    "targetId": "mary-delilah-ewing",
+    "x": 4620,
+    "y": 2980,
+    "scale": 0.7
+  },
+  {
+    "step": 8,
+    "year": "1887 \u2013 1920",
+    "title": "San Francisco Chronicle to Oakland",
+    "caption": "Edwin Victor Atkinson works for the SF Chronicle as daughter Vesta A. Atkinson is born (1887); in 1920 Vesta & Walter Leonidas Phillips welcome Robert James Phillips in Oakland.",
+    "targetId": "vesta-atkinson",
+    "x": 5120,
+    "y": 3620,
+    "scale": 0.7
+  },
+  {
+    "step": 9,
+    "year": "1896 \u2013 1917",
+    "title": "Bedonia & First Arrival in Perkins, CA",
+    "caption": "Clementina Albina Bonardi & Giuseppe Granelli trace roots to Bedonia, Parma; Alberto B. Cadelago & Jennie Deri welcome eldest child Virginia in Perkins near Sacramento (Jan 25, 1917).",
+    "targetId": "alberto-cadelago",
+    "x": 2400,
+    "y": 3460,
+    "scale": 0.68
+  },
+  {
+    "step": 10,
+    "year": "1926 \u2013 1939",
+    "title": "Potrero Hill Neighbors & Texas St Fire",
+    "caption": "Helen Margaret Granelli (b. Apr 22, 1926) grows up on Utah St three blocks from Texas St\u2014where 13-year-old Harry Cadelago & father Alberto save neighbors in a Feb 1939 night fire.",
+    "targetId": "harry-a-cadelago",
+    "x": 3180,
+    "y": 3740,
+    "scale": 0.66
+  },
+  {
+    "step": 11,
+    "year": "1942 \u2013 1955",
+    "title": "WWII Photo Recon & SF City Trades",
+    "caption": "Ernie serves as Navy recon photographer and weds Cecilia Marota (72 years, AAA Photos); Harry A. & Helen raise Harry Jr. & Elaine at 268 Somerset St; Nick & Sal Marota serve in SFPD.",
+    "targetId": "ernest-cadelago",
+    "x": 1650,
+    "y": 3960,
+    "scale": 0.7
+  },
+  {
+    "step": 12,
+    "year": "1940s \u2013 1966",
+    "title": "Sadie Wilks, Robert Phillips & Napa HS '66",
+    "caption": "Robert James Phillips & Sadie Paddy Wilks link Upper Lake and Sonoma County to Napa, where Great-Grandmother Vesta lives to 1965 and daughter Margery V. Phillips graduates Napa High in 1966.",
+    "targetId": "margery-phillips-cadelago",
+    "x": 4980,
+    "y": 4180,
+    "scale": 0.72
+  },
+  {
+    "step": 13,
+    "year": "1970s \u2013 2008",
+    "title": "The Baton & Two Lines Converge in Napa",
+    "caption": "Harry Cadelago Jr. leads Napa High School orchestras on international tours, composes band works, and runs Napa Valley Marathons\u2014uniting with Margery V. Phillips as parents of Angela, Michael & Joe.",
+    "targetId": "harry-cadelago-jr",
+    "x": 4380,
+    "y": 4440,
+    "scale": 0.78
+  },
+  {
+    "step": 14,
+    "year": "1997 \u2013 2025",
+    "title": "Opera, Civic Halls & Cyclocross",
+    "caption": "Angela directs Finance at Sacramento Philharmonic & Opera after 20 years in the SF Opera Chorus; Joe wins 2025 West Sacramento Volunteer of the Year; Michael John carries both heritages forward.",
+    "targetId": "michael-john-cadelago",
+    "x": 4390,
+    "y": 4860,
+    "scale": 0.8
+  },
+  {
+    "step": 15,
+    "year": "2011 \u2013 2026",
+    "title": "Honoring Centenarians & Elders",
+    "caption": "Remembering Robert James Phillips (c. 2011, Upper Lake), Virginia (2013, age 96), Ernie (2015), Helen (June 21, 2017, Colma), and Auntie Cece (June 21, 2026, age 106).",
+    "targetId": "helen-granelli",
+    "x": 3250,
+    "y": 3960,
+    "scale": 0.72
+  },
+  {
+    "step": 16,
+    "year": "Present Day",
+    "title": "Michael John Cadelago \u2014 Your Complete Parchment",
+    "caption": "Navigate 78 plaques across 12 historical tiers\u2014tracing both your Italian Cadelago\u2013Granelli spine and your Colonial Virginia, Normandy, Sligo, Knox College & Upper Lake Phillips\u2013Wilks heritage.",
+    "targetId": "michael-john-cadelago",
+    "x": 4390,
+    "y": 4860,
+    "scale": 1.02
+  }
+];
 
   NS.DATA = {
     WORLD: WORLD,

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Cadelago Family Parchment — Interactive Genealogy Chart</title>
+  <title>The Cadelago &amp; Phillips Family Parchment — Interactive Genealogy Chart</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -15,9 +15,9 @@
 </head>
 <body>
   <!-- Full-Viewport Interactive Parchment Map -->
-  <main id="viewport-stage" class="zoom-mid" aria-label="Interactive Cadelago Family Tree Parchment">
+  <main id="viewport-stage" class="zoom-mid" aria-label="Interactive Cadelago &amp; Phillips Family Tree Parchment">
     <div id="world-transform">
-      <svg id="parchment-svg" xmlns="http://www.w3.org/2000/svg" width="5200" height="3500" viewBox="0 0 5200 3500">
+      <svg id="parchment-svg" xmlns="http://www.w3.org/2000/svg" width="8000" height="5400" viewBox="0 0 8000 5400">
         <defs>
           <!-- Warm Aged Yellowed Vellum Gradient -->
           <radialGradient id="parchment-base-grad" cx="50%" cy="46%" r="68%">
@@ -71,7 +71,7 @@
     <div class="hud-panel brand-ribbon">
       <div class="brand-seal" aria-hidden="true">C</div>
       <div class="brand-text">
-        <h1>Famiglia Cadelago</h1>
+        <h1>Cadelago &amp; Phillips</h1>
         <p>Parchment Chart · 1171 – 2026</p>
       </div>
     </div>
@@ -82,7 +82,7 @@
         <input
           id="search-input"
           type="text"
-          placeholder="Search ancestor, maiden name, street, Bedonia… (/)"
+          placeholder="Search ancestor, maiden name, Virginia, Sligo, Bedonia… (/)"
           autocomplete="off"
           aria-label="Search family tree"
         >
@@ -123,14 +123,14 @@
       <button id="btn-toggle-minimap" class="mini-toggle-btn" type="button">Hide</button>
     </div>
     <div id="minimap-body">
-      <svg id="minimap-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5200 3500"></svg>
+      <svg id="minimap-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8000 5400"></svg>
     </div>
   </aside>
 
   <!-- Bottom-Center Chronicle Guided Tour Bar -->
   <section id="chronicle-bar" class="hud-panel" aria-label="Family Chronicle Guided Tour">
     <div class="chronicle-top">
-      <span id="chronicle-step-badge" class="chronicle-kicker">Chronicle 1 / 12</span>
+      <span id="chronicle-step-badge" class="chronicle-kicker">Chronicle 1 / 16</span>
       <div class="chronicle-controls">
         <button id="btn-chronicle-prev" class="parchment-btn" type="button" title="Previous chapter">◀ Prev</button>
         <button id="btn-chronicle-play" class="parchment-btn" type="button" title="Auto-play guided tour">▶ Play</button>
@@ -140,8 +140,8 @@
     </div>
     <div class="chronicle-content">
       <div class="chronicle-headline">
-        <span id="chronicle-year">1171 – 1798</span>
-        <span id="chronicle-title">Deep Roots in Italy</span>
+        <span id="chronicle-year">1171 – 1652</span>
+        <span id="chronicle-title">Italian Roots &amp; Norman Huguenots</span>
       </div>
       <p id="chronicle-caption"></p>
     </div>
@@ -182,14 +182,14 @@
       </div>
       <div class="modal-scroll">
         <p>
-          This parchment charts the verified ancestry and extended family of <strong>Michael John Cadelago</strong>
-          (son of <strong>Harry Cadelago Jr.</strong>), cross-referenced strictly from primary public archives
-          without invented dates or unverified links:
+          This parchment charts the verified paternal and maternal ancestry of <strong>Michael John Cadelago</strong>
+          (son of <strong>Harry Cadelago Jr.</strong> &amp; <strong>Margery V. Phillips</strong>), cross-referenced strictly
+          from primary public archives without invented dates or unverified links:
         </p>
         <ul class="fact-list">
-          <li><strong>1920–1963 Polk's Crocker-Langley San Francisco City Directories</strong> (Internet Archive): Verified exact Texas St, Utah St, Larkin St, Rossi Ave, and Somerset St residences and occupations for Alberto B. &amp; Jennie ("Geni") Cadelago, Giuseppe &amp; Clementina Albina Granelli, Helen M. Granelli (1944 Wells Fargo clerk), Harry A. &amp; Helen M. Cadelago, Ernest C. &amp; Cecilia M. Cadelago, and Ferdinando, Salvatore &amp; Nicholas Marota.</li>
-          <li><strong>Newspaper &amp; Memorial Obituaries:</strong> 1939 <em>Oakland Tribune</em> (930 Texas St fire rescue); Tulocay Cemetery (Virginia Garibaldi, 2013); SF Chronicle / Legacy.com (Ernest Cadelago 2015, Helen Margaret Cadelago 2017, Cecilia Marota Cadelago 2026); Dignity Memorial (Nicholas V. Marota 2018); Crippen &amp; Flynn (Angelo Thomas Cadelago 2019).</li>
-          <li><strong>European &amp; Institutional Archives:</strong> Geneanet <em>vchiesa</em> (Bedonia, Parma Granelli–Bonardi tree); FamilySearch (Genova 1747–1765 &amp; Bedonia catalogs); 1798 Ligurian Catasto; 1892 Staglieno Cemetery records; ISR La Spezia (Manrico Cadelago); Napa High Band, Sonoma Sun, Gantt Music, Jarvis Conservatory, Napa Valley Marathon &amp; Woodland Rotary.</li>
+          <li><strong>Paternal Bay Area &amp; Napa Archives:</strong> 1920–1963 <em>Polk's San Francisco City Directories</em> (Texas St, Utah St, Larkin St, Rossi Ave &amp; Somerset St); 1939 <em>Oakland Tribune</em> fire rescue; Tulocay Cemetery, Italian Cemetery (Colma), Dignity Memorial &amp; <em>SF Chronicle</em> obituaries; Napa High Band, Sonoma Sun, Sacramento Philharmonic &amp; Opera, Napa Valley Marathon &amp; Woodland Rotary.</li>
+          <li><strong>Italian Heritage Archives:</strong> Geneanet <em>vchiesa</em> (Bedonia, Parma Granelli–Bonardi tree); 1798 <em>Catasto</em> of Genoa (<em>Franco Cadelago q. Pellegrino</em>, Vico Largo di Prè n. 317); <em>Archivio di Stato di Genova</em>; FamilySearch (Genova 1747 &amp; Bedonia 1613+); 1892 Staglieno Cemetery; ISR La Spezia (Manrico Cadelago). Note: <em>Cà del Lago</em> reflects Northern Italian morphological etymology rather than an attested medieval crest.</li>
+          <li><strong>Maternal Phillips–Ewing–Atkinson–Wilks Archives:</strong> Family confirmation &amp; Napa HS '66 Alumni Registry (Margery V. Phillips &amp; Sadie Wilks); FamilySearch &amp; U.S. Censuses (Oakland 1920, Sonoma 1940, Upper Lake CA, IL, MO, IA, WV, KY, VA); WikiTree open profiles (<code>Atkinson-3645</code>, <code>Atkinson-3587</code>, <code>Ewing-7404</code>, <code>Ewing-5123</code>, <code>Phillips-63188</code>, <code>Kirby-136</code>, <code>Tarrant-48</code>); Find a Grave Upper Lake &amp; Rosehill Cemeteries; DAR/SAR Revolutionary Patriot Rolls (<code>#A065495</code> &amp; <code>#A212262</code>); Knox College &amp; Charles Parish Register (FHL <code>#1033913</code>).</li>
         </ul>
 
         <h3 style="font-family:var(--font-sc);color:var(--rubric-red);margin:12px 0 6px;">Navigation Controls</h3>

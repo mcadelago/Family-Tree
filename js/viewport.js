@@ -13,7 +13,7 @@
     var onCardTap = opts.onCardTap;
     var onStageTap = opts.onStageTap;
 
-    var MIN_SCALE = 0.16;
+    var MIN_SCALE = 0.06;
     var MAX_SCALE = 2.60;
 
     var state = {
@@ -85,7 +85,7 @@
         'translate3d(' + state.x.toFixed(2) + 'px,' + state.y.toFixed(2) + 'px,0) scale(' + state.scale.toFixed(5) + ')';
 
       /* Semantic zoom level class */
-      var lod = state.scale < 0.44 ? 'zoom-far' : (state.scale < 0.92 ? 'zoom-mid' : 'zoom-near');
+      var lod = state.scale < 0.34 ? 'zoom-far' : (state.scale < 0.84 ? 'zoom-mid' : 'zoom-near');
       if (lod !== currentLod) {
         stageEl.classList.remove('zoom-far', 'zoom-mid', 'zoom-near');
         stageEl.classList.add(lod);
