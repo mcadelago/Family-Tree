@@ -201,8 +201,8 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
 
     # 1. Verify initial framing & counts
     svg_audit = audit_svg_bboxes(page)
-    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 105), Unions: {svg_audit['unionCount']} (expected 36)")
-    assert svg_audit["nodeCount"] == 105, f"Expected 105 nodes, got {svg_audit['nodeCount']}"
+    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 108), Unions: {svg_audit['unionCount']} (expected 36)")
+    assert svg_audit["nodeCount"] == 108, f"Expected 108 nodes, got {svg_audit['nodeCount']}"
     assert svg_audit["unionCount"] == 36, f"Expected 36 unions, got {svg_audit['unionCount']}"
 
     # Verify all SVG cameo portrait <image> elements loaded cleanly
@@ -211,7 +211,7 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
       return imgs.map(im => ({ href: im.getAttribute('href'), w: im.getBBox().width, h: im.getBBox().height }));
     }""")
     print("SVG Portrait Cameos:", json.dumps(svg_imgs))
-    assert len(svg_imgs) >= 3, f"Expected >= 3 portrait cameos on SVG, got {len(svg_imgs)}"
+    assert len(svg_imgs) >= 6, f"Expected >= 6 portrait cameos on SVG, got {len(svg_imgs)}"
     for im in svg_imgs:
         assert im["w"] > 40 and im["h"] > 40, f"Portrait cameo collapsed: {im}"
 
@@ -231,6 +231,29 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
         assert v["inView"], f"Expected {k} inside initial desktop frame, got {v}"
 
     shot(page, out_dir, "01_desktop_initial.png")
+
+    # Verify Margery memorial status (Aug 30, 2012) + Robert Phillips WWII aviator + UK Wilks branch!
+    page.click("#search-input")
+    page.fill("#search-input", "Sadie")
+    page.wait_for_timeout(250)
+    page.locator("#search-results .search-item").first.click()
+    page.wait_for_timeout(950)
+    sadie_txt = page.locator("#dossier-drawer").inner_text()
+    assert "Leeds" in sadie_txt and "9b" in sadie_txt, f"Expected Leeds GRO 9b 442 in Sadie dossier: {sadie_txt[:200]}"
+    shot(page, out_dir, "09_desktop_uk_wilks_branch.png")
+    page.click("#search-input")
+    page.fill("#search-input", "Margery")
+    page.wait_for_timeout(250)
+    page.locator("#search-results .search-item").first.click()
+    page.wait_for_timeout(950)
+    marg_txt = page.locator("#dossier-drawer").inner_text()
+    assert "August 30, 2012" in marg_txt and "Living" not in marg_txt, f"Expected August 30, 2012 memorial in Margery dossier: {marg_txt[:240]}"
+    marg_imgs = page.evaluate("""() => Array.from(document.querySelectorAll('#dossier-drawer img')).map(i => ({src: i.getAttribute('src'), nw: i.naturalWidth, nh: i.naturalHeight}))""")
+    assert len(marg_imgs) >= 1 and marg_imgs[0]["nw"] > 0, f"Margery portrait broken: {marg_imgs}"
+    shot(page, out_dir, "10_desktop_margery_memorial.png")
+    page.click("#dossier-close")
+    page.click("#search-clear")
+    page.wait_for_timeout(200)
 
     # Report SVG BBox findings
     print(f"SVG Plaque BBox issues: {len(svg_audit['plaqueIssues'])}")
@@ -303,7 +326,11 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     page.wait_for_timeout(250)
     page.locator("#search-results .search-item").first.click()
     page.wait_for_timeout(950)
-    atk_imgs = page.evaluate("""() => Array.from(document.querySelectorAll('#dossier-drawer img')).map(i => ({src: i.getAttribute('src'), nw: i.naturalWidth, nh: i.naturalHeight}))""")
+    atk_imgs = page.evaluate("""async () => {
+      const imgs = Array.from(document.querySelectorAll('#dossier-drawer img'));
+      await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; })));
+      return imgs.map(i => ({src: i.getAttribute('src'), nw: i.naturalWidth, nh: i.naturalHeight}));
+    }""")
     print("Dr. Philip Atkinson dossier images:", json.dumps(atk_imgs))
     assert len(atk_imgs) >= 3, f"Expected portrait + signature + 1895 book in Atkinson dossier, got {atk_imgs}"
     for im in atk_imgs:
@@ -327,11 +354,11 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     page.click("#search-input")
     page.fill("#search-input", "Wilks")
     page.wait_for_timeout(150)
-    assert page.locator("#search-results.open .search-item").count() >= 1, "Search for 'Wilks' returned no results"
-    page.locator("#search-results .search-item").first.click()
+    assert page.locator("#search-results.open .search-item").count() >= 4, "Search for 'Wilks' should match Sadie, House of Wilks, Robert & Stewart"
+    page.locator("#search-results .search-item", has_text="Sadie").first.click()
     page.wait_for_timeout(750)
     assert page.locator("#dossier-drawer.open").count() == 1, "Drawer did not open from search result"
-    assert "Sadie Paddy" in page.locator("#dossier-name").inner_text()
+    assert "Sadie" in page.locator("#dossier-name").inner_text() and "Wilks" in page.locator("#dossier-name").inner_text()
 
     # Relative chip navigation inside drawer
     page.locator("#dossier-body .rel-chip", has_text="Robert James Phillips").first.click()
@@ -383,7 +410,7 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     # 7. Margin note persistence across reload
     page.fill("#search-input", "Wilks")
     page.wait_for_timeout(120)
-    page.locator("#search-results .search-item").first.click()
+    page.locator("#search-results .search-item", has_text="Sadie").first.click()
     page.wait_for_timeout(700)
     page.fill(".margin-note-area", "UI Test Temporary Note")
     page.wait_for_timeout(120)
@@ -392,7 +419,7 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     page.evaluate("() => document.fonts.ready")
     page.fill("#search-input", "Wilks")
     page.wait_for_timeout(120)
-    page.locator("#search-results .search-item").first.click()
+    page.locator("#search-results .search-item", has_text="Sadie").first.click()
     page.wait_for_timeout(700)
     assert page.locator(".margin-note-area").input_value() == "UI Test Temporary Note"
     page.fill(".margin-note-area", "")

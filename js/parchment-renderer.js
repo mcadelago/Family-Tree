@@ -746,7 +746,7 @@
     txt('Collateral Sibling / Cousin Branch', { x: lx0 + 145, y: legY + 43, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
 
     el('line', { x1: lx0 + 45, y1: legY + 76, x2: lx0 + 125, y2: legY + 76, stroke: '#3f5560', 'stroke-width': 2.2, 'stroke-dasharray': '8 7' }, colophon);
-    txt('Old-World Horizon (Italy → California)', { x: lx0 + 145, y: legY + 81, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
+    txt('Old-World Horizon (Italy & UK → California)', { x: lx0 + 145, y: legY + 81, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
 
     el('circle', { cx: lx0 + 85, cy: legY + 116, r: 11, fill: '#96281b', stroke: '#d5a94c', 'stroke-width': 1.8 }, colophon);
     txt('Crimson Wax Seal · Direct Ancestor', { x: lx0 + 145, y: legY + 121, 'font-size': 16.5, fill: '#2b1d11' }, colophon);
@@ -886,7 +886,7 @@
         edgeAttrs['stroke-width'] = 2.2;
         edgeAttrs['stroke-dasharray'] = '6 7';
         el('path', edgeAttrs, branchLayer);
-        txt('? Archival Lead', {
+        txt(edge.label || '? Archival Lead', {
           x: (sx + tx) / 2 + 12,
           y: (sy + ty) / 2 - 4,
           'font-family': 'var(--font-body)',

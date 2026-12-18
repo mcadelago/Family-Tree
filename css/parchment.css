@@ -106,7 +106,7 @@ html, body {
   height: 6180px;
 }
 
-/* Disable sub-pixel SVG filter passes at far overview zoom so all 105 plaques rasterize sharply with zero GPU tile pressure */
+/* Disable sub-pixel SVG filter passes at far overview zoom so all 108 plaques rasterize sharply with zero GPU tile pressure */
 #viewport-stage.zoom-far .parchment-ink-wobble,
 #viewport-stage.zoom-far .plaque-bg,
 #viewport-stage.zoom-far [filter] {

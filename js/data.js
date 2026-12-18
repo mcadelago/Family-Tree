@@ -139,7 +139,7 @@
     "lineStartX": 145,
     "roman": "XI",
     "title": "Grandparents & Extended San Francisco Elders",
-    "subtitle": "Potrero \u00b7 Portola \u00b7 Rossi Ave \u00b7 Oakland \u00b7 Upper Lake",
+    "subtitle": "Potrero \u00b7 Portola \u00b7 Oakland \u00b7 Leeds (UK) \u00b7 Napa",
     "years": "1910 \u2013 2026"
   },
   {
@@ -151,7 +151,7 @@
     "lineStartX": 145,
     "roman": "XII",
     "title": "Parents, Aunts, Uncles & First Cousins",
-    "subtitle": "San Francisco \u00b7 Napa Valley \u00b7 Sacramento Valley",
+    "subtitle": "San Francisco \u00b7 Napa Valley \u00b7 Sacramento \u00b7 UK",
     "years": "1940s \u2013 Present"
   },
   {
@@ -4738,7 +4738,7 @@
     "nicknames": [],
     "role": "Maternal Half-Grandaunt",
     "generation": -2,
-    "x": 4900,
+    "x": 4840,
     "y": 4580,
     "w": 245,
     "h": 138,
@@ -4784,37 +4784,48 @@
     ],
     "role": "Maternal Grandfather",
     "generation": -2,
-    "x": 5390,
+    "x": 5360,
     "y": 4580,
-    "w": 285,
-    "h": 142,
+    "w": 345,
+    "h": 144,
     "birthDate": "May 23, 1920",
     "birthPlace": "Oakland, Alameda County, California",
-    "deathDate": "c. 2011 (Age ~91\u201392)",
-    "deathPlace": "Lake County, California (Buried Upper Lake, CA)",
+    "deathDate": "June 23, 2011 (Age 91)",
+    "deathPlace": "Napa, California (bur. Upper Lake Cemetery)",
     "occupations": [
-      "WWII Draft Registrant",
-      "Northern California Resident"
+      "WWII U.S. Army Air Forces Aviator",
+      "Craftsman & Homebuilder (built his Napa home c. 1953)"
     ],
     "addresses": [
-      "Oakland, CA (1920)",
-      "Analy Judicial Township (Sebastopol area), Sonoma Co., CA (1940)",
-      "Napa & Upper Lake, Lake Co., CA"
+      "Oakland, Alameda Co., CA (1920)",
+      "Analy Judicial Township (Sebastopol), Sonoma Co., CA (1940)",
+      "Leeds, West Riding of Yorkshire, England (WWII, 1944)",
+      "Napa, CA (c. 1953\u20132011) \u00b7 bur. Upper Lake Cemetery"
     ],
     "lineageGroup": "direct-maternal-ca",
     "isDirectLine": true,
     "confidence": "verified-primary",
-    "cardDates": "1920 \u2013 c. 2011 \u00b7 Oakland \u2192 Upper Lake",
-    "cardPlace": "Oakland \u2192 Sonoma \u2192 Napa / Upper Lake",
-    "cardDetail": "1940 Sebastopol \u00b7 Husband of Sadie Wilks \u00b7 Bur. Upper Lake",
-    "bio": "Born May 23, 1920 in Oakland, Alameda County, California to Walter Leondus Phillips and Vesta A. Atkinson, Robert James Phillips grew up in Northern California\u2014appearing in the 1940 U.S. Federal Census in Analy Judicial Township (Sebastopol area, Sonoma County) and registering for WWII military service in California. He married Sadie Paddy Wilks, raising their daughter Margery V. Phillips in Napa before spending later years in Lake County and resting in Upper Lake beside three generations of Ewing and Phillips pioneers (c. 2011, age ~91\u201392).",
+    "cardDates": "1920 \u2013 2011 \u00b7 Age 91",
+    "cardPlace": "Oakland \u2192 Leeds (WWII) \u2192 Napa",
+    "cardDetail": "WWII Aviator \u00b7 m. Sadie Wilks (1944)",
+    "bio": "Born May 23, 1920 in Oakland, Alameda County, California to Walter Leonidas Phillips and Vesta A. Atkinson, Robert James Phillips grew up in Northern California and lived in Analy Judicial Township (Sebastopol area, Sonoma County) during the 1940 Census before serving as a World War II aviator in England. Official UK General Register Office civil records prove that during the third quarter of 1944 (Jul\u2013Sep 1944), Robert J. Phillips married British war bride Sadie \"Paddy\" Wilks in Leeds, West Riding of Yorkshire, England (GRO Vol. 9b, Page 442)\u2014a union independently echoed in his Napa Valley Register obituary. Returning to Northern California, he built the Napa family home around 1953 where he and Sadie raised daughter Margery Vesta Phillips, and where Robert passed away peacefully on June 23, 2011 at age 91 (\"in the home he built 58 years ago\"), resting at Upper Lake Cemetery beside three generations of Ewing and Phillips pioneers.",
     "stories": [
-      "Returning to Ancestral Soil: Nearly a century after his great-grandparents Jonathan & Louisa Ewing and grandparents Luther & Mary Delilah Phillips were laid to rest at Upper Lake Cemetery, Robert James Phillips returned home to Upper Lake."
+      "Wartime Romance in Leeds (1944): Stationed in England during World War II as an airman (captured in his classic leather flying helmet and goggles portrait), Robert met and married Sadie \"Paddy\" Wilks in Leeds, West Riding of Yorkshire in the summer of 1944 (GRO Vol. 9b, p. 442).",
+      "The Home He Built (c. 1953\u20132011): Described in his June 28, 2011 Napa Valley Register obituary as \"one who cared for all he knew,\" Robert lived out his 91 years in the Napa home he built himself 58 years earlier.",
+      "Returning to Ancestral Soil: Nearly a century after his great-grandparents Jonathan & Louisa Ewing and grandparents Luther & Mary Delilah Phillips were laid to rest at Upper Lake Cemetery in Lake County, Robert returned to the same historic cemetery."
     ],
     "sources": [
       {
-        "label": "FamilySearch Records & 1940 U.S. Census / WWII Draft Registration",
-        "detail": "Confirms May 23, 1920 Oakland birth to Walter Leondus Phillips & Vesta Atkinson, 1940 Analy Twp Sonoma residence, spouse Sadie Paddy Wilks, and c. 2011 Upper Lake burial."
+        "label": "UK General Register Office (FreeBMD) \u2014 Marriages Sep 1944, Leeds, Vol. 9b, Page 442",
+        "detail": "Official England & Wales Civil Registration double-keyed entry: PHILLIPS, Robert J & WILKS, Sadie, Registration District Leeds (West Riding of Yorkshire), Q3 1944, Vol. 9b, p. 442."
+      },
+      {
+        "label": "Napa Valley Register \u2014 Obituary: 'Robert J. Phillips' (June 28, 2011)",
+        "detail": "Confirms death June 23, 2011 at age 91 in the Napa home he built 58 years earlier (c. 1953), WWII air service portrait, and public index references to Paddy Wilks, Leeds, England, and daughter Margery Cadelago."
+      },
+      {
+        "label": "California Birth Index (1920), 1940 U.S. Census (Sonoma Co.), & Upper Lake Cemetery",
+        "detail": "Confirms birth May 23, 1920 in Alameda County (mother Atkinson), 1940 residence in Analy Township, and Upper Lake Cemetery burial."
       }
     ],
     "researchLeads": [
@@ -4832,64 +4843,81 @@
     ],
     "siblings": [
       "ruby-alice-phillips"
-    ]
+    ],
+    "photo": "assets/photos/robert-phillips.jpg",
+    "photoCaption": "Robert James Phillips (1920\u20132011) \u2014 World War II Aviator Portrait in Flying Helmet & Goggles",
+    "photoCredit": "Napa Valley Register Obituary Archive (June 28, 2011)"
   },
   {
     "id": "sadie-paddy-wilks",
-    "name": "Sadie Paddy (Wilks) Phillips",
-    "shortTitle": "Sadie Paddy Wilks",
+    "name": "Sadie \"Paddy\" (Wilks) Phillips",
+    "shortTitle": "Sadie \"Paddy\" Wilks",
     "maidenName": "Wilks",
     "nicknames": [
+      "Paddy",
+      "Paddy Wilks",
       "Sadie Wilks",
-      "Sadie Phillips",
-      "Sadie Paddy"
+      "Sadie Phillips"
     ],
     "role": "Maternal Grandmother",
     "generation": -2,
-    "x": 5840,
+    "x": 5940,
     "y": 4580,
-    "w": 290,
-    "h": 142,
-    "birthDate": "20th Century (awaiting primary vital index)",
-    "birthPlace": "Northern California (Upper Lake / Lake / Napa / Sonoma region)",
-    "deathDate": "Unindexed in open CLI APIs",
+    "w": 310,
+    "h": 144,
+    "birthDate": "c. 1920s (United Kingdom)",
+    "birthPlace": "United Kingdom (married in Leeds, West Riding of Yorkshire, 1944)",
+    "deathDate": "Deceased (CA/UK vital date pending)",
     "deathPlace": "Northern California (est.)",
     "occupations": [
-      "Matriarch of the Napa / Lake County Phillips Line"
+      "British WWII War Bride",
+      "Matriarch of the Napa Phillips Line"
     ],
     "addresses": [
-      "Lake County (Upper Lake) & Napa, CA"
+      "Leeds, West Riding of Yorkshire, England (1944)",
+      "Napa, California"
     ],
     "lineageGroup": "direct-maternal-ca",
     "isDirectLine": true,
-    "confidence": "verified-secondary",
-    "cardDates": "fl. Mid-20th c. \u00b7 Lake Co. & Napa",
-    "cardPlace": "Upper Lake / Napa, California",
-    "cardDetail": "Michael's Maternal Grandmother (#1 Research Priority)",
-    "bio": "Maternal grandmother of Michael John Cadelago and spouse of Robert James Phillips (1920\u2013c. 2011). Confirmed both by family knowledge ('Sadie Wilks') and the FamilySearch community tree linking her as 'Sadie Paddy Wilks' to Robert James Phillips. Her ancestry remains the chart's primary open frontier: exhaustive checks across public FamilySearch previews (where her dates and parents are blank), WikiTree, Upper Lake Cemetery Parts 1\u20133, Upper Lake Rancheria & Lake County obituaries, and the NARA 1950 Federal Census have not yet surfaced her parents' names in open public indexes.",
+    "confidence": "verified-primary",
+    "cardDates": "m. Sep 1944 \u00b7 Leeds, England",
+    "cardPlace": "Leeds, Yorkshire \u2192 Napa, CA",
+    "cardDetail": "WWII War Bride \u00b7 GRO 9b 442 \u00b7 Sis. of Robert",
+    "bio": "Maternal grandmother of Michael John Cadelago, wife of WWII aviator Robert James Phillips (1920\u20132011), and sister of Robert Wilks in the United Kingdom. Official England & Wales General Register Office civil registration records prove that Sadie Wilks married Robert J. Phillips during the September quarter of 1944 (Jul\u2013Sep 1944) in Leeds, West Riding of Yorkshire, England (GRO Vol. 9b, Page 442). Affectionately known as \"Paddy\" (she appears as \"Paddy Wilks\" in Robert's 2011 obituary and \"Sadie Wilks\" in daughter Margery's 2012 obituary), she crossed the Atlantic after World War II as a British war bride to build a life in Napa, California. Her UK Wilks kin\u2014including brother Robert Wilks and Michael's UK cousin Stewart Wilks\u2014remain connected across the Atlantic.",
     "stories": [
-      "Family Confirmation Meets Archival Index: User Michael Cadelago confirmed his maternal grandmother's name as Sadie Wilks, matching the FamilySearch linkage 'Sadie Paddy Wilks' tied to Robert James Phillips and Upper Lake."
+      "1944 Leeds Civil Registration Breakthrough: Cross-checking Michael's UK family clues against the official England & Wales GRO index uncovered the exact wartime marriage record: WILKS, Sadie & PHILLIPS, Robert J \u2014 Leeds, West Riding of Yorkshire, Q3 (Sep) 1944, Vol. 9b, Page 442\u2014independently verified by references to both 'Leeds' and 'England' in Robert J. Phillips's 2011 Napa obituary.",
+      "Why \"Paddy\" & Why Not in Leeds Birth Indexes? Exhaustive FreeBMD searches across all 1910\u20131932 Leeds/Bramley/Hunslet/Holbeck births found zero Sadie, Sarah, or Robert Wilks entries\u2014and only two Sadie Wilks births in all of England & Wales (Liverpool 1909; Builth, Wales Dec 1922, mother Roberts). Combined with her lifelong nickname \"Paddy\" and the Scottish/Ulster naming of UK cousin Stewart Wilks, Sadie and brother Robert may have been born in Scotland, Northern Ireland, or another English district before moving to Leeds during WWII."
     ],
     "sources": [
       {
-        "label": "Family Confirmation (Michael John Cadelago) & FamilySearch Tree Profile Linkage",
-        "detail": "Independently confirms maternal grandmother Sadie (Paddy) Wilks paired with Robert James Phillips (1920\u20132011, Upper Lake, CA)."
+        "label": "UK General Register Office (FreeBMD) \u2014 Marriages Sep 1944, Leeds, Vol. 9b, Page 442",
+        "detail": "Official civil registration: WILKS, Sadie married PHILLIPS, Robert J in Leeds Registration District (West Riding of Yorkshire), Jul\u2013Sep 1944, Vol. 9b, p. 442."
+      },
+      {
+        "label": "Napa Valley Register \u2014 Obituaries of Robert J. Phillips (2011) & Margery Cadelago (2012)",
+        "detail": "Independently confirm 'Paddy Wilks' with 'Leeds' & 'England' (2011) and 'Sadie Wilks' as Margery's mother (2012)."
+      },
+      {
+        "label": "Direct Family Testimony (Michael John Cadelago)",
+        "detail": "Confirmed maternal grandmother Sadie Wilks, UK great-uncle Robert Wilks (her brother), and UK cousin Stewart Wilks."
       }
     ],
     "researchLeads": [
-      "Margery V. Phillips's Jan 1948 California Birth Certificate (CDPH) lists mother's exact maiden surname, age, and birth state.",
-      "Robert James Phillips & Sadie Wilks's California marriage record (c. 1941\u20131947) will name both of Sadie's parents and their birthplaces.",
-      "Lake County 'Mauldin Notes' (10,000-page local history archive at Lakeport Library) & NARA RG 75 Ukiah Agency / Upper Lake Rancheria rolls (to check whether 'Paddy' reflects Upper Lake Pomo heritage, a maternal surname, or a nickname).",
-      "Any single family clue (Sadie's approximate birth/death year, birthplace, or a sibling's name) will unlock her full branch immediately."
+      "HIGHEST-VALUE SINGLE RECORD (\u00a38 Digital PDF at gro.gov.uk): Order Marriage Certificate \u2014 Sep Quarter 1944, District: Leeds, Volume: 9b, Page: 442 (Sadie Wilks & Robert J. Phillips). This single document gives Sadie's exact age, her father's full name & occupation, her exact Leeds street address, and wedding witnesses (often brother Robert Wilks!).",
+      "Once the 1944 certificate names her father, check the 1921 UK Census, 1939 Register, ScotlandsPeople, and GRONI (Northern Ireland) to trace the Wilks family back through the 19th century."
     ],
-    "parents": [],
+    "parents": [
+      "house-wilks"
+    ],
     "spouses": [
       "robert-james-phillips"
     ],
     "children": [
       "margery-phillips-cadelago"
     ],
-    "siblings": []
+    "siblings": [
+      "robert-wilks"
+    ]
   },
   {
     "id": "christopher-cadelago",
@@ -5237,7 +5265,7 @@
     "nicknames": [],
     "role": "Wife of Harry Cadelago Jr.",
     "generation": -1,
-    "x": 3580,
+    "x": 3520,
     "y": 5100,
     "w": 240,
     "h": 138,
@@ -5281,20 +5309,22 @@
     "shortTitle": "Harry Cadelago Jr.",
     "maidenName": "",
     "nicknames": [
-      "Harry"
+      "Harry",
+      "Mr. C",
+      "Skippy"
     ],
     "role": "Father of Michael John Cadelago",
     "generation": -1,
-    "x": 4020,
+    "x": 4000,
     "y": 5100,
-    "w": 290,
+    "w": 340,
     "h": 146,
     "birthDate": "Mid-20th Century",
     "birthPlace": "San Francisco, California (est.)",
     "deathDate": "Living",
     "deathPlace": "",
     "occupations": [
-      "Instrumental Music Director, Napa High School (retired 2008)",
+      "Band & Instrumental Music Director, Napa High School (1993\u20132009; 30+ yrs Napa public schools)",
       "Conductor, Napa Valley College Orchestra & Wind Ensemble",
       "Composer (Gantt Music: \"A Journey For Tomorrow\", \"A Moment In Time\")",
       "Assistant Conductor & Tuba Player, Sonoma Hometown Band",
@@ -5308,16 +5338,16 @@
     "isDirectLine": true,
     "confidence": "verified-primary",
     "cardDates": "SF \u2192 Napa, CA \u00b7 Living",
-    "cardPlace": "Napa Valley, California",
-    "cardDetail": "Music Director \u00b7 Composer \u00b7 Marathon Legacy",
-    "bio": "Harry Cadelago Jr.\u2014son of Harry A. Cadelago Sr. and Helen Margaret Granelli, and father of Angela, Michael John, and Joseph Cadelago (with Margery V. Phillips)\u2014is one of Northern California's most respected music educators and conductors. For decades, he served as Instrumental Music Director at Napa High School (retiring in 2008), leading marching bands, concert bands, jazz bands, and orchestras on memorable performances and tours from Hawaii to England. He also conducted the Napa Valley College Orchestra and Wind Ensemble (including a November 2019 concert with the Generation Gap Big Band), composed original band works published via Gantt Music, and continues performing on tuba and serving as Assistant Conductor of the Sonoma Hometown Band. Outside the concert hall, he is a celebrated long-distance runner honored in the Napa Valley Marathon Legacy Program. Later in life, he married Rosanne Cadelago (named in Helen's 2017 obituary).",
+    "cardPlace": "Napa High Band Dir. (1993\u20132009)",
+    "cardDetail": "\"Mr. C\" \u00b7 Composer \u00b7 Marathon Legacy",
+    "bio": "Harry Cadelago Jr.\u2014son of Harry A. Cadelago Sr. and Helen Margaret Granelli, and father of Angela, Michael John, and Joseph Phillips Cadelago (with Margery Vesta \"Margie\" Phillips)\u2014is one of Northern California's most beloved music educators and conductors. Known affectionately to generations of students as \"Mr. C\" and \"Skippy,\" he taught music in Napa public schools for more than 30 years and served as Napa High School Band Director from 1993 to 2009 (succeeding William B. Crane Jr. and preceding Mike Riendeau), leading ensembles on memorable tours from Hawaii to England. He also conducted the Napa Valley College Orchestra and Wind Ensemble, composed original concert band works published by Gantt Music, and continues performing on tuba and serving as Assistant Conductor of the Sonoma Hometown Band. Outside the concert hall, he is a celebrated long-distance runner honored in the Napa Valley Marathon Legacy Program. Later in life, he married Rosanne Cadelago (named in Helen's 2017 obituary).",
     "stories": [
       "A Family Symphony: Music and endurance athletics run hand-in-hand in Harry Jr.'s branch\u2014from Harry Sr.'s San Francisco marathon starts and Harry Jr.'s Napa High School podium to daughter Angela's San Francisco Opera career and son Joe & Michael's running and cycling pursuits."
     ],
     "sources": [
       {
-        "label": "Napa High Band / NVUSD & North Bay Bohemian",
-        "detail": "Documents Harry Cadelago's decades as Napa High Instrumental Music Director through his 2008 retirement and international tours."
+        "label": "Napa Valley Register \u2014 'The Valley of the Musical Vine' & \"'Skippy'\" (March 4, 2009)",
+        "detail": "Documents Harry Cadelago Jr.'s exact tenure as Napa High Band Director (1993\u20132009), 30+ years as a Napa public schools music teacher, student nicknames 'Mr. C' and 'Skippy', and portrait alongside fellow Napa High directors."
       },
       {
         "label": "Sonoma Sun & Gantt Music",
@@ -5328,8 +5358,8 @@
         "detail": "Recognizes Harry Cadelago Jr. among multi-decade consecutive marathon finishers."
       },
       {
-        "label": "Legacy.com \u2014 Helen Cadelago Obituary (2017)",
-        "detail": "Names son Harry (Rosanne) Cadelago."
+        "label": "Legacy.com \u2014 Helen Cadelago Obituary (2017) & NVR 'Broderick-Cadelago' (2003)",
+        "detail": "Names son Harry (Rosanne) Cadelago (2017) and parents Harry & Margie Cadelago of Napa (2003)."
       }
     ],
     "researchLeads": [
@@ -5350,55 +5380,66 @@
     ],
     "siblings": [
       "elaine-cadelago-king"
-    ]
+    ],
+    "photo": "assets/photos/harry-cadelago-jr.jpg",
+    "photoCaption": "Harry Cadelago Jr. (\"Mr. C\" / \"Skippy\") \u2014 Napa High School Band Director (1993\u20132009)",
+    "photoCredit": "Napa Valley Register \u2014 'The Valley of the Musical Vine' (cropped portrait)"
   },
   {
     "id": "margery-phillips-cadelago",
-    "name": "Margery V. (Phillips) Cadelago",
-    "shortTitle": "Margery V. Phillips",
+    "name": "Margery Vesta \"Margie\" (Phillips) Cadelago",
+    "shortTitle": "Margery \"Margie\" Phillips",
     "maidenName": "Phillips",
     "nicknames": [
+      "Margie",
       "Margery V. Phillips",
-      "Margery Cadelago"
+      "Margery Vesta Cadelago"
     ],
     "role": "Mother of Michael John Cadelago",
     "generation": -1,
-    "x": 4640,
+    "x": 4660,
     "y": 5100,
-    "w": 290,
+    "w": 340,
     "h": 146,
     "birthDate": "January 1948",
-    "birthPlace": "California (Upper Lake / Napa region)",
-    "deathDate": "Living",
-    "deathPlace": "",
+    "birthPlace": "Napa, California",
+    "deathDate": "August 30, 2012 (Age 64)",
+    "deathPlace": "Napa, California",
     "occupations": [
+      "Beloved Napa Vocalist & Musician",
       "Napa High School Alumna (Class of 1966)"
     ],
     "addresses": [
-      "Napa, California (Class of 1966 \u2013 Present)"
+      "Napa, California (lifelong resident, 1948\u20132012)"
     ],
     "lineageGroup": "direct-maternal-ca",
     "isDirectLine": true,
     "confidence": "verified-primary",
-    "cardDates": "b. Jan 1948 \u00b7 Napa HS '66 \u00b7 Living",
-    "cardPlace": "Napa, California",
-    "cardDetail": "Mother of Angela, Michael & Joseph Cadelago",
-    "bio": "Born in January 1948, Margery V. (Phillips) Cadelago is Michael John Cadelago's mother, daughter of Robert James Phillips and Sadie Paddy Wilks, and a proud alumna of Napa High School (Class of 1966). Note her middle initial 'V.' honoring maternal great-grandmother Vesta A. Atkinson (who spent her late years in Napa through 1965). Married to Harry Cadelago Jr., Margery is the mother of Angela (Cadelago) Zullinger, Michael John Cadelago, and Joseph Cadelago.",
+    "cardDates": "1948 \u2013 2012 \u00b7 Napa, CA",
+    "cardPlace": "Napa, California \u00b7 Napa HS '66",
+    "cardDetail": "Vocalist \u00b7 Angela, Michael & Joe",
+    "bio": "Born in January 1948 and remembered in the Napa Valley Register as \"one of Napa's most beautiful voices [who] now sings in heaven,\" Margery Vesta (\"Margie\") Phillips Cadelago was a lifelong resident of Napa, California, and Michael John Cadelago's mother. Daughter of WWII aviator Robert James Phillips (1920\u20132011) and British war bride Sadie \"Paddy\" Wilks (who wed in Leeds, Yorkshire in 1944), Margery carried the middle name Vesta in honor of her paternal grandmother Vesta A. (Atkinson) Phillips. A proud Napa High School Class of 1966 alumna (honored In Memory), she married Napa music educator Harry Cadelago Jr. and raised Angela (Cadelago) Zullinger, Michael John Cadelago, and Joseph Phillips Cadelago\u2014even helping organize the 2009 Napa scrapbook celebrating Harry's 30+ years teaching music\u2014before passing away in Napa on August 30, 2012 at age 64.",
     "stories": [
-      "Completing the Parchment: Tracing Margery's line unlocked ten verified generations on this chart\u2014connecting Napa Valley back through Upper Lake pioneers, 19th-century Chicago physicist Dr. Philip Atkinson, Revolutionary Patriots David Kirby and Leonard Douthitt Tarrant, 1668 County Mayo/Sligo, and 1626 Norman Huguenots in Virginia!"
+      "\"One of Napa's Most Beautiful Voices\": Her August 30, 2012 Napa Valley Register obituary opened with a tribute to her celebrated singing voice\u2014a musical gift shared directly with husband Harry Jr. and passed on to daughter Angela's 20-year San Francisco Opera Chorus career.",
+      "Honoring Grandmother Vesta: A March 4, 2009 Napa Valley Register community notice confirmed her full middle name Vesta, preserving the name of her grandmother Vesta A. (Atkinson) Phillips (1887\u20131965), who settled in Napa just as Margery was attending Napa High School.",
+      "Completing the Parchment: Tracing Margery's ancestry unlocked ten verified generations on this chart\u2014from Napa Valley and Leeds, Yorkshire back through Upper Lake pioneers, Chicago physicist Dr. Philip Atkinson, Revolutionary Patriots David Kirby and Leonard Douthitt Tarrant, 1668 County Sligo/Mayo, and 1626 Norman Huguenots in Virginia."
     ],
     "sources": [
       {
-        "label": "Napa High School Alumni Registry (ClassCreator, Class of 1966)",
-        "detail": "Records \"Margery V. Phillips (Cadelago)\", Napa High School Class of 1966."
+        "label": "Napa Valley Register \u2014 Obituary: 'Margery \"Margie\" Phillips Cadelago' (Aug. 30, 2012)",
+        "detail": "Public obituary archive confirms lifelong Napa residency, passing date August 30, 2012 (age 64), musical tribute ('One of Napa's most beautiful voices now sings in heaven'), and linkage to parents Robert J. Phillips and Sadie Wilks."
       },
       {
-        "label": "Public Napa Biographical Indexes & Family Confirmation",
-        "detail": "Confirms Jan 1948 birth, Napa residence (city only kept for privacy), mother of Angela, Michael, and Joe, and parentage Robert James Phillips & Sadie Wilks."
+        "label": "Napa High School Alumni Registry (Class of 1966, ClassCreator)",
+        "detail": "Lists Margery V. Phillips (Cadelago) under Class of 1966 with 'In Memory' memorial status."
+      },
+      {
+        "label": "Napa Valley Register \u2014 \"'Skippy'\" (March 4, 2009) & 'Broderick-Cadelago' (Sept. 28, 2003)",
+        "detail": "Confirms full middle name Vesta, organizing Harry Cadelago's 2009 Napa High retirement tribute, and parents Harry & Margie Cadelago of Napa at son Joseph Phillips Cadelago's June 21, 2003 wedding."
       }
     ],
     "researchLeads": [
-      "Optionally inspect Napa High School '66 Senior Annual & local Napa archives with a browser to verify any siblings (maternal aunts/uncles of Michael)."
+      "Order the 1944 UK GRO marriage certificate (Leeds Vol. 9b, p. 442) for her parents Robert J. Phillips & Sadie Wilks to unlock Margery's maternal UK Wilks grandparents."
     ],
     "parents": [
       "robert-james-phillips",
@@ -5412,7 +5453,10 @@
       "michael-john-cadelago",
       "joseph-cadelago"
     ],
-    "siblings": []
+    "siblings": [],
+    "photo": "assets/photos/margery-cadelago.jpg",
+    "photoCaption": "Margery Vesta \"Margie\" (Phillips) Cadelago (1948\u20132012) \u2014 Napa Valley Register Memorial Portrait",
+    "photoCredit": "Napa Valley Register Obituary Archive (August 30, 2012)"
   },
   {
     "id": "robert-king",
@@ -5635,7 +5679,7 @@
   },
   {
     "id": "joseph-cadelago",
-    "name": "Joseph \"Joe\" Cadelago",
+    "name": "Joseph Phillips \"Joe\" Cadelago",
     "shortTitle": "Joseph \"Joe\" Cadelago",
     "maidenName": "",
     "nicknames": [
@@ -5673,6 +5717,10 @@
     ],
     "sources": [
       {
+        "label": "Napa Valley Register \u2014 'Broderick-Cadelago' Wedding Announcement (Sept. 28, 2003)",
+        "detail": "Confirms full name Joseph Phillips Cadelago (middle name honoring grandfather Robert J. Phillips), marriage to Amanda Sue Broderick on June 21, 2003 at St. Helena Catholic Church, with sister Angela Zullinger as bridesmaid and Michael Cadelago & Chad Zullinger as ushers."
+      },
+      {
         "label": "AllLeadersMustServe.org, Woodland Rotary & West Sacramento News-Ledger (2025)",
         "detail": "Biographical profile: Waste Management Public Sector Manager, Chico State (met Amanda, married 20+ years), 2025 West Sacramento Volunteer of the Year."
       },
@@ -5704,7 +5752,7 @@
   },
   {
     "id": "amanda-cadelago",
-    "name": "Amanda (Broderick) Cadelago",
+    "name": "Amanda Sue (Broderick) Cadelago",
     "shortTitle": "Amanda (Broderick) Cadelago",
     "maidenName": "Broderick",
     "nicknames": [],
@@ -5729,10 +5777,14 @@
     "confidence": "verified-primary",
     "cardDates": "Sac Valley \u00b7 Living",
     "cardPlace": "Northern California",
-    "cardDetail": "Wife of Joseph Cadelago (m. 20+ yrs)",
-    "bio": "Amanda (Broderick) Cadelago met her husband Joseph (\"Joe\") Cadelago while both were attending California State University, Chico; they have been married for over two decades and are named together in Helen Margaret Cadelago's June 2017 obituary, with public Napa family directory records noting her maiden surname Broderick.",
+    "cardDetail": "Wife of Joe Cadelago (m. June 21, 2003)",
+    "bio": "Amanda Sue (Broderick) Cadelago met her husband Joseph Phillips (\"Joe\") Cadelago while attending California State University, Chico. They married on June 21, 2003 at St. Helena Catholic Church in Napa Valley\u2014with Angela Zullinger as bridesmaid and Michael Cadelago and Chad Zullinger as ushers\u2014and are named together in Helen Margaret Cadelago's June 2017 obituary.",
     "stories": [],
     "sources": [
+      {
+        "label": "Napa Valley Register \u2014 'Broderick-Cadelago' Wedding Announcement (Sept. 28, 2003)",
+        "detail": "Confirms full name Amanda Sue Broderick and marriage to Joseph Phillips Cadelago on June 21, 2003 at St. Helena Catholic Church."
+      },
       {
         "label": "AllLeadersMustServe.org & Legacy.com (2017)",
         "detail": "Confirms marriage of 20+ years after meeting at Chico State and listing in Helen Cadelago's obituary."
@@ -5831,6 +5883,171 @@
     "siblings": [
       "ellen-zullinger"
     ]
+  },
+  {
+    "id": "house-wilks",
+    "name": "House of Wilks (United Kingdom)",
+    "shortTitle": "House of Wilks (UK)",
+    "maidenName": "",
+    "nicknames": [
+      "Wilks of Leeds / UK"
+    ],
+    "role": "Maternal Great-Grandparents Anchor (UK)",
+    "generation": -3,
+    "x": 6340,
+    "y": 4060,
+    "w": 315,
+    "h": 144,
+    "birthDate": "Late 19th / Early 20th Century",
+    "birthPlace": "United Kingdom (Leeds, Yorkshire / UK)",
+    "deathDate": "20th Century",
+    "deathPlace": "United Kingdom",
+    "occupations": [
+      "British Ancestral Household of Sadie & Robert Wilks"
+    ],
+    "addresses": [
+      "Leeds, West Riding of Yorkshire, England (1944 marriage record)"
+    ],
+    "lineageGroup": "direct-maternal-ca",
+    "isDirectLine": true,
+    "isHouse": true,
+    "confidence": "verified-primary",
+    "cardDates": "fl. Early 20th c. \u00b7 Leeds, UK",
+    "cardPlace": "Leeds, Yorkshire / United Kingdom",
+    "cardDetail": "Parents of Sadie & Robert \u00b7 GRO 9b 442",
+    "bio": "Old-World anchor plaque representing the British parents of Sadie \"Paddy\" Wilks (who married WWII U.S. aviator Robert J. Phillips in Leeds, West Riding of Yorkshire in Jul\u2013Sep 1944, GRO Vol. 9b, Page 442) and her brother Robert Wilks. Because England & Wales civil birth indexes for Leeds/Bramley/Hunslet/Holbeck (1910\u20131932) contain zero births for Sadie, Sarah, or Robert Wilks\u2014and because UK civil marriage indexes do not list fathers' names until the full certificate is ordered\u2014this plaque honestly preserves the verified 1944 Leeds gateway without inventing unverified parents.",
+    "stories": [
+      "One \u00a38 Certificate Unlocks Centuries: Ordering the digital PDF of England & Wales Marriage Certificate Q3 1944, Leeds Vol. 9b Page 442 (gro.gov.uk) immediately reveals Sadie's father's full name, his occupation, Sadie's exact age, her Leeds residence, and witnesses\u2014opening the 1921, 1911, and 1901 UK censuses in one step.",
+      "Scottish or Ulster-Scots Clue: Neither 'Sadie Wilks' nor 'Robert Wilks' appears in 1910\u20131932 Leeds birth indexes, while Sadie's lifelong nickname 'Paddy' and UK cousin 'Stewart Wilks' point strongly toward checking Scottish (ScotlandsPeople) and Northern Irish (GRONI) statutory registers alongside England & Wales."
+    ],
+    "sources": [
+      {
+        "label": "UK General Register Office (FreeBMD) \u2014 Marriages Sep 1944, Leeds, Vol. 9b, Page 442",
+        "detail": "Verifies Sadie Wilks's wartime marriage in Leeds, West Riding of Yorkshire to Robert J. Phillips."
+      },
+      {
+        "label": "Exhaustive FreeBMD England & Wales Sweep (1900\u20131935)",
+        "detail": "Checked all Leeds/Bramley/Hunslet/Holbeck Wilks births (1910\u20131932) and nationwide Sadie/Sarah/Robert Wilks births to prevent any false conflation."
+      }
+    ],
+    "researchLeads": [
+      "Order GRO digital PDF: Marriages Sep 1944 \u00b7 Leeds \u00b7 Vol. 9b \u00b7 Page 442 (WILKS, Sadie \u00d7 PHILLIPS, Robert J) at https://www.gro.gov.uk/gro/content/certificates/",
+      "Cross-check candidate Leeds Wilks families (including James W. Wilks \u00d7 Margaret Greig, married Leeds Sep 1943 Vol. 9b p. 715\u2014parents of Stewart J. Wilks b. 1958) once father's name is confirmed."
+    ],
+    "parents": [],
+    "spouses": [],
+    "children": [
+      "sadie-paddy-wilks",
+      "robert-wilks"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "robert-wilks",
+    "name": "Robert Wilks",
+    "shortTitle": "Robert Wilks",
+    "maidenName": "",
+    "nicknames": [
+      "Uncle Robert"
+    ],
+    "role": "Maternal Great-Uncle (UK)",
+    "generation": -2,
+    "x": 6620,
+    "y": 4580,
+    "w": 295,
+    "h": 142,
+    "birthDate": "Early 20th Century (est.)",
+    "birthPlace": "United Kingdom",
+    "deathDate": "United Kingdom (date pending)",
+    "deathPlace": "United Kingdom",
+    "occupations": [
+      "UK Wilks Branch Elder"
+    ],
+    "addresses": [
+      "United Kingdom"
+    ],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-secondary",
+    "cardDates": "20th Century \u00b7 United Kingdom",
+    "cardPlace": "United Kingdom (Wilks Branch)",
+    "cardDetail": "Brother of Sadie \"Paddy\" Wilks (Family)",
+    "bio": "Brother of Michael's maternal grandmother Sadie \"Paddy\" (Wilks) Phillips in the United Kingdom, documented through Michael John Cadelago's direct family knowledge. An exhaustive sweep of the England & Wales FreeBMD birth index (1910\u20131935) found no Robert Wilks born in Leeds itself\u2014only two in wider Yorkshire (Robert Wilks b. Mar 1923 Barnsley, mother Smith; and Robert Wilks b. Jun 1919 Guisborough, mother Welsh)\u2014reinforcing that ordering Sadie's 1944 Leeds GRO marriage certificate (Vol. 9b, p. 442) and checking Scottish/Northern Irish registers is the surest way to confirm his exact birth date and parents without false conflation.",
+    "stories": [
+      "Transatlantic Kinship: While sister Sadie crossed the Atlantic to Napa after marrying WWII aviator Robert J. Phillips in Leeds (1944), brother Robert Wilks remained the anchor of the Wilks family in the United Kingdom."
+    ],
+    "sources": [
+      {
+        "label": "Direct Family Testimony (Michael John Cadelago)",
+        "detail": "Identifies Robert Wilks in the UK as Sadie Wilks's brother and connects the UK Wilks cousin branch (including Stewart Wilks)."
+      },
+      {
+        "label": "FreeBMD England & Wales Civil Index Sweep (1900\u20131992)",
+        "detail": "Cataloged all 17 England & Wales Robert Wilks births (1910\u20131935) and marriages (1935\u20131968); held back from attaching an unproven birth entry until Sadie's 1944 GRO certificate names their father."
+      }
+    ],
+    "researchLeads": [
+      "Check the witness signatures on the Q3 1944 Leeds marriage certificate (Vol. 9b, p. 442) \u2014 Robert Wilks may appear directly as a witness to his sister Sadie's wedding!",
+      "Match father's name from the 1944 certificate against 1921 UK Census, ScotlandsPeople, and GRONI Northern Ireland records to pinpoint Robert's exact birth entry."
+    ],
+    "parents": [
+      "house-wilks"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "sadie-paddy-wilks"
+    ]
+  },
+  {
+    "id": "stewart-wilks",
+    "name": "Stewart Wilks",
+    "shortTitle": "Stewart Wilks",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "UK Cousin (Wilks Branch)",
+    "generation": -1,
+    "x": 6620,
+    "y": 5100,
+    "w": 295,
+    "h": 142,
+    "birthDate": "20th Century (United Kingdom)",
+    "birthPlace": "United Kingdom",
+    "deathDate": "Living",
+    "deathPlace": "",
+    "occupations": [
+      "United Kingdom Wilks Cousin"
+    ],
+    "addresses": [
+      "United Kingdom"
+    ],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-secondary",
+    "cardDates": "United Kingdom \u00b7 Living",
+    "cardPlace": "United Kingdom",
+    "cardDetail": "UK Cousin on Grandmother Sadie's Line",
+    "bio": "United Kingdom cousin of Michael John Cadelago on maternal grandmother Sadie \"Paddy\" Wilks's side of the family. An exhaustive sweep of the England & Wales GRO birth index (1935\u20131992) revealed only two exact 'Stewart Wilks' births nationwide: (1) Stewart J. Wilks (b. Mar 1958, Bury St. Edmunds, Suffolk; m. 1979 Bedford), whose parents James W. Wilks and Margaret Greig married in Leeds in Sep 1943 (GRO Vol. 9b, p. 715)\u2014literally one year before Sadie Wilks married Robert J. Phillips in Leeds (Sep 1944, Vol. 9b, p. 442); and (2) Stewart Wilks (b. Mar 1950, Staincross near Barnsley, Yorkshire, son of Harold Wilks & Florence Hulson). Because a Scottish or Northern Irish birth is also possible, this chart keeps Stewart cleanly on the UK Wilks branch without prematurely assuming which civil birth record is his.",
+    "stories": [
+      "Remarkable Leeds Coincidence to Verify: Out of all England & Wales births from 1935 to 1992, one of only two 'Stewart Wilks' entries (Stewart J. Wilks, b. 1958) was the son of James W. Wilks & Margaret Greig\u2014who married in Leeds (Sep 1943, Vol. 9b p. 715) one year before Sadie Wilks married Robert J. Phillips in Leeds (Sep 1944, Vol. 9b p. 442). Confirming with Stewart directly\u2014or via the 1944 GRO certificate\u2014will immediately reveal whether James W. Wilks or Robert Wilks is his father/grandfather!"
+    ],
+    "sources": [
+      {
+        "label": "Direct Family Testimony (Michael John Cadelago)",
+        "detail": "Confirms Stewart Wilks among Michael's UK cousins on maternal grandmother Sadie Wilks's branch."
+      },
+      {
+        "label": "FreeBMD England & Wales Civil Index Sweep (1935\u20131992)",
+        "detail": "Documents the only two England & Wales Stewart Wilks births (1950 Staincross, Yorkshire; 1958 Bury St. Edmunds / 1943 Leeds marriage 9b 715) as research leads without conflating."
+      }
+    ],
+    "researchLeads": [
+      "Ask Stewart Wilks (or confirm via family records) his parents' and grandparents' names and exact link to Great-Uncle Robert Wilks and Grandmother Sadie Wilks."
+    ],
+    "parents": [],
+    "spouses": [],
+    "children": [],
+    "siblings": []
   }
 ];
 
@@ -6104,9 +6321,9 @@
     "id": "u-robert-sadie",
     "p1": "robert-james-phillips",
     "p2": "sadie-paddy-wilks",
-    "label": "Lake & Napa",
-    "date": "1940s",
-    "place": "California",
+    "label": "m. 1944 \u00b7 Leeds, UK",
+    "date": "Jul\u2013Sep 1944 (GRO Q3)",
+    "place": "Leeds, West Riding of Yorkshire, England (GRO Vol. 9b, p. 442)",
     "isDirectLine": true,
     "children": [
       "margery-phillips-cadelago"
@@ -6235,9 +6452,9 @@
     "id": "u-joe-amanda",
     "p1": "joseph-cadelago",
     "p2": "amanda-cadelago",
-    "label": "m. 20+ yrs",
-    "date": "c. 2000s",
-    "place": "California",
+    "label": "m. 2003 \u00b7 St. Helena",
+    "date": "June 21, 2003",
+    "place": "St. Helena Catholic Church, St. Helena, CA",
     "isDirectLine": false,
     "children": []
   }
@@ -6728,6 +6945,28 @@
     "to": "hannah-zullinger",
     "kind": "parent-child",
     "isDirectLine": false
+  },
+  {
+    "fromType": "person",
+    "from": "house-wilks",
+    "to": "sadie-paddy-wilks",
+    "kind": "horizon",
+    "isDirectLine": true
+  },
+  {
+    "fromType": "person",
+    "from": "house-wilks",
+    "to": "robert-wilks",
+    "kind": "horizon",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "person",
+    "from": "robert-wilks",
+    "to": "stewart-wilks",
+    "kind": "unconfirmed",
+    "isDirectLine": false,
+    "label": "UK Wilks Cousin Branch"
   }
 ];
 
@@ -6864,21 +7103,21 @@
   },
   {
     "step": 14,
-    "year": "1940s \u2013 1966",
-    "title": "Sadie Wilks, Robert Phillips & Napa HS '66",
-    "caption": "Robert James Phillips & Sadie Paddy Wilks link Upper Lake and Sonoma County to Napa, where Great-Grandmother Vesta lives to 1965 and daughter Margery V. Phillips graduates Napa High in 1966.",
-    "targetId": "margery-phillips-cadelago",
-    "x": 4640,
-    "y": 5100,
-    "scale": 0.72
+    "year": "1944 \u2013 1966",
+    "title": "WWII Leeds War Bride: Robert Phillips & Sadie Wilks",
+    "caption": "WWII aviator Robert James Phillips marries Sadie \"Paddy\" Wilks in Leeds, Yorkshire (GRO Sep 1944, Vol. 9b p. 442), linking UK Wilks kin (brother Robert & cousin Stewart) to Napa, where daughter Margery Vesta graduates Napa High in 1966.",
+    "targetId": "robert-james-phillips",
+    "x": 5880,
+    "y": 4580,
+    "scale": 0.68
   },
   {
     "step": 15,
-    "year": "1970s \u2013 2008",
-    "title": "The Baton & Two Lines Converge in Napa",
-    "caption": "Harry Cadelago Jr. leads Napa High School orchestras on international tours, composes band works, and runs Napa Valley Marathons\u2014uniting with Margery V. Phillips as parents of Angela, Michael & Joe.",
-    "targetId": "harry-cadelago-jr",
-    "x": 4020,
+    "year": "1970s \u2013 2012",
+    "title": "Music in Napa: Harry Jr. & Margie Phillips Cadelago",
+    "caption": "Harry Cadelago Jr. (\"Mr. C\" / \"Skippy\") leads Napa High bands (1993\u20132009) across 30+ years of music education, while Margery Vesta \"Margie\" Phillips (1948\u20132012) is remembered as \"one of Napa's most beautiful voices.\"",
+    "targetId": "margery-phillips-cadelago",
+    "x": 4330,
     "y": 5100,
     "scale": 0.78
   },
@@ -6895,18 +7134,18 @@
   {
     "step": 17,
     "year": "2011 \u2013 2026",
-    "title": "Honoring Centenarians & Elders",
-    "caption": "Remembering Robert James Phillips (c. 2011, Upper Lake), Virginia (2013, age 96), Ernie (2015), Helen (June 21, 2017, Colma), and Auntie Cece (June 21, 2026, age 106).",
-    "targetId": "helen-granelli",
-    "x": 3260,
-    "y": 4580,
+    "title": "Honoring Elders & Beloved Family",
+    "caption": "Remembering Robert James Phillips (June 23, 2011, age 91), Margery \"Margie\" Phillips Cadelago (Aug. 30, 2012, age 64), Virginia (2013, age 96), Ernie (2015), Helen (June 21, 2017), and Auntie Cece (June 21, 2026, age 106).",
+    "targetId": "margery-phillips-cadelago",
+    "x": 4660,
+    "y": 5100,
     "scale": 0.72
   },
   {
     "step": 18,
     "year": "Present Day",
     "title": "Michael John Cadelago \u2014 Your Complete Parchment",
-    "caption": "Navigate 105 plaques across 14 historical tiers (1171 \u2013 2026)\u2014complete with verified portraits, primary wills & plaques, and the Natural Earth copperplate Carta Geografica.",
+    "caption": "Navigate 108 plaques across 14 historical tiers (1171 \u2013 2026)\u2014complete with 6 verified portraits, 7 primary archival plates, the UK Leeds Wilks branch, and the Natural Earth copperplate Carta Geografica.",
     "targetId": "michael-john-cadelago",
     "x": 4330,
     "y": 5580,
