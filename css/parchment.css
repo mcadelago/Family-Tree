@@ -240,6 +240,8 @@ html, body {
 
 /* Top Bar: Crest + Search + Quick Actions */
 #hud-topbar {
+  position: fixed;
+  z-index: 35;
   top: 14px;
   left: 14px;
   right: 14px;
@@ -247,8 +249,16 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 8px 14px;
+  padding: 0;
   pointer-events: none;
+}
+
+#hud-topbar .hud-panel {
+  position: relative;
+}
+
+#hud-topbar #search-results {
+  position: absolute;
 }
 
 #hud-topbar > * {
@@ -667,7 +677,7 @@ html, body {
   top: 74px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 25;
+  z-index: 22;
   display: none;
   align-items: center;
   gap: 12px;
@@ -689,7 +699,7 @@ html, body {
   right: 14px;
   bottom: 14px;
   width: min(440px, calc(100vw - 28px));
-  z-index: 35;
+  z-index: 38;
   display: flex;
   flex-direction: column;
   transform: translateX(calc(100% + 28px));
@@ -1095,20 +1105,56 @@ html, body {
 }
 
 @media (max-width: 600px) {
+  #hud-topbar {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+  .brand-ribbon {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .brand-seal {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+  .brand-text h1 {
+    font-size: 11px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
   .brand-text p {
     display: none;
+  }
+  .toolbar-actions {
+    padding: 3px 5px;
+    gap: 4px;
+  }
+  .toolbar-actions .parchment-btn {
+    padding: 4px 6px;
+    font-size: 11px;
   }
   .toolbar-actions .btn-label-hide-sm {
     display: none;
   }
   #chronicle-bar {
     bottom: 10px;
-    width: calc(100vw - 74px);
+    left: 10px;
+    width: calc(100vw - 82px);
     padding: 7px 10px;
   }
   #zoom-controls {
     bottom: 10px;
     right: 10px;
+  }
+  #dossier-drawer {
+    top: 94px;
+    right: 10px;
+    bottom: 10px;
+    width: calc(100vw - 20px);
+    background: linear-gradient(170deg, #f8efd8, #ebd8ab);
   }
   .dossier-vitals {
     grid-template-columns: 1fr;

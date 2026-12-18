@@ -201,7 +201,8 @@
     }
 
     function fitWorld(durationMs) {
-      fitBounds({ minX: 60, maxX: worldWidth - 60, minY: 60, maxY: worldHeight - 60 }, 24, durationMs);
+      /* Leave bottom space clear for the Chronicle bar so bottom tiers are unobstructed */
+      fitBounds({ minX: 40, maxX: worldWidth - 40, minY: -220, maxY: worldHeight + 520 }, 24, durationMs);
     }
 
     function startInertia(vx, vy) {

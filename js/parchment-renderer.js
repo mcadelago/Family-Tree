@@ -996,13 +996,14 @@
       }
 
       /* Title text (always visible, wrapped safely inside card width) */
-      var maxChars = p.isHouse ? 27 : (p.w >= 280 ? 23 : 20);
+      var maxChars = p.isHouse ? 27 : (p.w >= 280 ? 23 : (p.w >= 245 ? 21 : 19));
       var titleLines = wrapLines(p.shortTitle || p.name, maxChars, 2);
-      var titleYStart = titleLines.length === 1 ? (top + 44) : (top + 37);
+      var titleYStart = titleLines.length === 1 ? (top + 43) : (top + 35);
+      var lineStep = p.isProband ? 25 : 23;
       for (var tl = 0; tl < titleLines.length; tl++) {
         txt(titleLines[tl], {
           x: p.x,
-          y: titleYStart + tl * 20,
+          y: titleYStart + tl * lineStep,
           'text-anchor': 'middle',
           'font-family': p.isHouse ? 'var(--font-display)' : 'var(--font-sc)',
           'font-size': p.isProband ? 19 : (p.isHouse ? 17.5 : 16.5),
@@ -1013,7 +1014,7 @@
       }
 
       /* Mid-zoom details: dates & place */
-      var midBaseY = titleLines.length === 1 ? top + 68 : top + 77;
+      var midBaseY = titleLines.length === 1 ? (top + 68) : (top + 81);
       txt(p.cardDates || '', {
         x: p.x,
         y: midBaseY,
@@ -1025,9 +1026,10 @@
         'class': 'lod-mid'
       }, g);
 
+      var placeY = midBaseY + 19;
       txt(p.cardPlace || '', {
         x: p.x,
-        y: midBaseY + 18,
+        y: placeY,
         'text-anchor': 'middle',
         'font-family': 'var(--font-body)',
         'font-style': 'italic',
@@ -1038,11 +1040,13 @@
 
       /* Near-zoom detail: occupation / address / dossier prompt */
       var detailStr = p.cardDetail || '';
-      var detailLines = wrapLines(detailStr, p.w >= 280 ? 36 : 31, 1);
+      var detailMaxChars = Math.max(28, Math.floor((p.w - 28) / 5.9));
+      var detailLines = wrapLines(detailStr, detailMaxChars, 1);
       if (detailLines.length) {
+        var detailY = Math.max(placeY + 20, top + p.h - 15);
         txt(detailLines[0], {
           x: p.x,
-          y: top + p.h - 16,
+          y: detailY,
           'text-anchor': 'middle',
           'font-family': 'var(--font-body)',
           'font-size': 11.8,

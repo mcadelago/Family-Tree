@@ -19,10 +19,16 @@ This repository ships with an Antigravity workspace skill and orientation docs f
 - **`AGENTS.md`** — Quick repository orientation & privacy guardrails.
 - **`.agents/skills/cadelago-family-tree/SKILL.md`** — Full skill workflow (browser visual QA checklist, prioritized research leads for *Sadie Paddy Wilks* & *Luther Rose Phillips*, and GitHub Pages deploy steps).
 - **`.agents/skills/cadelago-family-tree/scripts/verify_tree.py`** — Zero-dependency validator checking JS/CSS syntax, referential integrity, 2D plaque/cartouche overlaps, edge crossings, and public privacy rules.
+- **`.agents/skills/cadelago-family-tree/scripts/run_ui_tests.py`** — Automated Playwright Chromium desktop & mobile UI, SVG `getBBox()`, and screenshot QA suite (`cadelago-playwright:v1.66.0` Docker image).
 
 ## Local Development & Verification
 No build step is required. Open `index.html` directly or run:
 ```bash
 python3 .agents/skills/cadelago-family-tree/scripts/verify_tree.py
 python3 -m http.server 8765
+
+# Full Playwright Chromium QA (via Docker):
+docker run --rm --shm-size=512m --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$(pwd -P):/repo:ro" cadelago-playwright:v1.66.0 \
+  python3 /repo/.agents/skills/cadelago-family-tree/scripts/run_ui_tests.py --root /repo --strict-svg
 ```

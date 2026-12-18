@@ -18,7 +18,10 @@ Welcome! This repository hosts **The Cadelago & Phillips Family Parchment**, an 
 3. **Mandatory Guardrails:**
    - **Privacy:** Never commit living individuals' home street addresses to this public repository (city/state only for living relatives). Historical addresses of deceased ancestors from 1920–1963 city directories and public obituaries are fine.
    - **Genealogical Accuracy:** Never invent dates or merge unconfirmed namesakes. Do not re-add the unproven *Burke's* `James Orme → Staffordshire` link as verified fact, and do not conflate `Luther Rose Phillips` (d. 1894) with `Schuyler Douglas Phillips` (m. 1902).
-   - **Static Validation:** Always run the validator before committing or pushing:
+   - **Static & Browser Validation:** Run the static validator and Playwright Chromium UI QA suite before pushing:
      ```bash
      python3 .agents/skills/cadelago-family-tree/scripts/verify_tree.py
+     docker run --rm --shm-size=512m --user "$(id -u):$(id -g)" -e HOME=/tmp \
+       -v "$(pwd -P):/repo:ro" cadelago-playwright:v1.66.0 \
+       python3 /repo/.agents/skills/cadelago-family-tree/scripts/run_ui_tests.py --root /repo --strict-svg
      ```

@@ -12,23 +12,37 @@ This skill transfers full research context, browser UI verification procedures, 
 - **`references/ui-test-checklist.md`** — End-to-end browser QA checklist (desktop `1440×900` & mobile `390×844` visual checks, console/network errors, SVG text fitting, pan/zoom/minimap, semantic zoom LOD, dossier drawer, lineage tracing, search, chronicle tour, `localStorage` Margin Notes export).
 - **`references/research-context.md`** — Complete verified paternal & maternal genealogy compendium, verbatim 1920–1963 city directory transcriptions, WikiTree/Find a Grave/DAR IDs, false-match warnings, and prioritized browser-research leads.
 - **`scripts/verify_tree.py`** — Automated integrity validator (asset checks, JS/CSS delimiter balance, 0 dangling/duplicate IDs, 2D bounding-box overlap detection across all 78 cards + 5 cartouches, edge crossing check, and public privacy guard).
+- **`scripts/run_ui_tests.py`** — Automated Playwright Chromium QA suite testing Desktop (`1440×900`) & Mobile (`390×844`) layout, SVG `getBBox()` text fitting (`--strict-svg`), search, dossier drawer, BFS lineage traces, Chronicle tour, `localStorage` Margin Notes, and PNG screenshot capture.
 
 ---
 
 ## Workflow 1: Browser UI & Visual QA Testing
 
-The previous CLI environment had no Chromium/Playwright browser; **browser visual and interactive verification is your top priority.**
+Headless Chromium & Playwright can run cleanly inside Docker without installing Node/Chromium onto the Synology DSM OS.
 
-1. Start a local static server from the repository root (stop it cleanly when done):
+1. **One-time Docker image setup** (if `cadelago-playwright:v1.66.0` is not present locally):
    ```bash
-   python3 -m http.server 8765
+   docker build -t cadelago-playwright:v1.66.0 - <<'EOF'
+   FROM mcr.microsoft.com/playwright/python:v1.66.0-noble
+   RUN pip install --no-cache-dir --break-system-packages playwright==1.66.0 \
+    && chmod -R a+rX /ms-playwright
+   EOF
    ```
-   Test both `http://localhost:8765/` and the live deployment at `https://mcadelago.github.io/Family-Tree/`.
-2. Execute every check in `references/ui-test-checklist.md`, especially:
-   - Zero console errors, zero uncaught page errors, zero 404/failed requests, and Google Fonts loaded cleanly.
-   - Visual screenshot inspection across desktop (`1440×900`) and mobile (`390×844`): confirm initial framing (`Michael`, siblings, `Harry Cadelago Jr.`, `Margery V. Phillips`, both grandparent pairs), `Fit All` (`0`), Tier I–VI maternal plaques, Migration Atlas, and Heraldic Registry render cleanly without cropped text or overlapping chrome.
-   - Semantic zoom transitions (`zoom-far` -> `zoom-mid` -> `zoom-near`), `#ink-wobble` toggle, `Direct Line` filter, search (`/`), illuminated dossier drawer, BFS `"Trace Lineage to Michael"` on both paternal (`house-cadelago`) and maternal (`david-kirby` / `dr-philip-atkinson`) nodes, and the 16-chapter Chronicle tour.
-3. Fix any visual, CSS, wrapping, or interaction defects directly in `css/parchment.css`, `js/parchment-renderer.js`, `js/viewport.js`, or `js/app.js`.
+2. **Run automated Playwright UI & SVG typography QA** against your local checkout (with optional screenshot export):
+   ```bash
+   docker run --rm --shm-size=512m --user "$(id -u):$(id -g)" -e HOME=/tmp \
+     -v "$(pwd -P):/repo:ro" \
+     -v "/tmp/ui_shots:/shots" \
+     cadelago-playwright:v1.66.0 \
+     python3 /repo/.agents/skills/cadelago-family-tree/scripts/run_ui_tests.py --root /repo --out-dir /shots --strict-svg
+   ```
+   Or test the live GitHub Pages deployment directly:
+   ```bash
+   docker run --rm --shm-size=512m --user "$(id -u):$(id -g)" -e HOME=/tmp \
+     -v "$(pwd -P):/repo:ro" cadelago-playwright:v1.66.0 \
+     python3 /repo/.agents/skills/cadelago-family-tree/scripts/run_ui_tests.py --url https://mcadelago.github.io/Family-Tree/ --strict-svg
+   ```
+3. Visually inspect captured PNGs and cross-check every item in `references/ui-test-checklist.md` (initial framing, `Fit All`, Tier I–VI plaques, Migration Atlas, `#ink-wobble`, `Direct Line`, desktop + mobile responsive layout). Fix any visual or CSS defects directly in `css/parchment.css`, `js/parchment-renderer.js`, `js/viewport.js`, or `js/app.js`.
 
 ---
 
