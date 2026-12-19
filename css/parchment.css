@@ -90,7 +90,7 @@ html, body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 8800px;
+  width: 12200px;
   height: 6180px;
   transform-origin: 0 0;
   box-shadow:
@@ -102,11 +102,11 @@ html, body {
 
 #parchment-svg {
   display: block;
-  width: 8800px;
+  width: 12200px;
   height: 6180px;
 }
 
-/* Disable sub-pixel SVG filter passes at far overview zoom so all 108 plaques rasterize sharply with zero GPU tile pressure */
+/* Disable sub-pixel SVG filter passes at far overview zoom so all 184 plaques rasterize sharply with zero GPU tile pressure */
 #viewport-stage.zoom-far .parchment-ink-wobble,
 #viewport-stage.zoom-far .plaque-bg,
 #viewport-stage.zoom-far [filter] {

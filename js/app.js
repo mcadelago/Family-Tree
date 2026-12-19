@@ -569,7 +569,7 @@
             maxY = Math.max(maxY, p.y + p.h / 2);
           }
         }
-        applyLineageHighlight(directSet, 'Showing Michael John Cadelago\'s Direct Ancestral Bloodline (Italy, Ireland, England, Normandy & Colonial Virginia → California)');
+        applyLineageHighlight(directSet, 'Showing Michael John Cadelago\'s Direct Ancestral Bloodline (Italy, Wales, England, Prussia, Ireland, Normandy & Colonial Virginia → California)');
         viewport.fitBounds({ minX: minX, maxX: maxX, minY: minY, maxY: maxY }, 70, 720);
         return;
       }
@@ -947,8 +947,8 @@
     renderChronicleStep(false);
     /* Start framing Michael, siblings (with cameo portraits), BOTH parents (Harry Jr. & Margery V. Phillips), and both grandparent lines */
     viewport.fitBounds({
-      minX: 2560,
-      maxX: 6080,
+      minX: 4060,
+      maxX: 8060,
       minY: 4460,
       maxY: 6060
     }, 64, 0);

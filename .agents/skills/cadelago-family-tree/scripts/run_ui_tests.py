@@ -201,9 +201,9 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
 
     # 1. Verify initial framing & counts
     svg_audit = audit_svg_bboxes(page)
-    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 108), Unions: {svg_audit['unionCount']} (expected 36)")
-    assert svg_audit["nodeCount"] == 108, f"Expected 108 nodes, got {svg_audit['nodeCount']}"
-    assert svg_audit["unionCount"] == 36, f"Expected 36 unions, got {svg_audit['unionCount']}"
+    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 184), Unions: {svg_audit['unionCount']} (expected 69)")
+    assert svg_audit["nodeCount"] == 184, f"Expected 184 nodes, got {svg_audit['nodeCount']}"
+    assert svg_audit["unionCount"] == 69, f"Expected 69 unions, got {svg_audit['unionCount']}"
 
     # Verify all SVG cameo portrait <image> elements loaded cleanly
     svg_imgs = page.evaluate("""() => {
@@ -232,25 +232,38 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
 
     shot(page, out_dir, "01_desktop_initial.png")
 
-    # Verify Margery memorial status (Aug 30, 2012) + Robert Phillips WWII aviator + UK Wilks branch!
+    # Verify Margery memorial status (May 2, 1948 Vallejo – Aug 30, 2012) + Robert Phillips + UK Wilks branch!
     page.click("#search-input")
     page.fill("#search-input", "Sadie")
     page.wait_for_timeout(250)
     page.locator("#search-results .search-item").first.click()
     page.wait_for_timeout(950)
     sadie_txt = page.locator("#dossier-drawer").inner_text()
-    assert "Leeds" in sadie_txt and "9b" in sadie_txt, f"Expected Leeds GRO 9b 442 in Sadie dossier: {sadie_txt[:200]}"
+    assert "Llanwrtyd Wells" in sadie_txt and "Arthur George Wilks" in sadie_txt and "9b" in sadie_txt, f"Expected Llanwrtyd Wells + Arthur George Wilks + GRO 9b 442 in Sadie dossier: {sadie_txt[:300]}"
     shot(page, out_dir, "09_desktop_uk_wilks_branch.png")
     page.click("#search-input")
-    page.fill("#search-input", "Margery")
+    page.fill("#search-input", "Margery Vesta")
     page.wait_for_timeout(250)
     page.locator("#search-results .search-item").first.click()
     page.wait_for_timeout(950)
     marg_txt = page.locator("#dossier-drawer").inner_text()
-    assert "August 30, 2012" in marg_txt and "Living" not in marg_txt, f"Expected August 30, 2012 memorial in Margery dossier: {marg_txt[:240]}"
+    assert "May 2, 1948" in marg_txt and "Vallejo" in marg_txt and "August 30, 2012" in marg_txt and "Living" not in marg_txt, f"Expected May 2, 1948 Vallejo + Aug 30, 2012 memorial in Margery dossier: {marg_txt[:260]}"
     marg_imgs = page.evaluate("""() => Array.from(document.querySelectorAll('#dossier-drawer img')).map(i => ({src: i.getAttribute('src'), nw: i.naturalWidth, nh: i.naturalHeight}))""")
     assert len(marg_imgs) >= 1 and marg_imgs[0]["nw"] > 0, f"Margery portrait broken: {marg_imgs}"
     shot(page, out_dir, "10_desktop_margery_memorial.png")
+    # Also verify Clara Cadelago WWII WAC & Luther Rose Phillips -> James Phillips III
+    page.click("#search-input")
+    page.fill("#search-input", "Clara")
+    page.wait_for_timeout(250)
+    page.locator("#search-results .search-item", has_text="Clara").first.click()
+    page.wait_for_timeout(750)
+    assert "Women's Army Corps" in page.locator("#dossier-drawer").inner_text()
+    page.click("#search-input")
+    page.fill("#search-input", "Luther Rose")
+    page.wait_for_timeout(250)
+    page.locator("#search-results .search-item", has_text="Luther").first.click()
+    page.wait_for_timeout(750)
+    assert "James Phillips III" in page.locator("#dossier-drawer").inner_text()
     page.click("#dossier-close")
     page.click("#search-clear")
     page.wait_for_timeout(200)
@@ -285,8 +298,8 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     # Step 1 of Chronicle jumps straight to Carta Geografica (1460, 1180)
     page.click("#btn-chronicle-prev")
     page.wait_for_timeout(150)
-    # Click minimap centered on Carta Geografica (1460, 1180 in 8800x6180)
-    page.mouse.click(mm_box["x"] + mm_box["width"] * (1460 / 8800), mm_box["y"] + mm_box["height"] * (1180 / 6180))
+    # Click minimap centered on Carta Geografica (1460, 1180 in 12200x6180)
+    page.mouse.click(mm_box["x"] + mm_box["width"] * (1460 / 12200), mm_box["y"] + mm_box["height"] * (1180 / 6180))
     page.wait_for_timeout(200)
     for _ in range(4):
         page.click("#btn-zoom-in")
@@ -318,7 +331,7 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     page.wait_for_timeout(950)
     badge = page.locator("#chronicle-step-badge").inner_text()
     print("Chronicle after Next click:", badge)
-    assert "/ 18" in badge, f"Expected 18 chronicle chapters, got {badge}"
+    assert "/ 22" in badge, f"Expected 22 chronicle chapters, got {badge}"
     shot(page, out_dir, "04_desktop_colonial_founders.png")
     # Open Dr. Philip Atkinson portrait + signature + 1895 book dossier via search!
     page.click("#search-input")
@@ -472,7 +485,7 @@ def run_mobile_tests(browser, target_url, out_dir):
     assert not mob_check["docOverflowX"], "Mobile horizontal document overflow detected"
     shot(page, out_dir, "07_mobile_initial.png")
 
-    page.fill("#search-input", "Margery")
+    page.fill("#search-input", "Margery Vesta")
     page.wait_for_timeout(150)
     page.locator("#search-results .search-item", has_text="Margery").first.click()
     page.wait_for_timeout(750)

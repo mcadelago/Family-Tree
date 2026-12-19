@@ -118,8 +118,8 @@
       el('line', {
         x1: 480,
         y1: compassY,
-        x2: 480 + Math.cos(rad) * 8400,
-        y2: compassY + Math.sin(rad) * 8400
+        x2: 480 + Math.cos(rad) * 12400,
+        y2: compassY + Math.sin(rad) * 12400
       }, rhumbLayer);
     }
     el('line', { x1: W / 2, y1: 120, x2: W / 2, y2: H - 120 }, rhumbLayer);
@@ -271,7 +271,7 @@
       'font-size': 33,
       fill: '#8b2e1f'
     }, decLayer);
-    txt('1171 Verona · 1626 Normandy · 1639 Virginia · 1643 Mayo · 1747 Genova · 1896 Bedonia · San Francisco · Upper Lake · Napa Valley · 2026', {
+    txt('1171 Verona · 1626 Normandy · 1639 Virginia · 1758 Gloucs. · 1767 Pisa · 1896 Bedonia · Wales & Leeds · California · 2026', {
       x: cxW, y: 312,
       'text-anchor': 'middle',
       'font-family': 'var(--font-sc)',
@@ -602,10 +602,10 @@
       totalEntries + ' Charted Entries (' + individualsCount + ' Individuals · ' + housesCount + ' Italian Houses)',
       data.UNIONS.length + ' Documented Unions · ' + data.ERAS.length + ' Historical Tiers (1171 – 2026)',
       primaryCount + ' Primary-Verified Records (Directories, Census & Vital Acts)',
-      'Paternal Wing: 1928–63 SF Directories, 1798 Genoa Catasto & Bedonia',
-      'Maternal Wing: WikiTree (Atkinson-3645, Ewing-7404, Phillips-63188)',
+      'Paternal Wing: SF Directories, 1909 La Bretagne, Pisa (1767) & Calabria',
+      'Maternal Wing: UK GRO FreeBMD, Wales & Leeds (1758+), Prussia & Ohio',
       'Upper Lake Cemetery (CA), Charles Parish Register (VA) & DAR/SAR Rolls',
-      'Napa High \'66, Napa Music Directorships & Bay Area Obituaries'
+      'FamilySearch Civil Acts, 1956 War Bride Naturalization & Napa Archives'
     ];
     for (var si = 0; si < summaryLines.length; si++) {
       txt('• ' + summaryLines[si], {
@@ -624,10 +624,10 @@
       'font-family': 'var(--font-display)', 'font-size': 19, 'font-weight': 700, 'letter-spacing': '0.06em', fill: '#8b2e1f'
     }, herald);
     var honorItems = [
-      { title: '★ David Kirby (1738–1811)', desc: 'Revolutionary Patriot · DAR #A065495 · 1777 Henry Co. Oath & KY Grant' },
-      { title: '★ Leonard Douthitt Tarrant (1713–1791)', desc: 'Revolutionary Patriot · DAR #A212262 · Guilford Courthouse Supply' },
+      { title: '★ David Kirby & Leonard Tarrant (Rev. War)', desc: 'Revolutionary Patriots · DAR #A065495 (VA/KY) & #A212262 (SC)' },
       { title: '✒ Dr. Philip Atkinson, Ph.D. (1826–1898)', desc: 'Knox College Ph.D. \'84 · Author of Early Books on Electricity' },
       { title: '⚓ Henry Fayson Van Doveracke (b. 1626)', desc: 'French Huguenot Cooper · Normandy → York Co., Virginia' },
+      { title: '✈ WWII Generation · Phillips, Ernie & Clara', desc: 'USAAF Aviator, Navy Photo Recon, WAC Pvt. & War Bride Sadie' },
       { title: '❦ Cecile Marota & Helen Granelli Cadelago', desc: '106-Year SF Centenarian & 1944 Commerce HS / Wells Fargo' },
       { title: '♫ Harry Cadelago Jr. & Angela Zullinger', desc: 'Napa HS Music Director & Sac Philharmonic Dir. / SF Opera' }
     ];
@@ -645,11 +645,11 @@
 
     /* Wing Headers comfortably positioned above Tier IX (bandTop=3280, card tops=3467) */
     txt('PATERNAL WING  ·  CADELAGO, DERI, GRANELLI, BONARDI & MAROTA', {
-      x: 1750, y: 3395,
+      x: 2800, y: 3395,
       'text-anchor': 'middle', 'font-family': 'var(--font-display)', 'font-size': 21, 'font-weight': 700, 'letter-spacing': '0.07em', fill: '#8b2e1f'
     }, decLayer);
-    txt('MATERNAL WING  ·  PHILLIPS, EWING, ATKINSON & WILKS', {
-      x: 5600, y: 3395,
+    txt('MATERNAL WING  ·  PHILLIPS, EWING, ATKINSON, MUELLER & WILKS', {
+      x: 8400, y: 3395,
       'text-anchor': 'middle', 'font-family': 'var(--font-display)', 'font-size': 21, 'font-weight': 700, 'letter-spacing': '0.07em', fill: '#385848'
     }, decLayer);
 
