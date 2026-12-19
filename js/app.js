@@ -947,8 +947,8 @@
     renderChronicleStep(false);
     /* Start framing Michael, siblings (with cameo portraits), BOTH parents (Harry Jr. & Margery V. Phillips), and both grandparent lines */
     viewport.fitBounds({
-      minX: 4060,
-      maxX: 8060,
+      minX: 3860,
+      maxX: 7760,
       minY: 4460,
       maxY: 6060
     }, 64, 0);

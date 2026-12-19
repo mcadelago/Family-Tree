@@ -5091,13 +5091,13 @@
   },
   {
     "id": "elaine-cadelago-king",
-    "name": "Elaine (Cadelago) King",
+    "name": "Elaine F. (Cadelago) King",
     "shortTitle": "Elaine Cadelago King",
     "maidenName": "Cadelago",
     "nicknames": [],
     "role": "Paternal Aunt",
     "generation": -1,
-    "x": 4978,
+    "x": 4533,
     "y": 5100,
     "w": 245,
     "h": 138,
@@ -5114,10 +5114,14 @@
     "confidence": "verified-primary",
     "cardDates": "SF · Living",
     "cardPlace": "San Francisco Bay Area",
-    "cardDetail": "Daughter of Harry A. & Helen · Mother of Robert King",
+    "cardDetail": "m. 1982 · Mother of Robert Ryan King",
     "bio": "Elaine (Cadelago) King is the daughter of Harry A. Cadelago Sr. and Helen Margaret Granelli, and sister of Harry Cadelago Jr. She married Jim King, and together they raised their son Robert King.",
     "stories": [],
     "sources": [
+      {
+        "label": "CA Birth & Marriage Indexes + Helen Cadelago 2017 Obituary",
+        "detail": "CA Birth Index SF (V2YX-Z4T, mother Granelli), 1982 SF m. James A. King (V6KC-CDD), and Helen Cadelago Legacy.com obit (Jun 2017) confirming sole child Robert King."
+      },
       {
         "label": "San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)",
         "detail": "Lists \"loving mother of Harry (Rosanne) Cadelago and Elaine (Jim) King\" and grandson Robert King."
@@ -5140,13 +5144,13 @@
   },
   {
     "id": "jim-king",
-    "name": "Jim King",
+    "name": "James A. \"Jim\" King",
     "shortTitle": "Jim King",
     "maidenName": "",
     "nicknames": [],
     "role": "Paternal Uncle (by Marriage)",
     "generation": -1,
-    "x": 5278,
+    "x": 4832,
     "y": 5100,
     "w": 230,
     "h": 138,
@@ -5163,10 +5167,14 @@
     "confidence": "verified-primary",
     "cardDates": "Bay Area · Living",
     "cardPlace": "California",
-    "cardDetail": "Husband of Elaine Cadelago King",
+    "cardDetail": "m. 1982 SF · Father of Robert King",
     "bio": "Jim King is the husband of Elaine (Cadelago) King and father of Robert King, named in Helen Margaret Cadelago's June 2017 San Francisco obituary.",
     "stories": [],
     "sources": [
+      {
+        "label": "1982 California Marriage Index & 2017 Obituary",
+        "detail": "CA Marriage Index (V6KC-CDD: James A. King × Elaine F. Cadelago, 1982 San Francisco) & Helen Cadelago's June 2017 obituary."
+      },
       {
         "label": "San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)",
         "detail": "Named as spouse of Elaine King."
@@ -5190,7 +5198,7 @@
     "nicknames": [],
     "role": "Wife of Harry Cadelago Jr.",
     "generation": -1,
-    "x": 5623,
+    "x": 5167,
     "y": 5100,
     "w": 240,
     "h": 138,
@@ -5240,7 +5248,7 @@
     ],
     "role": "Father of Michael John Cadelago",
     "generation": -1,
-    "x": 5997,
+    "x": 5535,
     "y": 5100,
     "w": 340,
     "h": 146,
@@ -5326,7 +5334,7 @@
     ],
     "role": "Mother of Michael John Cadelago",
     "generation": -1,
-    "x": 6497,
+    "x": 6025,
     "y": 5100,
     "w": 340,
     "h": 146,
@@ -5391,13 +5399,13 @@
   },
   {
     "id": "robert-king",
-    "name": "Robert King",
-    "shortTitle": "Robert King",
+    "name": "Robert Ryan King",
+    "shortTitle": "Robert Ryan King",
     "maidenName": "",
     "nicknames": [],
     "role": "First Cousin of Michael John Cadelago",
     "generation": 0,
-    "x": 5128,
+    "x": 4682,
     "y": 5580,
     "w": 230,
     "h": 138,
@@ -5414,10 +5422,14 @@
     "confidence": "verified-primary",
     "cardDates": "Bay Area · Living",
     "cardPlace": "California",
-    "cardDetail": "Son of Elaine & Jim King · Cousin of Michael",
-    "bio": "Robert King is Michael's first cousin, the son of Elaine (Cadelago) King and Jim King, and grandson of Harry A. and Helen Margaret Cadelago.",
+    "cardDetail": "Only child of Elaine & Jim King",
+    "bio": "Paternal first cousin of Michael John Cadelago and only child of Elaine F. (Cadelago) King and James A. 'Jim' King (confirmed across both the California Birth Index in San Mateo County and grandmother Helen Margaret Granelli Cadelago's June 2017 obituary). Exact living birth date and residential details are withheld for privacy.",
     "stories": [],
     "sources": [
+      {
+        "label": "CA Birth Index (San Mateo Co.) & 2017 Obituary",
+        "detail": "CA Birth Index (VLLB-Y1D: Robert Ryan King, San Mateo Co., mother Cadelago) & Helen Cadelago June 2017 obituary listing all four grandchildren."
+      },
       {
         "label": "San Francisco Chronicle / Legacy.com — Helen Cadelago Obituary (2017)",
         "detail": "Named among Helen's four grandchildren alongside Angela, Joseph, and Michael."
@@ -5440,7 +5452,7 @@
     "nicknames": [],
     "role": "Brother-in-Law",
     "generation": 0,
-    "x": 5472,
+    "x": 5018,
     "y": 5580,
     "w": 235,
     "h": 138,
@@ -5485,7 +5497,7 @@
     "nicknames": [],
     "role": "Sister of Michael John Cadelago",
     "generation": 0,
-    "x": 5830,
+    "x": 5374,
     "y": 5580,
     "w": 335,
     "h": 144,
@@ -5555,7 +5567,7 @@
     ],
     "role": "Proband · Subject of This Chart",
     "generation": 0,
-    "x": 6237,
+    "x": 5770,
     "y": 5580,
     "w": 330,
     "h": 154,
@@ -5618,7 +5630,7 @@
     ],
     "role": "Brother of Michael John Cadelago",
     "generation": 0,
-    "x": 6644,
+    "x": 6166,
     "y": 5580,
     "w": 335,
     "h": 144,
@@ -5689,7 +5701,7 @@
     "nicknames": [],
     "role": "Sister-in-Law",
     "generation": 0,
-    "x": 7012,
+    "x": 6532,
     "y": 5580,
     "w": 255,
     "h": 138,
@@ -5737,7 +5749,7 @@
     "nicknames": [],
     "role": "Niece of Michael John Cadelago",
     "generation": 1,
-    "x": 5501,
+    "x": 5046,
     "y": 5960,
     "w": 230,
     "h": 138,
@@ -5780,7 +5792,7 @@
     "nicknames": [],
     "role": "Niece of Michael John Cadelago",
     "generation": 1,
-    "x": 5801,
+    "x": 5346,
     "y": 5960,
     "w": 230,
     "h": 138,
@@ -5882,7 +5894,7 @@
     "nicknames": [],
     "role": "UK Cousin (Wilks Branch)",
     "generation": -1,
-    "x": 8380,
+    "x": 8615,
     "y": 5100,
     "w": 295,
     "h": 142,
@@ -8002,36 +8014,40 @@
     ],
     "role": "Maternal Uncle",
     "generation": -1,
-    "x": 6859,
+    "x": 6371,
     "y": 5100,
-    "w": 245,
+    "w": 235,
     "h": 138,
     "birthDate": "January 29, 1947",
     "birthPlace": "Solano County (Vallejo), California",
     "deathDate": "March 25, 2022 (Age 75)",
-    "deathPlace": "California (bur. Forest Lawn, Glendale)",
+    "deathPlace": "Los Angeles, CA (bur. Forest Lawn, Glendale)",
     "occupations": [],
     "addresses": [],
     "lineageGroup": "collateral-maternal",
     "isDirectLine": false,
     "confidence": "verified-primary",
     "cardDates": "1947 – 2022 · Vallejo → LA",
-    "cardPlace": "Vallejo → Napa → Glendale, CA",
-    "cardDetail": "FS PHDW-XX1 · Eldest Brother",
-    "bio": "Eldest child of Robert James Phillips and Sadie 'Paddy' Wilks, born January 29, 1947 in Solano County, California (carrying the middle name 'Tyson' from his great-aunt Alice Emma Phillips Tyson, 1874–1965). Appeared at age 3 in the 1950 Vallejo census and settled in Los Angeles; passed away March 25, 2022, buried at Forest Lawn Memorial Park, Glendale.",
+    "cardPlace": "Vallejo → Napa → Los Angeles, CA",
+    "cardDetail": "FS PHDW-XX1 · m. Elia Phillips",
+    "bio": "Eldest child of Robert James Phillips and Sadie 'Paddy' Wilks, born January 29, 1947 in Vallejo, Solano County, California (carrying the middle name 'Tyson' from his great-aunt Alice Emma Phillips Tyson, 1874–1965). Married (1) Kathleen Ann Bates on May 14, 1970 in Carson City, NV (div. Dec 1971 Napa, no children) and married (2) Elia Phillips (named alongside him in his father's 2011 and sister Margery's 2012 Napa obituaries). Resided in San Pedro and Los Angeles; passed away March 25, 2022 and rests at Forest Lawn Memorial Park, Glendale (Sunset Grove, Lot 175, Space 2 — headstone reads 'Beloved Husband and Father').",
     "stories": [],
     "sources": [
       {
-        "label": "CA Birth Index, 1950 Census, 1956 Nat. Petition & Tree",
-        "detail": "CA Birth (FS ARK V27Y-4GD, mother Wilks), 1950 Vallejo Census (6XL1-RN2L), Sadie's 1956 Naturalization Petition (Q2S5-Y4RM), and FS Tree PHDW-XX1."
+        "label": "CA Birth, 1950 Census, Obituaries & Forest Lawn Glendale",
+        "detail": "CA Birth (V27Y-4GD), 1950 Vallejo (6XL1-RN2L), 1970 NV m. / 1971 CA div. Kathleen Bates (VVPG-N16 / VPB7-W3T), 2011/2012 NVR obits naming wife Elia (QK2L-VMWN / QKR9-4PTK), Find a Grave #247629168 (6VRF-VFT8), FS Tree PHDW-XX1."
       }
     ],
-    "researchLeads": [],
+    "researchLeads": [
+      "Headstone at Forest Lawn Glendale reads 'Beloved Husband and Father'; surviving children's names are not indexed in public 1985–2022 CA records and await family confirmation."
+    ],
     "parents": [
       "robert-james-phillips",
       "sadie-paddy-wilks"
     ],
-    "spouses": [],
+    "spouses": [
+      "elia-phillips"
+    ],
     "children": [],
     "siblings": [
       "margery-phillips-cadelago",
@@ -8039,6 +8055,46 @@
       "john-alexander-phillips",
       "gwenda-phillips-mcquilkin"
     ]
+  },
+  {
+    "id": "elia-phillips",
+    "name": "Elia Phillips",
+    "shortTitle": "Elia Phillips",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal Aunt (by Marriage)",
+    "generation": -1,
+    "x": 6652,
+    "y": 5100,
+    "w": 220,
+    "h": 138,
+    "birthDate": "Mid-20th Century",
+    "birthPlace": "California (est.)",
+    "deathDate": "Living / Unrecorded",
+    "deathPlace": "Los Angeles Area, California",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Los Angeles, CA · Spouse",
+    "cardPlace": "Los Angeles, California",
+    "cardDetail": "Wife of Charles Tyson Phillips",
+    "bio": "Wife of maternal uncle Charles Tyson Phillips (1947–2022), explicitly named alongside Charles Tyson in both Robert James Phillips's June 2011 Napa Valley Register obituary and Margery Vesta Cadelago's August 2012 obituary.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Napa Valley Register Obituaries (2011 & 2012)",
+        "detail": "FS ARKs QK2L-VMWN (28 Jun 2011, child-in-law Elia Phillips) and QKR9-4PTK / QKR9-41DR (30 Aug 2012, paired with Charles Tyson Phillips)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "charles-tyson-phillips"
+    ],
+    "children": [],
+    "siblings": []
   },
   {
     "id": "rob-phillips",
@@ -8050,9 +8106,9 @@
     ],
     "role": "Maternal Uncle",
     "generation": -1,
-    "x": 7125,
+    "x": 6913,
     "y": 5100,
-    "w": 235,
+    "w": 230,
     "h": 138,
     "birthDate": "Mid-20th Century",
     "birthPlace": "Napa County, California",
@@ -8065,13 +8121,13 @@
     "confidence": "verified-primary",
     "cardDates": "Napa Co., CA · Living",
     "cardPlace": "Napa → Northern California",
-    "cardDetail": "Brother of Margery V. Phillips",
-    "bio": "Son of Robert James Phillips and Sadie 'Paddy' Wilks, born in Napa County, California and named in Sadie's 1956 naturalization petition, her 1982 Napa Register obituary, and Robert J. Phillips's 2011 obituary. Exact living birth date and residential details are withheld for privacy.",
+    "cardDetail": "Brother of Margery · Father of 2",
+    "bio": "Son of Robert James Phillips and Sadie 'Paddy' Wilks, born in Napa County, California and named in Sadie's 1956 naturalization petition and the 1982, 2011, and 2012 Napa obituaries. Married Deborah J. Adkison in Napa County in 1974 (mother of children Michael Thomas and Kelly Marie Phillips); his wife is named as Joy Phillips in the 2011 and 2012 family obituaries. Exact living birth dates and addresses are withheld for privacy.",
     "stories": [],
     "sources": [
       {
-        "label": "CA Birth Index, 1956 Nat. Petition & Family Obituaries",
-        "detail": "CA Birth Index (FS ARK V2T7-GD6, Napa Co., mother Wilks), Sadie's 1956 Naturalization Petition (Q2S5-Y4RM), 1982 & 2011 Napa obituaries."
+        "label": "CA Birth & Marriage Indexes + Napa Obituaries",
+        "detail": "CA Birth (V2T7-GD6), 1974 Napa m. Deborah J. Adkison (V628-84X), 1956 Nat. Petition (Q2S5-Y4RM), and 1982/2011/2012 Napa obituaries naming Joy Phillips (QK2L-VMWN / QKR9-4PTK)."
       }
     ],
     "researchLeads": [],
@@ -8079,14 +8135,59 @@
       "robert-james-phillips",
       "sadie-paddy-wilks"
     ],
-    "spouses": [],
-    "children": [],
+    "spouses": [
+      "joy-phillips"
+    ],
+    "children": [
+      "michael-thomas-phillips",
+      "kelly-marie-phillips"
+    ],
     "siblings": [
       "charles-tyson-phillips",
       "margery-phillips-cadelago",
       "john-alexander-phillips",
       "gwenda-phillips-mcquilkin"
     ]
+  },
+  {
+    "id": "joy-phillips",
+    "name": "Joy Phillips",
+    "shortTitle": "Joy Phillips",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal Aunt (by Marriage)",
+    "generation": -1,
+    "x": 7192,
+    "y": 5100,
+    "w": 220,
+    "h": 138,
+    "birthDate": "Mid-20th Century",
+    "birthPlace": "California (est.)",
+    "deathDate": "Living",
+    "deathPlace": "Northern California",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Northern CA · Living",
+    "cardPlace": "Northern California",
+    "cardDetail": "Wife of Rob Phillips · 2011–12 Obits",
+    "bio": "Wife of maternal uncle Robert Arthur 'Rob' Phillips, explicitly named as daughter-in-law / sister-in-law Joy Phillips in both Robert James Phillips's 2011 Napa Valley Register obituary and Margery Vesta Cadelago's 2012 obituary. (Archival note: Rob's 1974 Napa marriage record names Deborah J. Adkison, mother of Michael Thomas and Kelly Marie; whether Joy is a later wife or nickname awaits family clarification.)",
+    "stories": [],
+    "sources": [
+      {
+        "label": "Napa Valley Register Obituaries (2011 & 2012)",
+        "detail": "FS ARKs QK2L-VMWN (2011) and QKR9-4PTK (2012) naming Joy Phillips."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "rob-phillips"
+    ],
+    "children": [],
+    "siblings": []
   },
   {
     "id": "john-alexander-phillips",
@@ -8096,28 +8197,31 @@
     "nicknames": [],
     "role": "Maternal Uncle",
     "generation": -1,
-    "x": 7386,
+    "x": 7456,
     "y": 5100,
     "w": 235,
     "h": 138,
     "birthDate": "Mid-20th Century",
     "birthPlace": "Napa County, California",
     "deathDate": "Living",
-    "deathPlace": "Bay Area, California",
-    "occupations": [],
+    "deathPlace": "Vacaville, Solano County, California",
+    "occupations": [
+      "Music Teacher (Retired)",
+      "Musician, Vallejo Symphony Orchestra"
+    ],
     "addresses": [],
     "lineageGroup": "collateral-maternal",
     "isDirectLine": false,
     "confidence": "verified-primary",
-    "cardDates": "Napa Co., CA · Living",
-    "cardPlace": "Napa → Bay Area, California",
-    "cardDetail": "Brother of Margery V. Phillips",
-    "bio": "Son of Robert James Phillips and Sadie 'Paddy' Wilks, born in Napa County, California and named in Sadie's 1956 naturalization petition, her 1982 Napa Register obituary, and Robert J. Phillips's 2011 obituary. Exact living birth date and residential details are withheld for privacy.",
+    "cardDates": "Napa → Vacaville · Living",
+    "cardPlace": "Napa → Castro Valley → Vacaville",
+    "cardDetail": "Music Teacher · Vallejo Symphony",
+    "bio": "Son of Robert James Phillips and Sadie 'Paddy' Wilks, born in Napa County, California. Married Patty A. Kilpatrick in Monterey County in 1978, raising children Kevin James and Erin Elizabeth Phillips. A retired music teacher who performed with the Vallejo Symphony Orchestra and shared a love of British classic cars (preserving his father Robert's 1949 Riley in Vacaville). Exact living birth dates and home addresses are withheld for privacy.",
     "stories": [],
     "sources": [
       {
-        "label": "CA Birth Index, 1956 Nat. Petition & Family Obituaries",
-        "detail": "CA Birth Index (FS ARK V2TT-WCS, Napa Co., mother Wilks), Sadie's 1956 Naturalization Petition (Q2S5-Y4RM), 1982 & 2011 Napa obituaries."
+        "label": "CA Birth & Marriage Indexes, Obituaries & Public Press",
+        "detail": "CA Birth (V2TT-WCS), 1978 Monterey Co. m. Patty A. Kilpatrick (V6X6-KD9), 1982/2011/2012 Napa obituaries, and 2020 Vacaville community press."
       }
     ],
     "researchLeads": [],
@@ -8125,8 +8229,13 @@
       "robert-james-phillips",
       "sadie-paddy-wilks"
     ],
-    "spouses": [],
-    "children": [],
+    "spouses": [
+      "patty-kilpatrick-phillips"
+    ],
+    "children": [
+      "kevin-james-phillips",
+      "erin-elizabeth-phillips"
+    ],
     "siblings": [
       "charles-tyson-phillips",
       "margery-phillips-cadelago",
@@ -8135,35 +8244,81 @@
     ]
   },
   {
+    "id": "patty-kilpatrick-phillips",
+    "name": "Patty A. (Kilpatrick) Phillips",
+    "shortTitle": "Patty Kilpatrick",
+    "maidenName": "Kilpatrick",
+    "nicknames": [],
+    "role": "Maternal Aunt (by Marriage)",
+    "generation": -1,
+    "x": 7746,
+    "y": 5100,
+    "w": 230,
+    "h": 138,
+    "birthDate": "Mid-20th Century",
+    "birthPlace": "California",
+    "deathDate": "Living",
+    "deathPlace": "Vacaville, Solano County, California",
+    "occupations": [
+      "Public School Educator (20 yrs, Vacaville, Ret.)",
+      "Board Secretary & Educator, NAMI Solano County"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "m. 1978 · Vacaville · Living",
+    "cardPlace": "Monterey → Vacaville, California",
+    "cardDetail": "Educator · NAMI Solano · Mother of 2",
+    "bio": "Wife of maternal uncle John Alexander Phillips (married in Monterey County, California in 1978) and mother of Kevin James and Erin Elizabeth Phillips. A retired public school educator who taught in Vacaville for 20 years and served as board secretary and family-to-family educator for NAMI Solano County.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "1978 CA Marriage Index, Obituaries & NAMI Solano",
+        "detail": "CA Marriage Index (V6X6-KD9: Patty A. Kilpatrick × John A. Phillips, 1978 Monterey Co.), 2011/2012 Napa obituaries, and NAMI Solano County leadership profile."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "john-alexander-phillips"
+    ],
+    "children": [
+      "kevin-james-phillips",
+      "erin-elizabeth-phillips"
+    ],
+    "siblings": []
+  },
+  {
     "id": "gwenda-phillips-mcquilkin",
-    "name": "Gwenda J. (Phillips) McQuilkin",
+    "name": "Gwenda Jean (Phillips) McQuilkin",
     "shortTitle": "Gwenda McQuilkin",
     "maidenName": "Phillips",
     "nicknames": [],
     "role": "Maternal Aunt",
     "generation": -1,
-    "x": 7647,
+    "x": 8015,
     "y": 5100,
     "w": 235,
     "h": 138,
     "birthDate": "Mid-20th Century",
     "birthPlace": "Napa County, California",
     "deathDate": "Living",
-    "deathPlace": "California",
+    "deathPlace": "East Bay, Rhode Island",
     "occupations": [],
     "addresses": [],
     "lineageGroup": "collateral-maternal",
     "isDirectLine": false,
     "confidence": "verified-primary",
-    "cardDates": "Napa Co., CA · Living",
-    "cardPlace": "Napa, California",
-    "cardDetail": "Sister of Margery · Named for UK Aunt",
-    "bio": "Youngest child of Robert James Phillips and Sadie 'Paddy' Wilks, born in Napa County, California and named in honor of Sadie's English sister Gwenda (Wilks) Stephenson. Named in her parents' 1982 and 2011 Napa obituaries; married John McQuilkin. Exact living birth date and residential details are withheld for privacy.",
+    "cardDates": "Napa → RI · Living",
+    "cardPlace": "Napa → Pasadena → Portsmouth, RI",
+    "cardDetail": "m. 1984 · Mother of 3 Daughters",
+    "bio": "Youngest child of Robert James Phillips and Sadie 'Paddy' Wilks, born in Napa County, California and named in honor of Sadie's English sister Gwenda (Wilks) Stephenson. Married John Scott McQuilkin in Napa County in August 1984, living in Pasadena and Portland, Oregon before settling in Portsmouth and Bristol, Rhode Island, where they raised three daughters: Lindsey Anne, Hannah, and Sadie McQuilkin. Exact living birth dates and addresses are withheld for privacy.",
     "stories": [],
     "sources": [
       {
-        "label": "CA Birth Index & Napa Family Obituaries",
-        "detail": "CA Birth Index (FS ARK VGCL-M42, Napa Co., mother Wilks), 1982 Sadie Phillips obit (3QSQ-G9JR-G83V), and 2011 Robert Phillips obit (QK2L-VMWN)."
+        "label": "CA Birth & Marriage Indexes, 1984 Napa Register & Obituaries",
+        "detail": "CA Birth (VGCL-M42), 1984 Napa Co. m. John S. McQuilkin (V6LQ-KK1 & 24 Aug 1984 Napa Register 3QSQ-G9JR-G6VG), 1982/2011/2012 Napa obituaries, and RI public school records."
       }
     ],
     "researchLeads": [],
@@ -8171,13 +8326,367 @@
       "robert-james-phillips",
       "sadie-paddy-wilks"
     ],
-    "spouses": [],
-    "children": [],
+    "spouses": [
+      "john-scott-mcquilkin"
+    ],
+    "children": [
+      "lindsey-mcquilkin",
+      "hannah-mcquilkin",
+      "sadie-mcquilkin"
+    ],
     "siblings": [
       "charles-tyson-phillips",
       "margery-phillips-cadelago",
       "rob-phillips",
       "john-alexander-phillips"
+    ]
+  },
+  {
+    "id": "john-scott-mcquilkin",
+    "name": "John Scott McQuilkin",
+    "shortTitle": "John S. McQuilkin",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal Uncle (by Marriage)",
+    "generation": -1,
+    "x": 8305,
+    "y": 5100,
+    "w": 230,
+    "h": 138,
+    "birthDate": "Mid-20th Century",
+    "birthPlace": "United States",
+    "deathDate": "Living",
+    "deathPlace": "East Bay, Rhode Island",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "m. 1984 · Rhode Island · Living",
+    "cardPlace": "Pasadena → Portland → Bristol, RI",
+    "cardDetail": "Husband of Gwenda · Father of 3",
+    "bio": "Husband of maternal aunt Gwenda Jean (Phillips) McQuilkin (married in Napa County in August 1984 per CA Marriage Index and the August 24, 1984 Napa Register) and father of Lindsey Anne, Hannah, and Sadie McQuilkin. Named in both Robert James Phillips's 2011 and Margery Cadelago's 2012 obituaries.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "1984 CA Marriage Index, Napa Register & Family Obituaries",
+        "detail": "CA Marriage Index (V6LQ-KK1 / V6LQ-K2M), 24 Aug 1984 Napa Register marriage notice (3QSQ-G9JR-G6VG), and 2011/2012 Napa obituaries."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "gwenda-phillips-mcquilkin"
+    ],
+    "children": [
+      "lindsey-mcquilkin",
+      "hannah-mcquilkin",
+      "sadie-mcquilkin"
+    ],
+    "siblings": []
+  },
+  {
+    "id": "michael-thomas-phillips",
+    "name": "Michael Thomas Phillips",
+    "shortTitle": "Michael T. Phillips",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal First Cousin",
+    "generation": 0,
+    "x": 6854,
+    "y": 5580,
+    "w": 230,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "Napa County, California",
+    "deathDate": "Living",
+    "deathPlace": "Solano County, California",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Napa Co., CA · Living",
+    "cardPlace": "Napa → Solano County, CA",
+    "cardDetail": "Son of Rob Phillips · First Cousin",
+    "bio": "Son of maternal uncle Robert Arthur 'Rob' Phillips and Deborah J. Adkison, born in Napa County, California and later associated with Solano County. Exact living birth date and home address are withheld for privacy.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "California Birth Index (1905–1995)",
+        "detail": "FS ARK VLT9-9DS (Napa Co., CA, surname Phillips, mother Adkison) & Public Records (K1CZ-LGZ)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "rob-phillips"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "kelly-marie-phillips"
+    ]
+  },
+  {
+    "id": "kelly-marie-phillips",
+    "name": "Kelly Marie Phillips",
+    "shortTitle": "Kelly M. Phillips",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal First Cousin",
+    "generation": 0,
+    "x": 7108,
+    "y": 5580,
+    "w": 230,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "Shasta County, California",
+    "deathDate": "Living",
+    "deathPlace": "Northern California",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Shasta Co., CA · Living",
+    "cardPlace": "Northern California",
+    "cardDetail": "Daughter of Rob Phillips · Cousin",
+    "bio": "Daughter of maternal uncle Robert Arthur 'Rob' Phillips and Deborah J. Adkison, born in Shasta County, California. Exact living birth date and residential details are withheld for privacy.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "California Birth Index (1905–1995)",
+        "detail": "FS ARK VG7Q-84N (Shasta Co., CA, surname Phillips, mother Adkison)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "rob-phillips"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "michael-thomas-phillips"
+    ]
+  },
+  {
+    "id": "kevin-james-phillips",
+    "name": "Kevin James Phillips",
+    "shortTitle": "Kevin J. Phillips",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal First Cousin",
+    "generation": 0,
+    "x": 7474,
+    "y": 5580,
+    "w": 230,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "Alameda County, California",
+    "deathDate": "Living",
+    "deathPlace": "Northern California",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Alameda Co., CA · Living",
+    "cardPlace": "Bay Area / Solano Co., CA",
+    "cardDetail": "Son of John & Patty Phillips",
+    "bio": "Son of maternal uncle John Alexander Phillips and Patty A. Kilpatrick, born in Alameda County, California. Exact living birth date and residential details are withheld for privacy.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "California Birth Index (1905–1995)",
+        "detail": "FS ARK VG3R-5L5 (Alameda Co., CA, surname Phillips, mother Kilpatrick)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "john-alexander-phillips",
+      "patty-kilpatrick-phillips"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "erin-elizabeth-phillips"
+    ]
+  },
+  {
+    "id": "erin-elizabeth-phillips",
+    "name": "Erin Elizabeth Phillips",
+    "shortTitle": "Erin E. Phillips",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal First Cousin",
+    "generation": 0,
+    "x": 7728,
+    "y": 5580,
+    "w": 230,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "Alameda County, California",
+    "deathDate": "Living",
+    "deathPlace": "Northern California",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Alameda Co., CA · Living",
+    "cardPlace": "Bay Area / Solano Co., CA",
+    "cardDetail": "Daughter of John & Patty Phillips",
+    "bio": "Daughter of maternal uncle John Alexander Phillips and Patty A. Kilpatrick, born in Alameda County, California. Exact living birth date and residential details are withheld for privacy.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "California Birth Index (1905–1995)",
+        "detail": "FS ARK VGMR-RGB (Alameda Co., CA, surname Phillips, mother Kilpatrick)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "john-alexander-phillips",
+      "patty-kilpatrick-phillips"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "kevin-james-phillips"
+    ]
+  },
+  {
+    "id": "lindsey-mcquilkin",
+    "name": "Lindsey Anne McQuilkin-Sweis",
+    "shortTitle": "Lindsey McQuilkin",
+    "maidenName": "McQuilkin",
+    "nicknames": [],
+    "role": "Maternal First Cousin",
+    "generation": 0,
+    "x": 8004,
+    "y": 5580,
+    "w": 235,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "United States",
+    "deathDate": "Living",
+    "deathPlace": "Chicago, Illinois",
+    "occupations": [
+      "Educator (Chicago, Illinois)"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "RI → Chicago, IL · Living",
+    "cardPlace": "Portsmouth, RI → Chicago, IL",
+    "cardDetail": "St. George's '07 · Educator · Married",
+    "bio": "Eldest daughter of maternal aunt Gwenda Jean (Phillips) McQuilkin and John Scott McQuilkin. Graduated from St. George's School in Newport, Rhode Island (Class of 2007), received Rhode Island state leadership recognition, and became an educator in Chicago, Illinois (married with children; children's private names withheld).",
+    "stories": [],
+    "sources": [
+      {
+        "label": "St. George's School Alumni Publications & RI State Recognition",
+        "detail": "St. George's School (Newport, RI) Class of 2007 alumni updates (Lindsey McQuilkin-Sweis, educator in Chicago, married with children) & RI leadership records."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "gwenda-phillips-mcquilkin",
+      "john-scott-mcquilkin"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "hannah-mcquilkin",
+      "sadie-mcquilkin"
+    ]
+  },
+  {
+    "id": "hannah-mcquilkin",
+    "name": "Hannah McQuilkin",
+    "shortTitle": "Hannah McQuilkin",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal First Cousin",
+    "generation": 0,
+    "x": 8258,
+    "y": 5580,
+    "w": 225,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "United States",
+    "deathDate": "Living",
+    "deathPlace": "Rhode Island / New England",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Rhode Island · Living",
+    "cardPlace": "Portsmouth & Newport, RI",
+    "cardDetail": "St. George's '09 · First Cousin",
+    "bio": "Second daughter of maternal aunt Gwenda Jean (Phillips) McQuilkin and John Scott McQuilkin. Alumna of St. George's School in Newport, Rhode Island (Class of 2009), where she was active in writing and Newport community service.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "St. George's School Alumni Publications (Newport, RI)",
+        "detail": "Confirms Hannah McQuilkin (Class of 2009) alongside sisters Lindsey ('07) and Sadie ('12) in the Portsmouth/Newport, RI McQuilkin family."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "gwenda-phillips-mcquilkin",
+      "john-scott-mcquilkin"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "lindsey-mcquilkin",
+      "sadie-mcquilkin"
+    ]
+  },
+  {
+    "id": "sadie-mcquilkin",
+    "name": "Sadie McQuilkin",
+    "shortTitle": "Sadie McQuilkin",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Maternal First Cousin",
+    "generation": 0,
+    "x": 8508,
+    "y": 5580,
+    "w": 225,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "United States",
+    "deathDate": "Living",
+    "deathPlace": "New England",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "Rhode Island · Living",
+    "cardPlace": "Portsmouth & Newport, RI",
+    "cardDetail": "St. George's '12 · Named for Sadie",
+    "bio": "Youngest daughter of maternal aunt Gwenda Jean (Phillips) McQuilkin and John Scott McQuilkin, proudly carrying the name of maternal grandmother Sadie 'Paddy' (Wilks) Phillips (1922–1982). Graduated from St. George's School in Newport, Rhode Island (Class of 2012).",
+    "stories": [],
+    "sources": [
+      {
+        "label": "St. George's School Publications (Newport, RI)",
+        "detail": "Confirms Sadie McQuilkin (Class of 2012) alongside sisters Lindsey ('07) and Hannah ('09) in the Portsmouth/Bristol, RI McQuilkin family."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [
+      "gwenda-phillips-mcquilkin",
+      "john-scott-mcquilkin"
+    ],
+    "spouses": [],
+    "children": [],
+    "siblings": [
+      "lindsey-mcquilkin",
+      "hannah-mcquilkin"
     ]
   },
   {
@@ -9830,7 +10339,7 @@
     "id": "u-elaine-jim",
     "p1": "elaine-cadelago-king",
     "p2": "jim-king",
-    "label": "Bay Area",
+    "label": "m. 1982",
     "date": "",
     "place": "California",
     "isDirectLine": false,
@@ -10193,6 +10702,45 @@
       "john-gordon-wilks",
       "gwenda-wilks-stephenson",
       "robert-wilks"
+    ]
+  },
+  {
+    "id": "u-tyson-elia",
+    "p1": "charles-tyson-phillips",
+    "p2": "elia-phillips",
+    "label": "",
+    "isDirectLine": false,
+    "children": []
+  },
+  {
+    "id": "u-rob-joy",
+    "p1": "rob-phillips",
+    "p2": "joy-phillips",
+    "label": "",
+    "isDirectLine": false,
+    "children": []
+  },
+  {
+    "id": "u-john-patty",
+    "p1": "john-alexander-phillips",
+    "p2": "patty-kilpatrick-phillips",
+    "label": "m. 1978",
+    "isDirectLine": false,
+    "children": [
+      "kevin-james-phillips",
+      "erin-elizabeth-phillips"
+    ]
+  },
+  {
+    "id": "u-gwenda-john-mcquilkin",
+    "p1": "gwenda-phillips-mcquilkin",
+    "p2": "john-scott-mcquilkin",
+    "label": "m. 1984",
+    "isDirectLine": false,
+    "children": [
+      "lindsey-mcquilkin",
+      "hannah-mcquilkin",
+      "sadie-mcquilkin"
     ]
   }
 ];
@@ -10949,6 +11497,41 @@
     "isDirectLine": false
   },
   {
+    "fromType": "union",
+    "from": "u-john-patty",
+    "to": "kevin-james-phillips",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-john-patty",
+    "to": "erin-elizabeth-phillips",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-gwenda-john-mcquilkin",
+    "to": "lindsey-mcquilkin",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-gwenda-john-mcquilkin",
+    "to": "hannah-mcquilkin",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "union",
+    "from": "u-gwenda-john-mcquilkin",
+    "to": "sadie-mcquilkin",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
     "fromType": "person",
     "from": "antonia-righotto",
     "to": "alberto-cadelago",
@@ -10994,6 +11577,20 @@
     "fromType": "person",
     "from": "walter-leonidas-phillips",
     "to": "loren-phillips",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "person",
+    "from": "rob-phillips",
+    "to": "michael-thomas-phillips",
+    "kind": "parent-child",
+    "isDirectLine": false
+  },
+  {
+    "fromType": "person",
+    "from": "rob-phillips",
+    "to": "kelly-marie-phillips",
     "kind": "parent-child",
     "isDirectLine": false
   }
@@ -11186,19 +11783,19 @@
     "title": "Music in Napa: Harry Jr. & Margery Vesta Phillips",
     "caption": "Born May 2, 1948 in Vallejo — seven weeks after her English grandmother Margery Roberts passed — Margery Vesta Phillips unites with Napa High Band Director Harry Cadelago Jr. in summer 1974.",
     "targetId": "margery-phillips-cadelago",
-    "x": 6297,
+    "x": 5825,
     "y": 5100,
     "scale": 0.74
   },
   {
     "step": 20,
     "year": "1947 – Present",
-    "title": "Maternal Aunts & Uncles of Napa Valley",
-    "caption": "All five children of Robert & Sadie Phillips — Charles Tyson (1947–2022), Margery Vesta (1948–2012), Rob, John, and Gwenda McQuilkin — stand united on the Napa Valley tier.",
-    "targetId": "charles-tyson-phillips",
-    "x": 7025,
-    "y": 5100,
-    "scale": 0.74
+    "title": "Aunts, Uncles & Maternal First Cousins",
+    "caption": "Charles Tyson & Elia, Rob & Joy (Michael Thomas & Kelly Marie), John & Patty Kilpatrick Phillips (Kevin James & Erin Elizabeth), and Gwenda & John McQuilkin (Lindsey, Hannah & Sadie) extend the Phillips–Wilks family across California and Rhode Island.",
+    "targetId": "john-alexander-phillips",
+    "x": 7376,
+    "y": 5320,
+    "scale": 0.56
   },
   {
     "step": 21,
@@ -11206,7 +11803,7 @@
     "title": "Opera, Civic Leadership & Family Legacy",
     "caption": "Angela (Director of Finance, Sacramento Philharmonic & Opera; 20 yrs SF Opera Chorus), Joseph (West Sacramento Volunteer of the Year), and Michael carry the Cadelago–Phillips heritage forward.",
     "targetId": "michael-john-cadelago",
-    "x": 6237,
+    "x": 5770,
     "y": 5580,
     "scale": 0.82
   },
@@ -11216,7 +11813,7 @@
     "title": "Michael John Cadelago — Complete Parchment",
     "caption": "Ten generations spanning Italy, Wales, England, Prussia, Ireland, Normandy, Colonial Virginia, and California converge in one verified family parchment.",
     "targetId": "michael-john-cadelago",
-    "x": 6237,
+    "x": 5770,
     "y": 5320,
     "scale": 0.5
   }

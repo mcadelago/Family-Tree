@@ -201,9 +201,9 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
 
     # 1. Verify initial framing & counts
     svg_audit = audit_svg_bboxes(page)
-    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 184), Unions: {svg_audit['unionCount']} (expected 69)")
-    assert svg_audit["nodeCount"] == 184, f"Expected 184 nodes, got {svg_audit['nodeCount']}"
-    assert svg_audit["unionCount"] == 69, f"Expected 69 unions, got {svg_audit['unionCount']}"
+    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 195), Unions: {svg_audit['unionCount']} (expected 73)")
+    assert svg_audit["nodeCount"] == 195, f"Expected 195 nodes, got {svg_audit['nodeCount']}"
+    assert svg_audit["unionCount"] == 73, f"Expected 73 unions, got {svg_audit['unionCount']}"
 
     # Verify all SVG cameo portrait <image> elements loaded cleanly
     svg_imgs = page.evaluate("""() => {
@@ -264,7 +264,17 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     page.locator("#search-results .search-item", has_text="Luther").first.click()
     page.wait_for_timeout(750)
     assert "James Phillips III" in page.locator("#dossier-drawer").inner_text()
+    # Verify completed maternal aunts, uncles & first cousins
+    page.click("#search-input")
+    page.fill("#search-input", "Gwenda")
+    page.wait_for_timeout(250)
+    page.locator("#search-results .search-item", has_text="Gwenda Jean").first.click()
+    page.wait_for_timeout(850)
+    gw_txt = page.locator("#dossier-drawer").inner_text()
+    assert "John S. McQuilkin" in gw_txt and "Lindsey McQuilkin" in gw_txt and "Sadie McQuilkin" in gw_txt, f"Expected McQuilkin spouse & daughters: {gw_txt[:300]}"
     page.click("#dossier-close")
+    page.wait_for_timeout(200)
+    shot(page, out_dir, "11_desktop_aunts_uncles_cousins.png")
     page.click("#search-clear")
     page.wait_for_timeout(200)
 
@@ -278,7 +288,8 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
 
     # 2. Fit All -> zoom-far check
     page.click("#btn-fit-all")
-    page.wait_for_timeout(900)
+    page.wait_for_function("() => parseInt(document.getElementById('zoom-readout').textContent, 10) <= 11", timeout=5000)
+    page.wait_for_timeout(200)
     fit_state = page.evaluate("""() => ({
       zoomText: document.getElementById('zoom-readout').textContent,
       stageClasses: document.getElementById('viewport-stage').className,

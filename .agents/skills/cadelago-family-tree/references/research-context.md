@@ -1,6 +1,6 @@
 # Genealogical Research Context & Verified Archive Compendium
 
-This document preserves every verified source, archival transcription, identity disambiguation, FamilySearch Person ID (PID), ARK citation, and FreeBMD GRO reference uncovered while building **The Cadelago & Phillips Family Parchment** for **Michael John Cadelago** (`184` nodes · `69` unions · `114` edges · `14` historical tiers).
+This document preserves every verified source, archival transcription, identity disambiguation, FamilySearch Person ID (PID), ARK citation, and FreeBMD GRO reference uncovered while building **The Cadelago & Phillips Family Parchment** for **Michael John Cadelago** (`195` nodes · `73` unions · `121` edges · `14` historical tiers).
 
 > **CRITICAL PRIVACY RULE:** Living individuals' home street addresses (even when indexed in public records) and exact living birth dates MUST NEVER be committed to this public repository. Keep Napa / SF Bay Area / Sacramento Valley city-state granularity only for living relatives.
 
@@ -11,7 +11,7 @@ This document preserves every verified source, archival transcription, identity 
 ### Generation 0 & -1
 - **Michael John Cadelago** (proband), sister **Angela (Cadelago) Zullinger** (**Director of Finance, Sacramento Philharmonic & Opera**; 20 yrs SF Opera Chorus soprano; CPA; m. **Chad Zullinger** -> daughters **Ellen** & **Hannah Zullinger**), brother **Joseph "Joe" Cadelago** (Vintage HS '97, Chico State, Waste Management Public Sector Manager, 2025 West Sacramento Volunteer of the Year; m. **Amanda Sue Broderick**).
 - **Harry Cadelago Jr.** (Napa HS Music Director ret. 2008; Napa Valley College conductor; Gantt Music composer; Sonoma Hometown Band; Napa Valley Marathon Legacy; `1950 SF Census 6XGF-5FG9`; married **Margery Vesta Phillips** summer 1974 per *Napa Register* 30 Jul 1974 `3QSQ-G9JK-FHVR`; later married **Rosanne Cadelago**).
-- Aunt **Elaine (Cadelago) King** & **Jim King** -> cousin **Robert King**.
+- Aunt **Elaine F. (Cadelago) King** (`V2YX-Z4T`, SF) & **James A. "Jim" King** (`m. 1982 SF`, `V6KC-CDD`) -> sole child **Robert Ryan King** (`VLLB-Y1D`, San Mateo Co.; confirmed sole King grandchild in Helen Cadelago's June 2017 Legacy.com obituary).
 
 ### Generation -2 (San Francisco, Lodi & Napa Elders)
 - **Harry Albert Cadelago Sr.** (`PMNY-948`): b. **28 Apr 1925**, Sacramento, CA (`VGFR-HQV`) – d. **9 Feb 1992**, SF (`VP9T-GW1`, SSDI `JBWM-X3N`, Colma Italian Cemetery `ZCR9-JF6Z`); WWII Draft 3 May 1943 (`QGXY-Y71S`); m. **Helen Margaret Granelli** (`PHDW-4YB`, 22 Apr 1926 SF `VGKV-X6M` – 21 Jun 2017 SF `6FY9-T5T8`, Commerce HS '44, Wells Fargo clerk) on **10 Jun 1945**, SF (`QL4B-MLCR`). Lived at **268 Somerset St, Portola District, SF** (`1955–1963+`).
@@ -36,10 +36,12 @@ This document preserves every verified source, archival transcription, identity 
 
 ## 2. Verified Maternal Line (Phillips, Ewing, Atkinson, Mueller, Wilks, UK & Colonial VA/Irish)
 
-- **Gen -1 (Mother & 4 Verified Siblings — CA Birth Index mother `Wilks`):**
-  - **Charles Tyson Phillips** (`PHDW-XX1`): **29 Jan 1947**, Solano Co. (`V27Y-4GD`) – **25 Mar 2022** (Forest Lawn Glendale).
+- **Gen -1 & Gen 0 (Mother, 4 Maternal Aunts/Uncles, Spouses & First Cousins — exact living birth dates & street addresses withheld):**
+  - **Charles Tyson Phillips** (`PHDW-XX1`): **29 Jan 1947**, Solano Co. (`V27Y-4GD`) – **25 Mar 2022**, Los Angeles (Forest Lawn Glendale `#247629168`, `6VRF-VFT8`, inscription *"Beloved Husband and Father"*); m. (1) Kathleen Ann Bates 14 May 1970 Carson City NV (`VVPG-N16`, div. Dec 1971 Napa `VPB7-W3T`, 0 children); m. (2) **Elia Phillips** (`QK2L-VMWN` / `QKR9-4PTK`; surviving children's names not publicly indexed).
   - **Margery Vesta ("Margie") (Phillips) Cadelago** (`PHD7-477`): **2 May 1948, Vallejo, Solano Co., CA** (`VGNZ-C4X`, 1950 Vallejo Census `6XL1-RN2L`, 1956 Nat. `Q2S5-Y4RM`, 2012 NVR Obit `QKR9-4PTK`, Funeral Home `3Q9M-C91P-Z79Q`) – **30 Aug 2012**, Napa, CA (Tulocay Cemetery); Napa HS '66; m. Harry Cadelago Jr. summer 1974 (`3QSQ-G9JK-FHVR`, both age 26). *(Corrects prior Jan 1948 / Napa error!)*
-  - Living siblings (exact birth dates & addresses withheld): **Robert Arthur "Rob" Phillips** (`V2T7-GD6`), **John Alexander Phillips** (`V2TT-WCS`), **Gwenda J. (Phillips) McQuilkin** (`VGCL-M42`).
+  - **Robert Arthur "Rob" Phillips** (`V2T7-GD6`) & **Joy Phillips** (`QK2L-VMWN` / `QKR9-4PTK`; 1974 Napa marriage `V628-84X` to Deborah J. Adkison) -> verified children (CA Birth Index, mother `Adkison`): **Michael Thomas Phillips** (`VLT9-9DS`, Napa Co.) & **Kelly Marie Phillips** (`VG7Q-84N`, Shasta Co.).
+  - **John Alexander Phillips** (`V2TT-WCS`, retired music teacher, Vallejo Symphony Orchestra, Vacaville) & **Patty A. (Kilpatrick) Phillips** (`m. 1978 Monterey Co.`, `V6X6-KD9`, retired 20-yr Vacaville educator & NAMI Solano board secretary) -> verified children (CA Birth Index, mother `Kilpatrick`): **Kevin James Phillips** (`VG3R-5L5`, Alameda Co.) & **Erin Elizabeth Phillips** (`VGMR-RGB`, Alameda Co.).
+  - **Gwenda Jean (Phillips) McQuilkin** (`VGCL-M42`) & **John Scott McQuilkin** (`m. Aug 1984 Napa Co.`, `V6LQ-KK1` / 24 Aug 1984 *Napa Register* `3QSQ-G9JR-G6VG`; Pasadena -> Portland, OR -> Portsmouth & Bristol, RI) -> verified daughters (St. George's School, Newport, RI): **Lindsey Anne McQuilkin-Sweis** (`'07`, Chicago educator, married with children), **Hannah McQuilkin** (`'09`), and **Sadie McQuilkin** (`'12`).
 - **Gen -2 (Maternal Grandparents & UK Siblings):**
   - **Robert James Phillips** (`LDC4-63D`): 23 May 1920 Oakland (`VLB5-LXQ`) – 23 Jun 2011 Napa (`JTLF-NZN`, `QK2L-VMWN`, Upper Lake `68J3-RD89`); 1930 Santa Maria (`XCNV-647`), 1940 Sonoma (`K964-1ZG`), WWII Enlistment 9 Jul 1940 (`K8GX-SXC`), 1950 Vallejo Machinist (`6XL1-RN2L`). Half-siblings (children of Walter & Ida May Kleebauer): **Elmer R. Phillips** (b. c. 1908–09), **Ruby Alice (Phillips) Snook** (b. 5 Jul 1910 `QGLW-DFSZ`), **Loren Douglas Phillips** (25 Aug 1916 – 19 Sep 1989 `6K4Q-W1TR`).
   - **Sadie "Paddy" (Wilks) Phillips** (`GT2Q-N25`): b. **27 Sep 1922, Llanwrtyd Wells, Breconshire, Wales** (FreeBMD Dec 1922 Builth `11b 94`, mother `Roberts`) – d. **8 Mar 1982**, Napa, CA (`VGB1-NKP`, 9 Mar 1982 *Napa Register* obit `3QSQ-G9JR-G83V`, Upper Lake `68J3-G1LC`). Moved to England ~age 5; m. Robert J. Phillips **26 Aug 1944, Farnley, Leeds** (GRO Sep 1944 Leeds `9b 442`); arr. NY **16 Feb 1946** aboard ***SS Santa Paula*** (`24GS-5DG`, War Brides `W-6413`); Naturalization Petition #123872 (Oath 1 May 1956, `Q2S5-Y4RM`).
