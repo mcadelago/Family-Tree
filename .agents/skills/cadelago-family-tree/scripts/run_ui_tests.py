@@ -201,9 +201,9 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
 
     # 1. Verify initial framing & counts
     svg_audit = audit_svg_bboxes(page)
-    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 195), Unions: {svg_audit['unionCount']} (expected 73)")
-    assert svg_audit["nodeCount"] == 195, f"Expected 195 nodes, got {svg_audit['nodeCount']}"
-    assert svg_audit["unionCount"] == 73, f"Expected 73 unions, got {svg_audit['unionCount']}"
+    print(f"Nodes rendered: {svg_audit['nodeCount']} (expected 197), Unions: {svg_audit['unionCount']} (expected 75)")
+    assert svg_audit["nodeCount"] == 197, f"Expected 197 nodes, got {svg_audit['nodeCount']}"
+    assert svg_audit["unionCount"] == 75, f"Expected 75 unions, got {svg_audit['unionCount']}"
 
     # Verify all SVG cameo portrait <image> elements loaded cleanly
     svg_imgs = page.evaluate("""() => {
@@ -272,6 +272,9 @@ def run_desktop_tests(browser, target_url, out_dir, strict_svg):
     page.wait_for_timeout(850)
     gw_txt = page.locator("#dossier-drawer").inner_text()
     assert "John S. McQuilkin" in gw_txt and "Lindsey McQuilkin" in gw_txt and "Sadie McQuilkin" in gw_txt, f"Expected McQuilkin spouse & daughters: {gw_txt[:300]}"
+    page.locator("#dossier-body .rel-chip", has_text="Hannah McQuilkin").first.click()
+    page.wait_for_timeout(700)
+    assert "Connor Eaton" in page.locator("#dossier-drawer").inner_text()
     page.click("#dossier-close")
     page.wait_for_timeout(200)
     shot(page, out_dir, "11_desktop_aunts_uncles_cousins.png")

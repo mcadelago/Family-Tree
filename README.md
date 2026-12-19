@@ -1,6 +1,6 @@
 # The Cadelago & Phillips Family Parchment
 
-An interactive, hand-sketched calligrapher's genealogy chart for **Michael John Cadelago** (son of **Harry Cadelago Jr.** and **Margery Vesta "Margie" Phillips**, 1948–2012), uniting **195 verified individuals and ancestral houses** (**118 direct-line ancestors**, **73 unions**, **121 edges**) across **14 historical tiers** (`1171 – 2026`) on a `12200 × 6180` aged yellowed-parchment SVG canvas with Google-Maps-style pan, zoom, minimap, Natural Earth copperplate *Carta Geografica*, 6 antique sepia portrait cameos, 7 primary archival document plates, 22-chapter guided chronicle tour, and illuminated source dossiers.
+An interactive, hand-sketched calligrapher's genealogy chart for **Michael John Cadelago** (son of **Harry Cadelago Jr.** and **Margery Vesta "Margie" Phillips**, 1948–2012), uniting **197 verified individuals and ancestral houses** (**118 direct-line ancestors**, **75 unions**, **121 edges**) across **14 historical tiers** (`1171 – 2026`) on a `12200 × 6180` aged yellowed-parchment SVG canvas with Google-Maps-style pan, zoom, minimap, Natural Earth copperplate *Carta Geografica*, 6 antique sepia portrait cameos, 7 primary archival document plates, 22-chapter guided chronicle tour, and illuminated source dossiers.
 
 **Live GitHub Pages URL:** https://mcadelago.github.io/Family-Tree/
 

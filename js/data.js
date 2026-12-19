@@ -8560,36 +8560,41 @@
     "name": "Lindsey Anne McQuilkin-Sweis",
     "shortTitle": "Lindsey McQuilkin",
     "maidenName": "McQuilkin",
-    "nicknames": [],
+    "nicknames": [
+      "Lindsey Sweis"
+    ],
     "role": "Maternal First Cousin",
     "generation": 0,
-    "x": 8004,
+    "x": 8000,
     "y": 5580,
-    "w": 235,
+    "w": 230,
     "h": 138,
     "birthDate": "Late 20th Century",
     "birthPlace": "United States",
     "deathDate": "Living",
-    "deathPlace": "Chicago, Illinois",
+    "deathPlace": "Danville, Kentucky",
     "occupations": [
-      "Educator (Chicago, Illinois)"
+      "Education Director, Central Kentucky Wildlife Refuge",
+      "Science Educator (UChicago Lab Schools & Boyle Co. Schools)"
     ],
     "addresses": [],
     "lineageGroup": "collateral-maternal",
     "isDirectLine": false,
     "confidence": "verified-primary",
-    "cardDates": "RI → Chicago, IL · Living",
-    "cardPlace": "Portsmouth, RI → Chicago, IL",
-    "cardDetail": "St. George's '07 · Educator · Married",
-    "bio": "Eldest daughter of maternal aunt Gwenda Jean (Phillips) McQuilkin and John Scott McQuilkin. Graduated from St. George's School in Newport, Rhode Island (Class of 2007), received Rhode Island state leadership recognition, and became an educator in Chicago, Illinois (married with children; children's private names withheld).",
+    "cardDates": "RI → Chicago → KY · Living",
+    "cardPlace": "Newport → Chicago → Danville, KY",
+    "cardDetail": "St. George's '07 · Wildlife Ed. Dir.",
+    "bio": "Eldest daughter of maternal aunt Gwenda Jean (Phillips) McQuilkin and John Scott McQuilkin. Graduated from St. George's School in Newport, Rhode Island (Class of 2007) and attended the University of Chicago; taught middle school science at the University of Chicago Lab Schools before relocating to central Kentucky, where she serves as Education Director for the Central Kentucky Wildlife Refuge near Danville and teaches with Boyle County Schools. Married (surname Sweis) with children; spouse's given name and children's private names await family confirmation.",
     "stories": [],
     "sources": [
       {
-        "label": "St. George's School Alumni Publications & RI State Recognition",
-        "detail": "St. George's School (Newport, RI) Class of 2007 alumni updates (Lindsey McQuilkin-Sweis, educator in Chicago, married with children) & RI leadership records."
+        "label": "St. George's School Bulletin, UChicago & Central KY Wildlife Refuge",
+        "detail": "St. George's School Class of 2007 alumni updates (Lindsey McQuilkin-Sweis / Lindsey Sweis, married with children), University of Chicago Lab Schools, and Central Kentucky Wildlife Refuge (ckwr.org)."
       }
     ],
-    "researchLeads": [],
+    "researchLeads": [
+      "Spouse's given name (Sweis) and children's names are private in public records and await direct family input."
+    ],
     "parents": [
       "gwenda-phillips-mcquilkin",
       "john-scott-mcquilkin"
@@ -8603,42 +8608,49 @@
   },
   {
     "id": "hannah-mcquilkin",
-    "name": "Hannah McQuilkin",
+    "name": "Hannah (McQuilkin) Eaton",
     "shortTitle": "Hannah McQuilkin",
-    "maidenName": "",
+    "maidenName": "McQuilkin",
     "nicknames": [],
     "role": "Maternal First Cousin",
     "generation": 0,
-    "x": 8258,
+    "x": 8254,
     "y": 5580,
     "w": 225,
     "h": 138,
     "birthDate": "Late 20th Century",
     "birthPlace": "United States",
     "deathDate": "Living",
-    "deathPlace": "Rhode Island / New England",
-    "occupations": [],
+    "deathPlace": "Seattle, WA → New England",
+    "occupations": [
+      "Licensed Marriage & Family Therapist (M.S., LMFT)",
+      "Founder, Sequoia Immersions & Filmmaker"
+    ],
     "addresses": [],
     "lineageGroup": "collateral-maternal",
     "isDirectLine": false,
     "confidence": "verified-primary",
-    "cardDates": "Rhode Island · Living",
-    "cardPlace": "Portsmouth & Newport, RI",
-    "cardDetail": "St. George's '09 · First Cousin",
-    "bio": "Second daughter of maternal aunt Gwenda Jean (Phillips) McQuilkin and John Scott McQuilkin. Alumna of St. George's School in Newport, Rhode Island (Class of 2009), where she was active in writing and Newport community service.",
+    "cardDates": "m. 2014 · LMFT · Living",
+    "cardPlace": "Portsmouth → Seattle → New England",
+    "cardDetail": "St. George's '09 · Sequoia Immersions",
+    "bio": "Second daughter of maternal aunt Gwenda Jean (Phillips) McQuilkin and John Scott McQuilkin; alumna of St. George's School in Newport, Rhode Island (Class of 2009). Married Connor Eaton on August 9, 2014. A Licensed Marriage and Family Therapist (M.S., LMFT), filmmaker (The Stewards), and founder of Sequoia Immersions (Seattle & New England), collaborating with Connor and the Gottman Research Lab on relationship workshops including 'Bringing Baby Home.' Parents of a child (private name awaits family confirmation).",
     "stories": [],
     "sources": [
       {
-        "label": "St. George's School Alumni Publications (Newport, RI)",
-        "detail": "Confirms Hannah McQuilkin (Class of 2009) alongside sisters Lindsey ('07) and Sadie ('12) in the Portsmouth/Newport, RI McQuilkin family."
+        "label": "St. George's Bulletin (Spring 2015), The Knot & Sequoia Immersions",
+        "detail": "Confirms St. George's Class of 2009, August 9, 2014 marriage to Connor Eaton, Sequoia Immersions (Seattle -> New England), and Gottman Research Lab collaboration."
       }
     ],
-    "researchLeads": [],
+    "researchLeads": [
+      "Child's name is private in public records and awaits direct family input."
+    ],
     "parents": [
       "gwenda-phillips-mcquilkin",
       "john-scott-mcquilkin"
     ],
-    "spouses": [],
+    "spouses": [
+      "connor-eaton"
+    ],
     "children": [],
     "siblings": [
       "lindsey-mcquilkin",
@@ -8646,35 +8658,77 @@
     ]
   },
   {
-    "id": "sadie-mcquilkin",
-    "name": "Sadie McQuilkin",
-    "shortTitle": "Sadie McQuilkin",
+    "id": "connor-eaton",
+    "name": "Connor Eaton",
+    "shortTitle": "Connor Eaton",
     "maidenName": "",
+    "nicknames": [],
+    "role": "Cousin-in-Law (Husband of Hannah)",
+    "generation": 0,
+    "x": 8534,
+    "y": 5580,
+    "w": 220,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "United States",
+    "deathDate": "Living",
+    "deathPlace": "Seattle, WA → New England",
+    "occupations": [
+      "Relationship Workshop & Retreat Co-Facilitator (Sequoia Immersions)"
+    ],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "m. Aug 2014 · Living",
+    "cardPlace": "Seattle, WA → New England",
+    "cardDetail": "Sequoia Immersions · Gottman Lab",
+    "bio": "Husband of maternal first cousin Hannah (McQuilkin) Eaton (married August 9, 2014 per the Spring 2015 St. George's School Bulletin). Works alongside Hannah as a relationship workshop and wilderness retreat co-facilitator with Sequoia Immersions and the Gottman Research Lab (Seattle & New England).",
+    "stories": [],
+    "sources": [
+      {
+        "label": "St. George's Bulletin (Spring 2015) & Sequoia Immersions",
+        "detail": "Confirms August 9, 2014 marriage to Hannah McQuilkin ('09) and joint relationship-education work in Seattle and New England."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "hannah-mcquilkin"
+    ],
+    "children": [],
+    "siblings": []
+  },
+  {
+    "id": "sadie-mcquilkin",
+    "name": "Sadie (McQuilkin) Groskaufmanis",
+    "shortTitle": "Sadie McQuilkin",
+    "maidenName": "McQuilkin",
     "nicknames": [],
     "role": "Maternal First Cousin",
     "generation": 0,
-    "x": 8508,
+    "x": 8786,
     "y": 5580,
     "w": 225,
     "h": 138,
     "birthDate": "Late 20th Century",
     "birthPlace": "United States",
     "deathDate": "Living",
-    "deathPlace": "New England",
+    "deathPlace": "New England / East Coast",
     "occupations": [],
     "addresses": [],
     "lineageGroup": "collateral-maternal",
     "isDirectLine": false,
     "confidence": "verified-primary",
-    "cardDates": "Rhode Island · Living",
+    "cardDates": "St. George's '12 · Living",
     "cardPlace": "Portsmouth & Newport, RI",
-    "cardDetail": "St. George's '12 · Named for Sadie",
-    "bio": "Youngest daughter of maternal aunt Gwenda Jean (Phillips) McQuilkin and John Scott McQuilkin, proudly carrying the name of maternal grandmother Sadie 'Paddy' (Wilks) Phillips (1922–1982). Graduated from St. George's School in Newport, Rhode Island (Class of 2012).",
+    "cardDetail": "m. Chris Groskaufmanis · Named for Sadie",
+    "bio": "Youngest daughter of maternal aunt Gwenda Jean (Phillips) McQuilkin and John Scott McQuilkin, proudly carrying the name of maternal grandmother Sadie 'Paddy' (Wilks) Phillips (1922–1982). Graduated from St. George's School in Newport, Rhode Island (Class of 2012) and married Christopher E. 'Chris' Groskaufmanis (honeymooning on a 120-mile trail run around the Tour du Mont Blanc).",
     "stories": [],
     "sources": [
       {
-        "label": "St. George's School Publications (Newport, RI)",
-        "detail": "Confirms Sadie McQuilkin (Class of 2012) alongside sisters Lindsey ('07) and Hannah ('09) in the Portsmouth/Bristol, RI McQuilkin family."
+        "label": "St. George's School Bulletin & Zola Registry",
+        "detail": "Confirms St. George's Class of 2012 and marriage to Chris Groskaufmanis."
       }
     ],
     "researchLeads": [],
@@ -8682,12 +8736,54 @@
       "gwenda-phillips-mcquilkin",
       "john-scott-mcquilkin"
     ],
-    "spouses": [],
+    "spouses": [
+      "chris-groskaufmanis"
+    ],
     "children": [],
     "siblings": [
       "lindsey-mcquilkin",
       "hannah-mcquilkin"
     ]
+  },
+  {
+    "id": "chris-groskaufmanis",
+    "name": "Christopher E. \"Chris\" Groskaufmanis",
+    "shortTitle": "Chris Groskaufmanis",
+    "maidenName": "",
+    "nicknames": [],
+    "role": "Cousin-in-Law (Husband of Sadie)",
+    "generation": 0,
+    "x": 9070,
+    "y": 5580,
+    "w": 235,
+    "h": 138,
+    "birthDate": "Late 20th Century",
+    "birthPlace": "United States",
+    "deathDate": "Living",
+    "deathPlace": "East Coast, United States",
+    "occupations": [],
+    "addresses": [],
+    "lineageGroup": "collateral-maternal",
+    "isDirectLine": false,
+    "confidence": "verified-primary",
+    "cardDates": "m. Sadie McQuilkin · Living",
+    "cardPlace": "New York / New England",
+    "cardDetail": "Husband of Sadie McQuilkin",
+    "bio": "Husband of maternal first cousin Sadie (McQuilkin) Groskaufmanis (St. George's School '12), documented via St. George's School alumni records, their Zola wedding registry, and the U.S. Residence Database.",
+    "stories": [],
+    "sources": [
+      {
+        "label": "St. George's Alumni Notes, Zola & U.S. Residence Database",
+        "detail": "Zola registry & St. George's alumni reference with Sadie McQuilkin; FamilySearch Residence Database ARK 6YHR-CYWL (Christopher E. Groskaufmanis)."
+      }
+    ],
+    "researchLeads": [],
+    "parents": [],
+    "spouses": [
+      "sadie-mcquilkin"
+    ],
+    "children": [],
+    "siblings": []
   },
   {
     "id": "john-gordon-wilks",
@@ -10742,6 +10838,22 @@
       "hannah-mcquilkin",
       "sadie-mcquilkin"
     ]
+  },
+  {
+    "id": "u-hannah-connor-eaton",
+    "p1": "hannah-mcquilkin",
+    "p2": "connor-eaton",
+    "label": "m. 2014",
+    "isDirectLine": false,
+    "children": []
+  },
+  {
+    "id": "u-sadie-chris-groskaufmanis",
+    "p1": "sadie-mcquilkin",
+    "p2": "chris-groskaufmanis",
+    "label": "",
+    "isDirectLine": false,
+    "children": []
   }
 ];
 
